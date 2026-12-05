@@ -35,6 +35,8 @@
   --t-standup: #F9D2A9;
   --t-date: #F6BDD6;
   --t-other: #E3DFEB;
+  --gift-a: #F7C6DA;
+  --gift-b: #FCE0EC;
   --t-ink: #2A2340;
   --t-muted: #574F72;
   --t-line: rgba(42, 35, 64, .32);
@@ -64,6 +66,8 @@
     --t-standup: #EDBD8C;
     --t-date: #E9A7C5;
     --t-other: #D0CADD;
+    --gift-a: #E8AEC7;
+    --gift-b: #F3CBDC;
     color-scheme: dark;
   }
 }
@@ -85,6 +89,8 @@
   --t-standup: #EDBD8C;
   --t-date: #E9A7C5;
   --t-other: #D0CADD;
+  --gift-a: #E8AEC7;
+  --gift-b: #F3CBDC;
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: inherit; }
@@ -381,6 +387,69 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
 .gate-ticket .msg.ok { color: var(--t-ink); }
 .gate-ticket .msg.bad { color: #9B1C14; }
 .gate-ticket :focus-visible { outline-color: #2A2340; }
+/* ---------- v2 features ---------- */
+.together { margin: 8px 0 0; font-weight: 500; color: var(--muted); }
+.together:empty { display: none; }
+.together .linkbtn { font-weight: 500; color: var(--muted); }
+
+.otd { margin-top: 26px; }
+.otd-card { border: 2px dashed var(--line); border-radius: 14px; padding: 14px 18px; }
+.otd-card h2 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; color: var(--muted); margin: 0 0 6px; }
+.otd-card p { margin: 4px 0; }
+.otd-card .yr { font-family: var(--display); font-weight: 700; font-size: 1.1rem; margin-right: 8px; }
+.otd-card .mem-q { display: block; color: var(--muted); font-size: .95rem; margin-left: 2px; }
+
+.badge { display: inline-block; font-size: .85rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .55); margin: 4px 0 6px; }
+.wx { color: var(--t-muted); font-size: .95rem; }
+.wx:empty { display: none; }
+.memory { margin-top: 12px; padding-top: 10px; border-top: 2px dashed var(--t-line); }
+.memtext { font-size: 1rem; }
+.ratings { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .92rem; color: var(--t-muted); margin-top: 4px; }
+.ratings .st { color: var(--t-ink); letter-spacing: 1px; }
+
+.cat-surprise { --t: var(--gift-a); background: repeating-linear-gradient(135deg, var(--gift-a) 0 16px, var(--gift-b) 16px 32px); }
+.masked h3 { font-style: normal; }
+
+.wish-tools { display: flex; gap: 10px; flex-wrap: wrap; margin: 24px 0 16px; }
+.wish {
+  border: 2px dashed var(--line);
+  border-left: 8px solid var(--t, var(--t-other));
+  border-radius: 14px;
+  padding: 14px 18px 16px;
+}
+.wish .kind { color: var(--muted); }
+.wish h3 { font-family: var(--display); font-weight: 600; font-size: 1.45rem; line-height: 1.1; margin: 4px 0 4px; overflow-wrap: anywhere; }
+.wish p { margin: 2px 0; }
+.wish .where svg { color: var(--muted); }
+.wish .note { white-space: pre-wrap; color: var(--muted); overflow-wrap: anywhere; }
+.wish .booking { color: var(--ink); }
+.wish .by { color: var(--muted); }
+.wish .tbtn { background: transparent; border-color: var(--line); color: var(--ink); }
+.wish .tbtn:hover { border-color: var(--muted); background: transparent; }
+.wish .tbtn--gcal { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.wish .tbtn--gcal:hover { background: var(--accent); filter: brightness(1.12); }
+.wish :focus-visible { outline-color: var(--focus); }
+
+.spin-body { text-align: center; padding: 26px 22px 10px; }
+.spin-label { color: var(--muted); margin: 0 0 8px; font-weight: 500; }
+.spin-reel { font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 7vw, 2.6rem); line-height: 1.1; min-height: 2.4em; display: flex; align-items: center; justify-content: center; overflow-wrap: anywhere; }
+.spin-reel.landed { animation: pop .35s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes pop { from { transform: scale(.82); } }
+.spin-sub { color: var(--muted); margin: 6px 0 0; min-height: 1.5em; }
+@media (prefers-reduced-motion: reduce) { .spin-reel.landed { animation: none; } }
+
+.stars-input { display: flex; gap: 2px; }
+.stars-input button { font-size: 2.1rem; line-height: 1; background: none; border: none; padding: 4px 6px; cursor: pointer; color: var(--line); border-radius: 8px; }
+.stars-input button.on { color: #E3A008; }
+.mem-for { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--muted); margin: 2px 0 0; }
+
+.foot-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.foot-row p { margin: 0; }
+#exportBox + .foot-row { margin-top: 22px; }
+.spin-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.spin-foot .linkbtn { grid-column: 1 / -1; justify-self: center; }
+
+.who-wrap { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -426,11 +495,11 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
   </div>
 </main>
 
-<!-- The app -->
 <div class="wrap" id="appView" hidden>
   <header class="head">
     <div class="title-wrap">
       <h1 id="titleHost"></h1>
+      <p class="together" id="together"></p>
       <p class="status" id="status" role="status"></p>
     </div>
     <button class="btn btn-primary" id="addBtn" type="button" hidden>
@@ -438,7 +507,6 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
       Add a plan
     </button>
   </header>
-
   <div class="note-card" id="nameCard" hidden>
     <p>What should the page call you? Your name shows on the plans you add.</p>
     <form class="row" id="nameForm">
@@ -454,6 +522,7 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
       <button type="button" class="btn btn-ghost" id="installDismiss">Got it</button>
     </div>
   </div>
+  <section class="otd" id="otd" hidden></section>
 
   <section class="next" aria-labelledby="nextH">
     <h2 id="nextH">Next up</h2>
@@ -463,9 +532,10 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
   <section aria-label="All plans">
     <div class="toolbar">
       <div class="chips" id="chips" role="group" aria-label="Show plans of type"></div>
-      <div class="seg" role="group" aria-label="Time">
+      <div class="seg" role="group" aria-label="Show">
         <button type="button" data-view="upcoming" aria-pressed="true">Upcoming</button>
         <button type="button" data-view="past" aria-pressed="false">Past</button>
+        <button type="button" data-view="wishlist" aria-pressed="false" id="wishSeg">Wishlist</button>
       </div>
     </div>
     <div class="list" id="list"></div>
@@ -479,13 +549,14 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
         Download all plans (.ics)
       </button>
     </div>
-    <div class="who">
-      <p id="whoText"></p>
-      <button type="button" class="linkbtn" id="signoutBtn">Sign out</button>
+    <div class="foot-row">
+      <button type="button" class="linkbtn" id="settingsBtn" hidden>Settings</button>
+      <span class="who-wrap"><span id="whoText"></span> <button type="button" class="linkbtn" id="signoutBtn">Sign out</button></span>
     </div>
   </footer>
 </div>
 
+<!-- Add / edit a plan -->
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <form id="form" novalidate>
     <div class="d-head"><h2 id="dlgTitle">Add a plan</h2></div>
@@ -523,8 +594,12 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
         <label class="check"><input type="checkbox" id="fYearly"> Repeats every year <span class="hint">(birthdays, anniversaries)</span></label>
       </div>
       <div class="field">
-        <label for="fLoc">Where <span class="hint">(optional)</span></label>
-        <input type="text" id="fLoc" maxlength="200" autocomplete="off" placeholder="e.g. cinema, venue or city">
+        <label for="fLoc">Where <span class="hint">(add the city for weather)</span></label>
+        <input type="text" id="fLoc" maxlength="200" autocomplete="off" placeholder="e.g. venue name, city">
+      </div>
+      <div class="field">
+        <label for="fMaps">Google Maps link <span class="hint">(optional, for exact directions)</span></label>
+        <input type="url" id="fMaps" maxlength="800" autocomplete="off" placeholder="Paste from Maps: Share, then Copy link">
       </div>
       <div class="field">
         <label for="fNotes">Notes <span class="hint">(seats, booking ID, what to bring)</span></label>
@@ -534,12 +609,110 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
         <label for="fLink">Tickets or booking link <span class="hint">(optional)</span></label>
         <input type="url" id="fLink" maxlength="600" autocomplete="off" placeholder="https://">
       </div>
+      <div class="field" id="surpriseField">
+        <label class="check"><input type="checkbox" id="fSurprise"> 🎁 Keep it a surprise</label>
+        <p class="hint" style="margin:6px 0 0">The other person sees only the date and time until the day itself.</p>
+      </div>
     </div>
     <div class="d-foot">
       <button type="button" class="btn btn-danger" id="delBtn" hidden>Delete plan</button>
       <span class="spacer"></span>
       <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
       <button type="submit" class="btn btn-primary" id="saveBtn">Save plan</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Add / edit a wishlist idea -->
+<dialog id="wishDlg" aria-labelledby="wishDlgTitle">
+  <form id="wishForm" novalidate>
+    <div class="d-head"><h2 id="wishDlgTitle">Add an idea</h2></div>
+    <div class="d-body">
+      <p class="err" id="wishErr" role="alert"></p>
+      <div class="field">
+        <label for="wTitle">What do you want to do?</label>
+        <input type="text" id="wTitle" maxlength="120" autocomplete="off" placeholder="e.g. Try the new rooftop café">
+      </div>
+      <div class="field">
+        <span class="lbl" id="wTypeLbl">Type</span>
+        <fieldset class="types" id="wTypes" aria-labelledby="wTypeLbl"></fieldset>
+      </div>
+      <div class="field">
+        <label for="wLoc">Where <span class="hint">(optional)</span></label>
+        <input type="text" id="wLoc" maxlength="200" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="wNote">Note <span class="hint">(optional)</span></label>
+        <textarea id="wNote" maxlength="1000"></textarea>
+      </div>
+      <div class="field">
+        <label for="wLink">Link <span class="hint">(trailer, menu, website)</span></label>
+        <input type="url" id="wLink" maxlength="600" autocomplete="off" placeholder="https://">
+      </div>
+    </div>
+    <div class="d-foot">
+      <button type="button" class="btn btn-danger" id="wDel" hidden>Remove idea</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-ghost" id="wCancel">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save idea</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Memory and rating for a past plan -->
+<dialog id="memDlg" aria-labelledby="memDlgTitle">
+  <form id="memForm" novalidate>
+    <div class="d-head"><h2 id="memDlgTitle">How was it?</h2><p class="mem-for" id="memFor"></p></div>
+    <div class="d-body">
+      <div class="field">
+        <span class="lbl" id="starsLbl">Your rating</span>
+        <div class="stars-input" id="mStars" role="radiogroup" aria-labelledby="starsLbl"></div>
+      </div>
+      <div class="field">
+        <label for="mText">A memory from that day <span class="hint">(shared by both of you)</span></label>
+        <textarea id="mText" maxlength="500" placeholder="e.g. Got caught in the rain and it was still the best night"></textarea>
+      </div>
+    </div>
+    <div class="d-foot">
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-ghost" id="mCancel">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save memory</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Can't decide? spinner -->
+<dialog id="spinDlg" aria-labelledby="spinLabel">
+  <div class="spin-body">
+    <p class="spin-label" id="spinLabel">Tonight’s pick</p>
+    <div class="spin-reel" id="spinReel" aria-live="polite"></div>
+    <p class="spin-sub" id="spinSub"></p>
+  </div>
+  <div class="d-foot spin-foot">
+    <button type="button" class="btn btn-ghost" id="spinAgain">🎲 Spin again</button>
+    <button type="button" class="btn btn-primary" id="spinPlan" hidden>Make it a plan</button>
+    <button type="button" class="linkbtn" id="spinClose">Close</button>
+  </div>
+</dialog>
+
+<!-- Settings -->
+<dialog id="setDlg" aria-labelledby="setDlgTitle">
+  <form id="setForm" novalidate>
+    <div class="d-head"><h2 id="setDlgTitle">Settings</h2></div>
+    <div class="d-body">
+      <div class="field">
+        <label for="sTogether">Together since <span class="hint">(shows your days-together counter)</span></label>
+        <input type="date" id="sTogether">
+      </div>
+      <div class="field" id="sCityField">
+        <label for="sCity">Your city <span class="hint">(used for weather when a plan has no city)</span></label>
+        <input type="text" id="sCity" maxlength="80" autocomplete="address-level2" placeholder="City name">
+      </div>
+    </div>
+    <div class="d-foot">
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-ghost" id="sCancel">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save settings</button>
     </div>
   </form>
 </dialog>
@@ -555,616 +728,941 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
     }
   }, 12000);
 </script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {
-  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut,
-  sendPasswordResetEmail, updateProfile
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {
-  initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, onSnapshot, setDoc, deleteDoc
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+<script>
+/* Our plans: shared app logic. The page's data layer (adapter "A") decides where plans are stored. */
+window.OurPlansUI = function (A) {
+  "use strict";
 
-window.__plansStarted = true;
-
-/* ---------- constants ---------- */
-const CATS = {
-  movie:   { label: "Movie",         plural: "Movies",        emoji: "🎬", dur: 180 },
-  concert: { label: "Concert",       plural: "Concerts",      emoji: "🎤", dur: 180 },
-  standup: { label: "Stand-Up",      plural: "Stand-Up",      emoji: "😂", dur: 120 },
-  date:    { label: "Date",          plural: "Dates",         emoji: "🌹", dur: 180 },
-  trip:    { label: "Trip",          plural: "Trips",         emoji: "🧳", dur: 120 },
-  food:    { label: "Food & drinks", plural: "Food & drinks", emoji: "🍝", dur: 120 },
-  special: { label: "Special day",   plural: "Special days",  emoji: "💝", dur: 120 },
-  other:   { label: "Other",         plural: "Other",         emoji: "✨", dur: 120 }
-};
-const DEFAULT_TITLE = "Our plans";
-const ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13.5v4M10 15.5h4"/></svg>';
-const ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
-const ICON_PEN = '<svg class="pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>';
-
-const $ = (id) => document.getElementById(id);
-const els = {
-  setupView: $("setupView"), signinView: $("signinView"), appView: $("appView"),
-  signinForm: $("signinForm"), signinMsg: $("signinMsg"), sEmail: $("sEmail"), sPass: $("sPass"),
-  signinBtn: $("signinBtn"), forgotBtn: $("forgotBtn"), gateTitle: $("gateTitle"),
-  titleHost: $("titleHost"), status: $("status"), addBtn: $("addBtn"),
-  nameCard: $("nameCard"), nameForm: $("nameForm"), nameInput: $("nameInput"),
-  installCard: $("installCard"), installText: $("installText"), installBtn: $("installBtn"), installDismiss: $("installDismiss"),
-  hero: $("hero"), chips: $("chips"), list: $("list"), exportBox: $("exportBox"), exportAll: $("exportAll"),
-  whoText: $("whoText"), signoutBtn: $("signoutBtn"),
-  dlg: $("dlg"), form: $("form"), dlgTitle: $("dlgTitle"), formErr: $("formErr"),
-  types: $("types"), delBtn: $("delBtn"), saveBtn: $("saveBtn"), cancelBtn: $("cancelBtn"),
-  toast: $("toast"),
-  fTitle: $("fTitle"), fDate: $("fDate"), fTime: $("fTime"), fEndDate: $("fEndDate"),
-  fEndTime: $("fEndTime"), fYearly: $("fYearly"), fLoc: $("fLoc"), fNotes: $("fNotes"), fLink: $("fLink")
-};
-
-const state = {
-  loaded: false, plans: [], title: DEFAULT_TITLE,
-  filter: "all", view: "upcoming",
-  canWrite: true, denied: false, offline: !navigator.onLine,
-  user: null, editingId: null, heroShown: false, lastDay: null
-};
-
-/* ---------- helpers ---------- */
-const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const pad = (n) => String(n).padStart(2, "0");
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/, TIME_RE = /^\d{2}:\d{2}$/;
-const parseDate = (s) => { const a = s.split("-").map(Number); return new Date(a[0], a[1] - 1, a[2]); };
-const todayMid = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
-const dayDiff = (a, b) => Math.round((a - b) / 86400000);
-const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
-const isoDay = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-const fmtTime = (hhmm) => { const a = hhmm.split(":").map(Number); return new Date(2000, 0, 1, a[0], a[1]).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
-const fmtDay = (d) => d.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" });
-const safeLink = (u) => (typeof u === "string" && /^https:\/\//i.test(u.trim()) ? u.trim() : "");
-
-function clean(raw, id) {
-  if (!raw || typeof raw.title !== "string" || !raw.title.trim() || typeof raw.date !== "string" || !DATE_RE.test(raw.date)) return null;
-  const str = (v) => (typeof v === "string" ? v : "");
-  return {
-    id,
-    title: raw.title.trim(),
-    category: CATS[raw.category] ? raw.category : "other",
-    date: raw.date,
-    startTime: TIME_RE.test(str(raw.startTime)) ? raw.startTime : "",
-    endDate: DATE_RE.test(str(raw.endDate)) ? raw.endDate : "",
-    endTime: TIME_RE.test(str(raw.endTime)) ? raw.endTime : "",
-    yearly: raw.yearly === true,
-    location: str(raw.location), notes: str(raw.notes), link: str(raw.link),
-    createdBy: str(raw.createdBy), createdByName: str(raw.createdByName), createdAt: str(raw.createdAt)
+  const CATS = {
+    movie:   { label: "Movie",         plural: "Movies",        emoji: "🎬", dur: 180 },
+    concert: { label: "Concert",       plural: "Concerts",      emoji: "🎤", dur: 180 },
+    standup: { label: "Stand-Up",      plural: "Stand-Up",      emoji: "😂", dur: 120 },
+    date:    { label: "Date",          plural: "Dates",         emoji: "🌹", dur: 180 },
+    trip:    { label: "Trip",          plural: "Trips",         emoji: "🧳", dur: 120 },
+    food:    { label: "Food & drinks", plural: "Food & drinks", emoji: "🍝", dur: 120 },
+    special: { label: "Special day",   plural: "Special days",  emoji: "💝", dur: 120 },
+    other:   { label: "Other",         plural: "Other",         emoji: "✨", dur: 120 }
   };
-}
+  const DEFAULT_TITLE = "Our plans";
 
-function occurrence(p) {
-  let s = parseDate(p.date);
-  let e = p.endDate ? parseDate(p.endDate) : s;
-  if (e < s) e = s;
-  if (p.yearly) {
-    const t = todayMid(), span = dayDiff(e, s);
-    let ns = new Date(t.getFullYear(), s.getMonth(), s.getDate());
-    if (addDays(ns, span) < t) ns = new Date(t.getFullYear() + 1, s.getMonth(), s.getDate());
-    if (ns > s) { s = ns; e = addDays(ns, span); }
+  const ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13.5v4M10 15.5h4"/></svg>';
+  const ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  const ICON_NAV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8-8-2z"/></svg>';
+  const ICON_PEN = '<svg class="pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>';
+  const ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+
+  const WX = {
+    0: ["☀️", "Clear"], 1: ["🌤️", "Mostly clear"], 2: ["⛅", "Partly cloudy"], 3: ["☁️", "Cloudy"],
+    45: ["🌫️", "Fog"], 48: ["🌫️", "Fog"],
+    51: ["🌦️", "Light drizzle"], 53: ["🌦️", "Drizzle"], 55: ["🌧️", "Heavy drizzle"], 56: ["🌧️", "Freezing drizzle"], 57: ["🌧️", "Freezing drizzle"],
+    61: ["🌦️", "Light rain"], 63: ["🌧️", "Rain"], 65: ["🌧️", "Heavy rain"], 66: ["🌧️", "Freezing rain"], 67: ["🌧️", "Freezing rain"],
+    71: ["🌨️", "Light snow"], 73: ["🌨️", "Snow"], 75: ["❄️", "Heavy snow"], 77: ["🌨️", "Snow"],
+    80: ["🌦️", "Showers"], 81: ["🌧️", "Showers"], 82: ["⛈️", "Heavy showers"], 85: ["🌨️", "Snow showers"], 86: ["🌨️", "Snow showers"],
+    95: ["⛈️", "Thunderstorms"], 96: ["⛈️", "Thunderstorms"], 99: ["⛈️", "Thunderstorms"]
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const E = {};
+  ["titleHost", "together", "status", "addBtn", "otd", "hero", "chips", "list", "exportBox", "exportAll", "settingsBtn", "wishSeg",
+    "dlg", "form", "dlgTitle", "formErr", "types", "delBtn", "saveBtn", "cancelBtn",
+    "fTitle", "fDate", "fTime", "fEndDate", "fEndTime", "fYearly", "fLoc", "fMaps", "fNotes", "fLink", "fSurprise", "surpriseField",
+    "wishDlg", "wishForm", "wishDlgTitle", "wishErr", "wTitle", "wTypes", "wLoc", "wNote", "wLink", "wDel", "wCancel",
+    "memDlg", "memForm", "memFor", "mText", "mStars", "mCancel",
+    "spinDlg", "spinReel", "spinSub", "spinPlan", "spinAgain", "spinClose",
+    "setDlg", "setForm", "sTogether", "sCity", "sCityField", "sCancel", "toast"
+  ].forEach((id) => { E[id] = $(id); });
+
+  const state = {
+    loaded: false, plans: [], wishes: [],
+    settings: { title: DEFAULT_TITLE, togetherSince: "", homeCity: "" },
+    filter: "all", view: "upcoming", canWrite: true, me: null, status: "",
+    editingId: null, fromWishId: null, editingWishId: null, memId: null, memStars: 0,
+    spinPool: [], spinPick: null, heroShown: false, lastDay: null, homeCC: ""
+  };
+
+  /* ---------- helpers ---------- */
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pad = (n) => String(n).padStart(2, "0");
+  const DATE_RE = /^\d{4}-\d{2}-\d{2}$/, TIME_RE = /^\d{2}:\d{2}$/;
+  const parseDate = (s) => { const a = s.split("-").map(Number); return new Date(a[0], a[1] - 1, a[2]); };
+  const todayMid = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+  const dayDiff = (a, b) => Math.round((a - b) / 86400000);
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const isoDay = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const fmtTime = (hhmm) => { const a = hhmm.split(":").map(Number); return new Date(2000, 0, 1, a[0], a[1]).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
+  const fmtDay = (d) => d.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" });
+  const fmtLong = (d) => d.toLocaleDateString([], { day: "numeric", month: "long", year: "numeric" });
+  const safeLink = (u) => (typeof u === "string" && /^https:\/\//i.test(u.trim()) ? u.trim() : "");
+  const str = (v) => (typeof v === "string" ? v : "");
+
+  function normLink(v) {
+    v = v.trim();
+    if (!v) return "";
+    if (/^https:\/\//i.test(v)) return v;
+    if (/^http:\/\//i.test(v)) return "https://" + v.slice(7);
+    if (/^[\w-]+(\.[\w-]+)+/.test(v)) return "https://" + v;
+    return null;
   }
-  return { start: s, end: e };
-}
 
-function countdown(o) {
-  const t = todayMid(), d = dayDiff(o.start, t);
-  if (d === 0) return "Today";
-  if (o.start < t && o.end >= t) return "Happening now";
-  if (d === 1) return "Tomorrow";
-  if (d > 1 && d < 14) return "In " + d + " days";
-  if (d >= 14 && d < 60) return "In " + Math.round(d / 7) + " weeks";
-  if (d >= 60) {
-    const m = Math.round(d / 30.44);
-    if (m < 12) return "In " + m + " months";
-    const y = Math.round(d / 365.25);
-    return y <= 1 ? "In a year" : "In " + y + " years";
+  function clean(raw, id) {
+    if (!raw || typeof raw.title !== "string" || !raw.title.trim() || typeof raw.date !== "string" || !DATE_RE.test(raw.date)) return null;
+    return {
+      id: id,
+      title: raw.title.trim(),
+      category: CATS[raw.category] ? raw.category : "other",
+      date: raw.date,
+      startTime: TIME_RE.test(str(raw.startTime)) ? raw.startTime : "",
+      endDate: DATE_RE.test(str(raw.endDate)) ? raw.endDate : "",
+      endTime: TIME_RE.test(str(raw.endTime)) ? raw.endTime : "",
+      yearly: raw.yearly === true,
+      location: str(raw.location), mapsLink: str(raw.mapsLink), notes: str(raw.notes), link: str(raw.link),
+      surprise: raw.surprise === true, maskedRaw: raw.masked === true,
+      memory: str(raw.memory),
+      ratings: raw.ratings && typeof raw.ratings === "object" ? raw.ratings : {},
+      createdBy: str(raw.createdBy), createdByName: str(raw.createdByName), createdAt: str(raw.createdAt)
+    };
   }
-  const ago = dayDiff(t, o.end);
-  if (ago <= 1) return "Yesterday";
-  if (ago < 14) return ago + " days ago";
-  if (ago < 60) return Math.round(ago / 7) + " weeks ago";
-  if (ago < 365) return Math.round(ago / 30.44) + " months ago";
-  const ya = Math.round(ago / 365.25);
-  return ya <= 1 ? "A year ago" : ya + " years ago";
-}
+  function cleanWish(raw, id) {
+    if (!raw || typeof raw.title !== "string" || !raw.title.trim()) return null;
+    return {
+      id: id, title: raw.title.trim(),
+      category: CATS[raw.category] ? raw.category : "other",
+      location: str(raw.location), note: str(raw.note), link: str(raw.link),
+      createdBy: str(raw.createdBy), createdByName: str(raw.createdByName), createdAt: str(raw.createdAt)
+    };
+  }
 
-function whenText(p, o) {
-  const multi = dayDiff(o.end, o.start) > 0;
-  const st = p.startTime ? fmtTime(p.startTime) : "";
-  const et = p.endTime ? fmtTime(p.endTime) : "";
-  if (!multi) return st && et ? st + " – " + et : st || "All day";
-  const days = dayDiff(o.end, o.start) + 1;
-  const a = fmtDay(o.start) + (st ? ", " + st : "");
-  const b = fmtDay(o.end) + (et ? ", " + et : "");
-  return a + " – " + b + (st || et ? "" : " (" + days + " days)");
-}
+  // A surprise someone else planned stays hidden until its day.
+  function isMasked(p) {
+    if (p.maskedRaw) return true;
+    return !!(A.hideSurprisesByDate && p.surprise && p.createdBy && p.createdBy !== state.me && p.date > isoDay(todayMid()));
+  }
+  const isMine = (p) => !!(p.createdBy && state.me && p.createdBy === state.me);
+  const canEdit = (p) => state.canWrite && !isMasked(p) && !(p.surprise && p.createdBy && !isMine(p));
 
-function calTimes(p) {
-  const s = parseDate(p.date);
-  if (!p.startTime) {
+  function occurrence(p) {
+    let s = parseDate(p.date);
     let e = p.endDate ? parseDate(p.endDate) : s;
     if (e < s) e = s;
-    return { allDay: true, start: s, end: addDays(e, 1) };
-  }
-  const st = p.startTime.split(":").map(Number);
-  const start = new Date(s.getFullYear(), s.getMonth(), s.getDate(), st[0], st[1]);
-  const ed = p.endDate ? parseDate(p.endDate) : s;
-  let end = null;
-  if (p.endTime) {
-    const et = p.endTime.split(":").map(Number);
-    end = new Date(ed.getFullYear(), ed.getMonth(), ed.getDate(), et[0], et[1]);
-    if (!p.endDate && end <= start) end = addDays(end, 1);
-  } else if (p.endDate && p.endDate !== p.date) {
-    end = new Date(ed.getFullYear(), ed.getMonth(), ed.getDate(), st[0], st[1]);
-  }
-  if (!end || end <= start) end = new Date(start.getTime() + CATS[p.category].dur * 60000);
-  return { allDay: false, start, end };
-}
-const ymd = (d) => "" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
-const ymdhm = (d) => ymd(d) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
-
-function details(p) {
-  const parts = [];
-  if (p.notes) parts.push(p.notes);
-  const link = safeLink(p.link);
-  if (link) parts.push(link);
-  return parts.join("\n\n");
-}
-
-function gcalUrl(p) {
-  const t = calTimes(p);
-  const q = new URLSearchParams();
-  q.set("action", "TEMPLATE");
-  q.set("text", p.title);
-  q.set("dates", t.allDay ? ymd(t.start) + "/" + ymd(t.end) : ymdhm(t.start) + "/" + ymdhm(t.end));
-  const d = details(p);
-  if (d) q.set("details", d);
-  if (p.location) q.set("location", p.location);
-  if (!t.allDay) { try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone; if (tz) q.set("ctz", tz); } catch (e) {} }
-  if (p.yearly) q.set("recur", "RRULE:FREQ=YEARLY");
-  return "https://calendar.google.com/calendar/render?" + q.toString();
-}
-
-const icsText = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
-function fold(line) {
-  const out = [], chars = Array.from(line);
-  while (chars.length > 70) out.push(chars.splice(0, 70).join(""));
-  out.push(chars.join(""));
-  return out.join("\r\n ");
-}
-function vevent(p) {
-  const t = calTimes(p), n = new Date();
-  const stamp = n.getUTCFullYear() + pad(n.getUTCMonth() + 1) + pad(n.getUTCDate()) + "T" + pad(n.getUTCHours()) + pad(n.getUTCMinutes()) + pad(n.getUTCSeconds()) + "Z";
-  const L = ["BEGIN:VEVENT", "UID:" + p.id.replace(/[^\w-]/g, "") + "@our-plans", "DTSTAMP:" + stamp];
-  if (t.allDay) L.push("DTSTART;VALUE=DATE:" + ymd(t.start), "DTEND;VALUE=DATE:" + ymd(t.end));
-  else L.push("DTSTART:" + ymdhm(t.start), "DTEND:" + ymdhm(t.end));
-  L.push("SUMMARY:" + icsText(p.title));
-  if (p.location) L.push("LOCATION:" + icsText(p.location));
-  const d = details(p);
-  if (d) L.push("DESCRIPTION:" + icsText(d));
-  if (p.yearly) L.push("RRULE:FREQ=YEARLY");
-  L.push("END:VEVENT");
-  return L.map(fold).join("\r\n");
-}
-const icsFile = (plans) => ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Our plans//EN", "CALSCALE:GREGORIAN"].concat(plans.map(vevent)).concat(["END:VCALENDAR", ""]).join("\r\n");
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50) || "plan";
-
-function downloadIcs(filename, text) {
-  try {
-    const blob = new Blob([text], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = filename; a.rel = "noopener";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-  } catch (e) {
-    toast("This browser couldn’t download the file.");
-  }
-}
-
-let toastTimer = null;
-function toast(msg) {
-  els.toast.textContent = msg;
-  els.toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => els.toast.classList.remove("show"), 3400);
-}
-
-/* ---------- rendering ---------- */
-function renderTitle() {
-  document.title = state.title;
-  els.gateTitle.textContent = state.title;
-  if (els.titleHost.querySelector("input")) return;
-  const editable = state.canWrite && state.loaded;
-  els.titleHost.innerHTML = '<button class="title-btn" type="button" id="titleBtn"' + (editable ? ' aria-label="Rename this page"' : " disabled") + ">" +
-    "<span>" + esc(state.title) + "</span>" + ICON_PEN + "</button>";
-}
-
-function renderStatus() {
-  let msg = "";
-  if (state.denied) msg = "This account doesn’t have access to the plans. Check that its email is in your Firestore rules, then sign in again.";
-  else if (state.offline) msg = "You’re offline. Changes you make will sync when you’re back online.";
-  els.status.textContent = msg;
-  els.addBtn.hidden = !(state.loaded && state.canWrite);
-}
-
-function renderChips() {
-  const keys = ["all"].concat(Object.keys(CATS));
-  els.chips.innerHTML = keys.map((k) => {
-    const label = k === "all" ? "All" : CATS[k].emoji + " " + CATS[k].plural;
-    return '<button type="button" class="chip" data-filter="' + k + '" aria-pressed="' + (state.filter === k) + '">' + esc(label) + "</button>";
-  }).join("");
-  document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
-}
-
-function addedBy(p) {
-  if (!p.createdBy) return "";
-  if (state.user && p.createdBy === state.user.uid) return "Added by you";
-  return p.createdByName ? "Added by " + p.createdByName : "";
-}
-
-function ticketHTML(x, hero) {
-  const { p, o } = x, c = CATS[p.category], s = o.start;
-  const showYear = s.getFullYear() !== new Date().getFullYear();
-  const link = safeLink(p.link);
-  const by = addedBy(p);
-  let h = '<article class="ticket cat-' + p.category + (hero ? " ticket--hero" : "") + '" data-id="' + esc(p.id) + '">';
-  h += '<div class="stub"><span class="dow">' + esc(s.toLocaleDateString([], { weekday: "short" })) + "</span>" +
-    '<span class="day">' + s.getDate() + "</span>" +
-    '<span class="mon">' + esc(s.toLocaleDateString([], { month: "short" })) + "</span>" +
-    (showYear ? '<span class="yr">' + s.getFullYear() + "</span>" : "") + "</div>";
-  h += '<div class="main"><div class="top"><span class="kind">' + c.emoji + " " + esc(c.label) + "</span>" +
-    '<span class="' + (hero ? "stamp" : "count") + '">' + esc(countdown(o)) + "</span></div>";
-  h += "<h3>" + esc(p.title) + "</h3>";
-  h += '<p class="when">' + esc(whenText(p, o)) + "</p>";
-  if (p.location) h += '<p class="where">' + ICON_PIN + "<span>" + esc(p.location) + "</span></p>";
-  if (p.yearly) h += '<p class="repeat">Every year since ' + parseDate(p.date).getFullYear() + "</p>";
-  if (p.notes) h += '<p class="notes">' + esc(p.notes) + "</p>";
-  if (link) h += '<p><a class="booking" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Tickets and booking</a></p>';
-  h += '<div class="actions">' +
-    '<a class="tbtn tbtn--gcal" href="' + esc(gcalUrl(p)) + '" target="_blank" rel="noopener noreferrer">' + ICON_CAL + "Add to Google Calendar</a>" +
-    '<button type="button" class="tbtn" data-act="ics">Download .ics</button>' +
-    (state.canWrite ? '<button type="button" class="tbtn" data-act="edit">Edit</button>' : "") +
-    "</div>";
-  if (by) h += '<p class="by">' + esc(by) + "</p>";
-  h += "</div></article>";
-  return h;
-}
-
-const byStart = (a, b) => (a.o.start - b.o.start) || (a.p.startTime || "").localeCompare(b.p.startTime || "") || a.p.title.localeCompare(b.p.title);
-
-function render() {
-  state.lastDay = isoDay(todayMid());
-  renderTitle();
-  renderStatus();
-  renderChips();
-  renderName();
-
-  if (!state.loaded) {
-    els.hero.innerHTML = '<p class="loading">Loading your plans…</p>';
-    els.list.innerHTML = "";
-    els.exportBox.hidden = true;
-    return;
-  }
-
-  const t = todayMid();
-  const items = state.plans.map((p) => ({ p, o: occurrence(p) }));
-  const upcoming = items.filter((x) => x.o.end >= t).sort(byStart);
-  const past = items.filter((x) => x.o.end < t).sort((a, b) => -byStart(a, b));
-  const hero = upcoming[0];
-
-  if (hero) {
-    els.hero.innerHTML = ticketHTML(hero, true);
-    if (!state.heroShown) {
-      state.heroShown = true;
-      const tk = els.hero.querySelector(".ticket");
-      if (tk) tk.classList.add("arrive");
+    if (p.yearly) {
+      const t = todayMid(), span = dayDiff(e, s);
+      let ns = new Date(t.getFullYear(), s.getMonth(), s.getDate());
+      if (addDays(ns, span) < t) ns = new Date(t.getFullYear() + 1, s.getMonth(), s.getDate());
+      if (ns > s) { s = ns; e = addDays(ns, span); }
     }
-  } else {
-    const hasAny = items.length > 0;
-    els.hero.innerHTML = '<div class="empty"><h3>' + (hasAny ? "Nothing coming up" : "Nothing planned yet") + "</h3>" +
-      "<p>" + (state.canWrite ? "Add a movie night, a concert or a weekend away, and it’ll show up here for both of you." : "When a plan is added, it’ll show up here.") + "</p>" +
-      (state.canWrite ? '<button type="button" class="btn btn-primary" data-act="add">Add a plan</button>' : "") + "</div>";
+    return { start: s, end: e };
   }
 
-  let list = state.view === "upcoming" ? upcoming.filter((x) => x !== hero) : past;
-  if (state.filter !== "all") list = list.filter((x) => x.p.category === state.filter);
+  function countdown(o) {
+    const t = todayMid(), d = dayDiff(o.start, t);
+    if (d === 0) return "Today";
+    if (o.start < t && o.end >= t) return "Happening now";
+    if (d === 1) return "Tomorrow";
+    if (d > 1 && d < 14) return "In " + d + " days";
+    if (d >= 14 && d < 60) return "In " + Math.round(d / 7) + " weeks";
+    if (d >= 60) {
+      const m = Math.round(d / 30.44);
+      if (m < 12) return "In " + m + " months";
+      const y = Math.round(d / 365.25);
+      return y <= 1 ? "In a year" : "In " + y + " years";
+    }
+    const ago = dayDiff(t, o.end);
+    if (ago <= 1) return "Yesterday";
+    if (ago < 14) return ago + " days ago";
+    if (ago < 60) return Math.round(ago / 7) + " weeks ago";
+    if (ago < 365) return Math.round(ago / 30.44) + " months ago";
+    const ya = Math.round(ago / 365.25);
+    return ya <= 1 ? "A year ago" : ya + " years ago";
+  }
 
-  if (!list.length) {
-    let msg;
-    if (state.view === "past") msg = state.filter === "all" ? "Plans you’ve already been to will show up here." : "No past " + CATS[state.filter].plural.toLowerCase() + " yet.";
-    else if (state.filter === "all") msg = hero ? "That’s everything coming up." : "";
-    else msg = "No upcoming " + CATS[state.filter].plural.toLowerCase() + (hero && hero.p.category === state.filter ? " after the next one." : " yet.");
-    els.list.innerHTML = msg ? '<p class="none">' + esc(msg) + "</p>" : "";
-  } else {
-    let html = "", cur = "", open = false;
-    list.forEach((x) => {
-      const key = x.o.start.getFullYear() + "-" + x.o.start.getMonth();
-      if (key !== cur) {
-        if (open) html += "</div>";
-        html += '<h2 class="month">' + esc(x.o.start.toLocaleDateString([], { month: "long", year: "numeric" })) + '</h2><div class="stack">';
-        cur = key; open = true;
-      }
-      html += ticketHTML(x, false);
+  function whenText(p, o) {
+    const multi = dayDiff(o.end, o.start) > 0;
+    const st = p.startTime ? fmtTime(p.startTime) : "";
+    const et = p.endTime ? fmtTime(p.endTime) : "";
+    if (!multi) return st && et ? st + " – " + et : st || "All day";
+    const days = dayDiff(o.end, o.start) + 1;
+    return fmtDay(o.start) + (st ? ", " + st : "") + " – " + fmtDay(o.end) + (et ? ", " + et : "") + (st || et ? "" : " (" + days + " days)");
+  }
+  function keepFreeText(p, o) {
+    if (dayDiff(o.end, o.start) > 0) return "Keep " + fmtDay(o.start) + " – " + fmtDay(o.end) + " free";
+    if (p.startTime) return "Keep " + fmtTime(p.startTime) + (p.endTime ? " – " + fmtTime(p.endTime) : "") + " free";
+    return "Keep the whole day free";
+  }
+
+  /* ---------- calendars and maps ---------- */
+  function calTimes(p) {
+    const s = parseDate(p.date);
+    if (!p.startTime) {
+      let e = p.endDate ? parseDate(p.endDate) : s;
+      if (e < s) e = s;
+      return { allDay: true, start: s, end: addDays(e, 1) };
+    }
+    const st = p.startTime.split(":").map(Number);
+    const start = new Date(s.getFullYear(), s.getMonth(), s.getDate(), st[0], st[1]);
+    const ed = p.endDate ? parseDate(p.endDate) : s;
+    let end = null;
+    if (p.endTime) {
+      const et = p.endTime.split(":").map(Number);
+      end = new Date(ed.getFullYear(), ed.getMonth(), ed.getDate(), et[0], et[1]);
+      if (!p.endDate && end <= start) end = addDays(end, 1);
+    } else if (p.endDate && p.endDate !== p.date) {
+      end = new Date(ed.getFullYear(), ed.getMonth(), ed.getDate(), st[0], st[1]);
+    }
+    if (!end || end <= start) end = new Date(start.getTime() + (CATS[p.category] || CATS.other).dur * 60000);
+    return { allDay: false, start: start, end: end };
+  }
+  const ymd = (d) => "" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+  const ymdhm = (d) => ymd(d) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
+
+  // What calendars get: a hidden surprise only shares its date and time.
+  function calView(p) {
+    if (!isMasked(p)) return p;
+    return Object.assign({}, p, { title: "🎁 Surprise plan", location: "", mapsLink: "", notes: "Details are revealed on the day.", link: "", yearly: false });
+  }
+  function details(p) {
+    const parts = [];
+    if (p.notes) parts.push(p.notes);
+    const link = safeLink(p.link), maps = safeLink(p.mapsLink);
+    if (link) parts.push("Tickets: " + link);
+    if (maps) parts.push("Map: " + maps);
+    return parts.join("\n\n");
+  }
+  function gcalUrl(p0) {
+    const p = calView(p0), t = calTimes(p);
+    const q = new URLSearchParams();
+    q.set("action", "TEMPLATE");
+    q.set("text", p.title);
+    q.set("dates", t.allDay ? ymd(t.start) + "/" + ymd(t.end) : ymdhm(t.start) + "/" + ymdhm(t.end));
+    const d = details(p);
+    if (d) q.set("details", d);
+    if (p.location) q.set("location", p.location);
+    if (!t.allDay) { try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone; if (tz) q.set("ctz", tz); } catch (e) {} }
+    if (p.yearly) q.set("recur", "RRULE:FREQ=YEARLY");
+    return "https://calendar.google.com/calendar/render?" + q.toString();
+  }
+
+  function coordsFromLink(u) {
+    if (!u) return null;
+    let s = u;
+    try { s = decodeURIComponent(u); } catch (e) {}
+    const m = s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) ||
+      s.match(/[?&](?:q|query|destination|ll|daddr)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/) ||
+      s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+    if (!m) return null;
+    const lat = Number(m[1]), lng = Number(m[2]);
+    if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+    return { lat: lat, lng: lng };
+  }
+  function directionsUrl(p) {
+    const link = safeLink(p.mapsLink);
+    const c = coordsFromLink(link);
+    if (c) return "https://www.google.com/maps/dir/?api=1&destination=" + c.lat + "," + c.lng;
+    if (link) return link;
+    if (p.location) return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(p.location);
+    return "";
+  }
+
+  const icsText = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+  function fold(line) {
+    const out = [], chars = Array.from(line);
+    while (chars.length > 70) out.push(chars.splice(0, 70).join(""));
+    out.push(chars.join(""));
+    return out.join("\r\n ");
+  }
+  function vevent(p0) {
+    const p = calView(p0), t = calTimes(p), n = new Date();
+    const stamp = n.getUTCFullYear() + pad(n.getUTCMonth() + 1) + pad(n.getUTCDate()) + "T" + pad(n.getUTCHours()) + pad(n.getUTCMinutes()) + pad(n.getUTCSeconds()) + "Z";
+    const L = ["BEGIN:VEVENT", "UID:" + String(p.id).replace(/[^\w-]/g, "") + "@our-plans", "DTSTAMP:" + stamp];
+    if (t.allDay) L.push("DTSTART;VALUE=DATE:" + ymd(t.start), "DTEND;VALUE=DATE:" + ymd(t.end));
+    else L.push("DTSTART:" + ymdhm(t.start), "DTEND:" + ymdhm(t.end));
+    L.push("SUMMARY:" + icsText(p.title));
+    if (p.location) L.push("LOCATION:" + icsText(p.location));
+    const d = details(p);
+    if (d) L.push("DESCRIPTION:" + icsText(d));
+    if (p.yearly) L.push("RRULE:FREQ=YEARLY");
+    L.push("END:VEVENT");
+    return L.map(fold).join("\r\n");
+  }
+  const icsFile = (plans) => ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Our plans//EN", "CALSCALE:GREGORIAN"].concat(plans.map(vevent)).concat(["END:VCALENDAR", ""]).join("\r\n");
+  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50) || "plan";
+
+  /* ---------- weather (Open-Meteo, free, no key) ---------- */
+  const geoMem = {}, fcMem = {};
+  function prefCountry() {
+    if (state.homeCC) return state.homeCC;
+    const m = (navigator.language || "").match(/-([A-Za-z]{2})$/);
+    return m ? m[1].toUpperCase() : "";
+  }
+  function geocodeOne(q) {
+    const key = q.toLowerCase();
+    if (geoMem[key]) return geoMem[key];
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem("op-geo:" + key) || "null"); } catch (e) {}
+    if (cached && (cached.lat != null || (cached.none && Date.now() - cached.t < 86400000))) {
+      geoMem[key] = Promise.resolve(cached.none ? null : cached);
+      return geoMem[key];
+    }
+    geoMem[key] = fetch("https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&name=" + encodeURIComponent(q))
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d) => {
+        const pref = prefCountry();
+        const rs = ((d && d.results) || []).filter((r) => r.feature_code !== "PCLI" && typeof r.latitude === "number");
+        let best = null, bestScore = -1;
+        rs.forEach((r) => {
+          let sc = 0;
+          if (pref && r.country_code === pref) sc += 2;
+          if (/^PPL/.test(r.feature_code || "")) sc += 1;
+          if (sc > bestScore) { best = r; bestScore = sc; }
+        });
+        const out = best ? { lat: best.latitude, lng: best.longitude, name: best.name, cc: best.country_code || "" } : null;
+        try { localStorage.setItem("op-geo:" + key, JSON.stringify(out || { none: true, t: Date.now() })); } catch (e) {}
+        return out;
+      })
+      .catch(() => { delete geoMem[key]; return null; });
+    return geoMem[key];
+  }
+  async function resolvePlace(p) {
+    const c = coordsFromLink(safeLink(p.mapsLink));
+    if (c) return { lat: c.lat, lng: c.lng, name: p.location ? p.location.split(",")[0].trim() : "" };
+    if (p.location) {
+      const parts = p.location.split(",").map((s) => s.trim()).filter((s) => s.length >= 2);
+      const cands = [p.location.trim()].concat(parts.slice().reverse()).filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 4);
+      for (const q of cands) { const g = await geocodeOne(q); if (g) return g; }
+    }
+    const home = (state.settings.homeCity || "").trim();
+    if (home) { const g = await geocodeOne(home); if (g) { state.homeCC = g.cc || state.homeCC; return g; } }
+    return null;
+  }
+  function forecast(lat, lng) {
+    const key = lat.toFixed(2) + "," + lng.toFixed(2);
+    const hit = fcMem[key];
+    if (hit && Date.now() - hit.t < 3600000) return hit.p;
+    const f = /^en-US$/i.test(navigator.language || "") ? "&temperature_unit=fahrenheit" : "";
+    const pr = fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat.toFixed(4) + "&longitude=" + lng.toFixed(4) +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=16" + f)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .catch(() => { delete fcMem[key]; return null; });
+    fcMem[key] = { t: Date.now(), p: pr };
+    return pr;
+  }
+  async function weatherFor(p, day) {
+    const diff = dayDiff(day, todayMid());
+    if (diff < 0 || diff > 15) return "";
+    const place = await resolvePlace(p);
+    if (!place) return "";
+    const d = await forecast(place.lat, place.lng);
+    if (!d || !d.daily || !Array.isArray(d.daily.time)) return "";
+    const i = d.daily.time.indexOf(isoDay(day));
+    if (i < 0) return "";
+    const hi = Math.round(d.daily.temperature_2m_max[i]), lo = Math.round(d.daily.temperature_2m_min[i]);
+    if (!isFinite(hi) || !isFinite(lo)) return "";
+    const w = WX[d.daily.weather_code ? d.daily.weather_code[i] : -1] || ["🌡️", ""];
+    const pop = d.daily.precipitation_probability_max ? d.daily.precipitation_probability_max[i] : null;
+    let s = w[0] + " " + (w[1] ? w[1] + ", " : "") + hi + "° / " + lo + "°";
+    if (typeof pop === "number" && pop >= 20) s += ", " + pop + "% chance of rain";
+    if (place.name) s += " in " + place.name;
+    return s;
+  }
+  function fillWeather() {
+    if (!A.weather) return;
+    document.querySelectorAll(".wx[data-wx]").forEach((el) => {
+      const p = state.plans.find((x) => x.id === el.dataset.wx);
+      if (!p) return;
+      weatherFor(p, occurrence(p).start).then((w) => { if (w && el.isConnected) el.textContent = w; }).catch(() => {});
     });
-    if (open) html += "</div>";
-    els.list.innerHTML = html;
-  }
-  els.exportBox.hidden = !items.length;
-}
-
-function renderName() {
-  const u = state.user;
-  els.nameCard.hidden = !(u && !u.displayName && !state.denied);
-  els.whoText.textContent = u ? "Signed in as " + (u.displayName ? u.displayName + " (" + u.email + ")" : u.email) : "";
-}
-
-/* ---------- views ---------- */
-function show(view) {
-  els.setupView.hidden = view !== "setup";
-  els.signinView.hidden = view !== "signin";
-  els.appView.hidden = view !== "app";
-}
-
-/* ---------- setup check ---------- */
-const cfg = window.PLANS_CONFIG && window.PLANS_CONFIG.firebase;
-const configured = cfg && typeof cfg.apiKey === "string" && cfg.apiKey && !/^PASTE/i.test(cfg.apiKey) && cfg.projectId && !/^your-project/.test(cfg.projectId);
-
-if (!configured) {
-  show("setup");
-} else {
-  start();
-}
-
-function start() {
-  const app = initializeApp(cfg);
-  const auth = getAuth(app);
-  let db;
-  try {
-    db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
-  } catch (e) {
-    db = getFirestore(app);
-  }
-  const plansCol = collection(db, "plans");
-  const settingsRef = doc(db, "settings", "main");
-  let unsubs = [];
-
-  function stopData() { unsubs.forEach((u) => { try { u(); } catch (e) {} }); unsubs = []; }
-
-  function startData() {
-    stopData();
-    state.loaded = false; state.denied = false; state.canWrite = true; state.plans = [];
-    render();
-    unsubs.push(onSnapshot(plansCol, (snap) => {
-      state.plans = snap.docs.map((d) => clean(d.data(), d.id)).filter(Boolean);
-      state.loaded = true;
-      render();
-    }, (err) => {
-      state.loaded = true;
-      if (err && err.code === "permission-denied") { state.denied = true; state.canWrite = false; }
-      else toast("Couldn’t load your plans. Check your connection and reopen the page.");
-      render();
-    }));
-    unsubs.push(onSnapshot(settingsRef, (s) => {
-      const d = s.exists() ? s.data() : null;
-      const t = d && typeof d.title === "string" && d.title.trim() ? d.title.trim() : DEFAULT_TITLE;
-      if (t !== state.title) { state.title = t; renderTitle(); }
-    }, () => {}));
   }
 
-  function writeError(err) {
-    if (err && err.code === "permission-denied") {
-      state.denied = true; state.canWrite = false; render();
-      return "This account isn’t allowed to change the plans.";
+  /* ---------- names ---------- */
+  const nameSpan = (uid, fallback) => '<span class="nm" data-uid="' + esc(uid) + '">' + esc(fallback || "") + "</span>";
+  function fillNames() {
+    if (!A.names) return;
+    const nodes = Array.from(document.querySelectorAll(".nm[data-uid]"));
+    const ids = Array.from(new Set(nodes.map((n) => n.dataset.uid).filter((id) => id && id !== state.me)));
+    if (!ids.length) return;
+    A.names(ids).then((map) => {
+      if (!map) return;
+      nodes.forEach((n) => {
+        const nm = map[n.dataset.uid];
+        if (!nm) return;
+        n.textContent = nm;
+        const holder = n.closest("[data-needs-name]");
+        if (holder) holder.hidden = false;
+      });
+    }).catch(() => {});
+  }
+
+  /* ---------- toast ---------- */
+  let toastTimer = null;
+  function toast(msg) {
+    E.toast.textContent = msg;
+    E.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => E.toast.classList.remove("show"), 3400);
+  }
+  const errMsg = (e) => (A.errorMessage ? A.errorMessage(e) : "Couldn’t save that change. Try again.");
+
+  /* ---------- rendering ---------- */
+  function renderTitle() {
+    const title = state.settings.title || DEFAULT_TITLE;
+    document.title = title;
+    const gate = document.getElementById("gateTitle");
+    if (gate) gate.textContent = title;
+    if (E.titleHost.querySelector("input")) return;
+    const editable = state.canWrite && state.loaded;
+    E.titleHost.innerHTML = '<button class="title-btn" type="button" id="titleBtn"' + (editable ? ' aria-label="Rename this page"' : " disabled") + ">" +
+      "<span>" + esc(title) + "</span>" + ICON_PEN + "</button>";
+  }
+  function renderStatus() {
+    E.status.textContent = state.status || "";
+    E.addBtn.hidden = !(state.loaded && state.canWrite);
+    E.settingsBtn.hidden = !(state.loaded && state.canWrite);
+  }
+  function togetherText() {
+    const s = state.settings.togetherSince;
+    if (!DATE_RE.test(s || "")) return "";
+    const start = parseDate(s), t = todayMid(), days = dayDiff(t, start);
+    if (days < 0) return "";
+    const before = t.getMonth() < start.getMonth() || (t.getMonth() === start.getMonth() && t.getDate() < start.getDate());
+    const yrs = t.getFullYear() - start.getFullYear() - (before ? 1 : 0);
+    if (days > 0 && t.getMonth() === start.getMonth() && t.getDate() === start.getDate()) {
+      return "🎉 Happy anniversary! " + yrs + (yrs === 1 ? " year" : " years") + " together today";
     }
-    if (err && err.code === "resource-exhausted") return "The free daily limit is used up. Try again tomorrow.";
-    return "Couldn’t save that change. Check your connection and try again.";
+    if (days === 0) return "❤️ Together since today";
+    return "❤️ " + days.toLocaleString() + (days === 1 ? " day" : " days") + " together";
   }
-  const savedMsg = () => (navigator.onLine ? "Plan saved" : "Plan saved. It’ll sync when you’re back online.");
-
-  /* auth */
-  onAuthStateChanged(auth, (user) => {
-    state.user = user;
-    if (user) { show("app"); startData(); maybeShowInstall(); }
-    else { stopData(); state.loaded = false; show("signin"); }
-  });
-
-  const authMessage = (code) => ({
-    "auth/invalid-credential": "That email and password don’t match. Try again, or reset your password.",
-    "auth/wrong-password": "That email and password don’t match. Try again, or reset your password.",
-    "auth/user-not-found": "That email and password don’t match. Try again, or reset your password.",
-    "auth/invalid-email": "Enter a valid email address.",
-    "auth/missing-password": "Enter your password.",
-    "auth/too-many-requests": "Too many tries. Wait a few minutes, or reset your password.",
-    "auth/network-request-failed": "Can’t connect. Check your internet and try again.",
-    "auth/user-disabled": "This account has been turned off in Firebase."
-  }[code] || "Couldn’t sign in. Try again.");
-
-  function setSigninMsg(text, ok) {
-    els.signinMsg.textContent = text;
-    els.signinMsg.className = "msg " + (ok ? "ok" : "bad");
+  function renderTogether() {
+    const t = togetherText();
+    if (t) E.together.textContent = t;
+    else if (state.loaded && state.canWrite) E.together.innerHTML = '<button type="button" class="linkbtn" data-act="settings">❤️ Add the day you got together</button>';
+    else E.together.textContent = "";
+  }
+  function renderChips() {
+    const keys = ["all"].concat(Object.keys(CATS));
+    E.chips.innerHTML = keys.map((k) => {
+      const label = k === "all" ? "All" : CATS[k].emoji + " " + CATS[k].plural;
+      return '<button type="button" class="chip" data-filter="' + k + '" aria-pressed="' + (state.filter === k) + '">' + esc(label) + "</button>";
+    }).join("");
+    document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
+    E.wishSeg.textContent = state.wishes.length ? "Wishlist (" + state.wishes.length + ")" : "Wishlist";
   }
 
-  els.signinForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const email = els.sEmail.value.trim();
-    const pass = els.sPass.value;
-    if (!email) { setSigninMsg("Enter your email."); els.sEmail.focus(); return; }
-    if (!pass) { setSigninMsg("Enter your password."); els.sPass.focus(); return; }
-    els.signinBtn.disabled = true; els.signinBtn.textContent = "Signing in…";
-    try {
-      await signInWithEmailAndPassword(auth, email, pass);
-      setSigninMsg("");
-      els.sPass.value = "";
-    } catch (err) {
-      setSigninMsg(authMessage(err && err.code));
-    } finally {
-      els.signinBtn.disabled = false; els.signinBtn.textContent = "Sign in";
+  function starsText(n) { return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
+  function ratingsFor(p) {
+    const list = (A.ratingList ? A.ratingList(p) : []).filter((r) => r.stars >= 1 && r.stars <= 5);
+    return list.sort((a, b) => (a.id === state.me ? -1 : b.id === state.me ? 1 : 0));
+  }
+  function memoryHTML(p) {
+    const rs = ratingsFor(p);
+    if (!p.memory && !rs.length) return "";
+    let h = '<div class="memory">';
+    if (p.memory) h += '<p class="memtext">“' + esc(p.memory) + "”</p>";
+    if (rs.length) {
+      h += '<p class="ratings">' + rs.map((r) => {
+        const who = r.id === state.me ? "You" : nameSpan(r.id, r.name || "Them");
+        return "<span>" + who + ' <span class="st" aria-label="' + r.stars + ' out of 5">' + starsText(r.stars) + "</span></span>";
+      }).join("") + "</p>";
     }
-  });
-
-  els.forgotBtn.addEventListener("click", async () => {
-    const email = els.sEmail.value.trim();
-    if (!email) { setSigninMsg("Enter your email above first, then tap Forgot password."); els.sEmail.focus(); return; }
-    try {
-      await sendPasswordResetEmail(auth, email);
-      setSigninMsg("If that email has an account, a reset link is on its way. Check your inbox and spam folder.", true);
-    } catch (err) {
-      setSigninMsg(err && err.code === "auth/invalid-email" ? "Enter a valid email address." : "Couldn’t send the reset email. Try again.");
-    }
-  });
-
-  els.signoutBtn.addEventListener("click", async () => {
-    stopData();
-    try { await signOut(auth); } catch (e) {}
-  });
-
-  els.nameForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const name = els.nameInput.value.trim().slice(0, 40);
-    if (!name || !auth.currentUser) { els.nameInput.focus(); return; }
-    try {
-      await updateProfile(auth.currentUser, { displayName: name });
-      state.user = auth.currentUser;
-      render();
-      toast("Name saved");
-    } catch (err) {
-      toast("Couldn’t save your name. Check your connection and try again.");
-    }
-  });
-
-  /* data writes */
-  function savePlan(id, data) {
-    const ref = id ? doc(db, "plans", id) : doc(plansCol);
-    return setDoc(ref, data);
+    return h + "</div>";
+  }
+  function byLine(p, verb) {
+    if (!p.createdBy) return "";
+    if (isMine(p)) return '<p class="by">' + verb + " by you</p>";
+    const has = !!p.createdByName;
+    return '<p class="by" data-needs-name' + (has ? "" : " hidden") + ">" + verb + " by " + nameSpan(p.createdBy, p.createdByName) + "</p>";
   }
 
-  /* form */
-  els.types.innerHTML = Object.keys(CATS).map((k, i) =>
-    '<label class="cat-' + k + '"><input type="radio" name="cat" value="' + k + '"' + (i === 0 ? " checked" : "") + ">" +
-    "<span>" + CATS[k].emoji + " " + esc(CATS[k].label) + "</span></label>").join("");
+  function stubHTML(s) {
+    const showYear = s.getFullYear() !== new Date().getFullYear();
+    return '<div class="stub"><span class="dow">' + esc(s.toLocaleDateString([], { weekday: "short" })) + "</span>" +
+      '<span class="day">' + s.getDate() + "</span>" +
+      '<span class="mon">' + esc(s.toLocaleDateString([], { month: "short" })) + "</span>" +
+      (showYear ? '<span class="yr">' + s.getFullYear() + "</span>" : "") + "</div>";
+  }
 
-  let delArmTimer = null;
-  function disarmDelete() { clearTimeout(delArmTimer); els.delBtn.classList.remove("armed"); els.delBtn.textContent = "Delete plan"; }
+  function ticketHTML(x, hero, past) {
+    const p = x.p, o = x.o;
+    const masked = isMasked(p);
+    const dl = A.canDownload && A.canDownload();
+    const top = (kind) => '<div class="top"><span class="kind">' + kind + "</span>" + '<span class="' + (hero ? "stamp" : "count") + '">' + esc(countdown(o)) + "</span></div>";
 
-  function openForm(p) {
+    if (masked) {
+      let h = '<article class="ticket cat-surprise masked' + (hero ? " ticket--hero" : "") + '" data-id="' + esc(p.id) + '">' + stubHTML(o.start);
+      h += '<div class="main">' + top("🎁 Surprise");
+      h += "<h3>Something special is planned</h3>";
+      h += '<p class="when">' + esc(keepFreeText(p, o)) + "</p>";
+      h += '<p class="repeat">The details appear on the day.</p>';
+      h += '<div class="actions"><a class="tbtn tbtn--gcal" href="' + esc(gcalUrl(p)) + '" target="_blank" rel="noopener noreferrer">' + ICON_CAL + "Add to Google Calendar</a>" +
+        (dl ? '<button type="button" class="tbtn" data-act="ics">Download .ics</button>' : "") + "</div>";
+      h += byLine(p, "Planned");
+      return h + "</div></article>";
+    }
+
+    const c = CATS[p.category];
+    const link = safeLink(p.link);
+    let h = '<article class="ticket cat-' + p.category + (hero ? " ticket--hero" : "") + '" data-id="' + esc(p.id) + '">' + stubHTML(o.start);
+    h += '<div class="main">' + top(c.emoji + " " + esc(c.label));
+    h += "<h3>" + esc(p.title) + "</h3>";
+    if (p.surprise) {
+      const hiddenStill = p.date > isoDay(todayMid());
+      if (isMine(p)) h += '<p class="badge">🎁 ' + (hiddenStill ? "Surprise, hidden until the day" : "Surprise") + "</p>";
+      else if (p.createdBy) h += '<p class="badge">🎁 Surprise from ' + nameSpan(p.createdBy, p.createdByName || "your partner") + "!</p>";
+    }
+    h += '<p class="when">' + esc(whenText(p, o)) + "</p>";
+    if (p.location) h += '<p class="where">' + ICON_PIN + "<span>" + esc(p.location) + "</span></p>";
+    if (A.weather && !past) {
+      const dd = dayDiff(o.start, todayMid());
+      if (dd >= 0 && dd <= 15 && (p.location || p.mapsLink || state.settings.homeCity)) h += '<p class="wx" data-wx="' + esc(p.id) + '"></p>';
+    }
+    if (p.yearly) h += '<p class="repeat">Every year since ' + parseDate(p.date).getFullYear() + "</p>";
+    if (p.notes) h += '<p class="notes">' + esc(p.notes) + "</p>";
+    if (link) h += '<p><a class="booking" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Tickets and booking</a></p>';
+
+    h += '<div class="actions">';
+    if (!past) {
+      h += '<a class="tbtn tbtn--gcal" href="' + esc(gcalUrl(p)) + '" target="_blank" rel="noopener noreferrer">' + ICON_CAL + "Add to Google Calendar</a>";
+      const dir = directionsUrl(p);
+      if (dir) h += '<a class="tbtn" href="' + esc(dir) + '" target="_blank" rel="noopener noreferrer">' + ICON_NAV + "Directions</a>";
+      if (dl) h += '<button type="button" class="tbtn" data-act="ics">Download .ics</button>';
+    } else if (state.canWrite) {
+      const mine = ratingsFor(p).some((r) => r.id === state.me);
+      const label = mine ? "Edit memory" : p.memory ? "⭐ Add your rating" : "⭐ Add a memory";
+      h += '<button type="button" class="tbtn tbtn--gcal" data-act="mem">' + label + "</button>";
+    }
+    if (canEdit(p)) h += '<button type="button" class="tbtn" data-act="edit">Edit</button>';
+    h += "</div>";
+    if (past) h += memoryHTML(p);
+    h += byLine(p, "Added");
+    return h + "</div></article>";
+  }
+
+  function wishHTML(w) {
+    const c = CATS[w.category], link = safeLink(w.link);
+    let h = '<article class="wish cat-' + w.category + '" data-wid="' + esc(w.id) + '">';
+    h += '<span class="kind">' + c.emoji + " " + esc(c.label) + "</span>";
+    h += "<h3>" + esc(w.title) + "</h3>";
+    if (w.location) h += '<p class="where">' + ICON_PIN + "<span>" + esc(w.location) + "</span></p>";
+    if (w.note) h += '<p class="note">' + esc(w.note) + "</p>";
+    if (link) h += '<p><a class="booking" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Open link</a></p>';
+    if (state.canWrite) h += '<div class="actions"><button type="button" class="tbtn tbtn--gcal" data-act="wish-plan">Make it a plan</button><button type="button" class="tbtn" data-act="wish-edit">Edit</button></div>';
+    if (w.createdBy) {
+      h += isMine(w) ? '<p class="by">Added by you</p>'
+        : '<p class="by" data-needs-name' + (w.createdByName ? "" : " hidden") + ">Added by " + nameSpan(w.createdBy, w.createdByName) + "</p>";
+    }
+    return h + "</article>";
+  }
+
+  function filteredWishes() {
+    let items = state.wishes.slice().sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+    if (state.filter !== "all") items = items.filter((w) => w.category === state.filter);
+    return items;
+  }
+  function renderWishlist() {
+    const items = filteredWishes();
+    let h = '<div class="wish-tools">';
+    if (state.canWrite) h += '<button type="button" class="btn btn-primary" data-act="wish-add">' + ICON_PLUS + "Add an idea</button>";
+    if (items.length >= 2) h += '<button type="button" class="btn btn-ghost" data-act="spin">🎲 Can’t decide? Spin</button>';
+    h += "</div>";
+    if (!items.length) {
+      const msg = state.filter === "all"
+        ? "Keep movies you want to watch, places you want to go and food you want to try here. When you book one, turn it into a plan."
+        : "No " + CATS[state.filter].plural.toLowerCase() + " on the wishlist yet.";
+      h += '<p class="none">' + esc(msg) + "</p>";
+    } else {
+      h += '<div class="stack">' + items.map(wishHTML).join("") + "</div>";
+    }
+    E.list.innerHTML = h;
+  }
+
+  function renderOnThisDay() {
+    const t = todayMid();
+    const hits = state.plans.filter((p) => {
+      if (p.yearly || isMasked(p)) return false;
+      const d = parseDate(p.date);
+      return d.getMonth() === t.getMonth() && d.getDate() === t.getDate() && d.getFullYear() < t.getFullYear();
+    }).sort((a, b) => b.date.localeCompare(a.date));
+    if (!hits.length) { E.otd.hidden = true; E.otd.innerHTML = ""; return; }
+    E.otd.innerHTML = '<div class="otd-card"><h2>On this day</h2>' + hits.map((p) =>
+      '<p><span class="yr">' + p.date.slice(0, 4) + "</span>" + CATS[p.category].emoji + " " + esc(p.title) +
+      (p.memory ? '<span class="mem-q">“' + esc(p.memory) + "”</span>" : "") + "</p>").join("") + "</div>";
+    E.otd.hidden = false;
+  }
+
+  const byStart = (a, b) => (a.o.start - b.o.start) || (a.p.startTime || "").localeCompare(b.p.startTime || "") || a.p.title.localeCompare(b.p.title);
+
+  function render() {
+    state.lastDay = isoDay(todayMid());
+    renderTitle();
+    renderStatus();
+    renderTogether();
+    renderChips();
+
+    if (!state.loaded) {
+      E.hero.innerHTML = '<p class="loading">Loading your plans…</p>';
+      E.list.innerHTML = "";
+      E.exportBox.hidden = true;
+      E.otd.hidden = true;
+      return;
+    }
+
+    const t = todayMid();
+    const items = state.plans.map((p) => ({ p: p, o: occurrence(p) }));
+    const upcoming = items.filter((x) => x.o.end >= t).sort(byStart);
+    const past = items.filter((x) => x.o.end < t).sort((a, b) => -byStart(a, b));
+    const hero = upcoming[0];
+
+    if (hero) {
+      E.hero.innerHTML = ticketHTML(hero, true, false);
+      if (!state.heroShown) {
+        state.heroShown = true;
+        const tk = E.hero.querySelector(".ticket");
+        if (tk) tk.classList.add("arrive");
+      }
+    } else {
+      E.hero.innerHTML = '<div class="empty"><h3>' + (items.length ? "Nothing coming up" : "Nothing planned yet") + "</h3>" +
+        "<p>" + (state.canWrite ? "Add a movie night, a concert or a weekend away, and it’ll show up here for both of you." : "When a plan is added, it’ll show up here.") + "</p>" +
+        (state.canWrite ? '<button type="button" class="btn btn-primary" data-act="add">Add a plan</button>' : "") + "</div>";
+    }
+
+    renderOnThisDay();
+
+    if (state.view === "wishlist") {
+      renderWishlist();
+    } else {
+      const isPast = state.view === "past";
+      let list = isPast ? past : upcoming.filter((x) => x !== hero);
+      if (state.filter !== "all") list = list.filter((x) => !isMasked(x.p) && x.p.category === state.filter);
+      if (!list.length) {
+        let msg;
+        if (isPast) msg = state.filter === "all" ? "Plans you’ve already been to will show up here, ready for a memory and a rating." : "No past " + CATS[state.filter].plural.toLowerCase() + " yet.";
+        else if (state.filter === "all") msg = hero ? "That’s everything coming up." : "";
+        else msg = "No upcoming " + CATS[state.filter].plural.toLowerCase() + (hero && hero.p.category === state.filter && !isMasked(hero.p) ? " after the next one." : " yet.");
+        E.list.innerHTML = msg ? '<p class="none">' + esc(msg) + "</p>" : "";
+      } else {
+        let html = "", cur = "", open = false;
+        list.forEach((x) => {
+          const key = x.o.start.getFullYear() + "-" + x.o.start.getMonth();
+          if (key !== cur) {
+            if (open) html += "</div>";
+            html += '<h2 class="month">' + esc(x.o.start.toLocaleDateString([], { month: "long", year: "numeric" })) + '</h2><div class="stack">';
+            cur = key; open = true;
+          }
+          html += ticketHTML(x, false, isPast);
+        });
+        if (open) html += "</div>";
+        E.list.innerHTML = html;
+      }
+    }
+
+    E.exportBox.hidden = !(A.canDownload && A.canDownload() && items.length);
+    fillNames();
+    fillWeather();
+  }
+
+  /* ---------- dialogs ---------- */
+  function openModal(d) { if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", ""); }
+  function closeModal(d) { if (d.open) { if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); } }
+  [E.dlg, E.wishDlg, E.memDlg, E.spinDlg, E.setDlg].forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) closeModal(d); }));
+
+  function buildTypes(host, name) {
+    host.innerHTML = Object.keys(CATS).map((k, i) =>
+      '<label class="cat-' + k + '"><input type="radio" name="' + name + '" value="' + k + '"' + (i === 0 ? " checked" : "") + ">" +
+      "<span>" + CATS[k].emoji + " " + esc(CATS[k].label) + "</span></label>").join("");
+  }
+  buildTypes(E.types, "cat");
+  buildTypes(E.wTypes, "wcat");
+
+  function twoStep(btn, label, armedLabel) {
+    let timer = null;
+    return {
+      disarm() { clearTimeout(timer); btn.classList.remove("armed"); btn.textContent = label; },
+      tryArm() {
+        if (btn.classList.contains("armed")) return false;
+        btn.classList.add("armed"); btn.textContent = armedLabel;
+        clearTimeout(timer); timer = setTimeout(() => this.disarm(), 4000);
+        return true;
+      }
+    };
+  }
+  const planDel = twoStep(E.delBtn, "Delete plan", "Tap again to delete");
+  const wishDel = twoStep(E.wDel, "Remove idea", "Tap again to remove");
+
+  /* plan form */
+  function openForm(p, wish) {
     state.editingId = p ? p.id : null;
-    els.dlgTitle.textContent = p ? "Edit plan" : "Add a plan";
-    els.formErr.textContent = "";
-    els.fTitle.value = p ? p.title : "";
-    const cat = p ? p.category : (state.filter !== "all" ? state.filter : "movie");
-    const r = els.types.querySelector('input[value="' + cat + '"]');
+    state.fromWishId = wish ? wish.id : null;
+    E.dlgTitle.textContent = p ? "Edit plan" : "Add a plan";
+    E.formErr.textContent = "";
+    const src = p || {};
+    E.fTitle.value = p ? p.title : wish ? wish.title : "";
+    const cat = p ? p.category : wish ? wish.category : (state.filter !== "all" ? state.filter : "movie");
+    const r = E.types.querySelector('input[value="' + cat + '"]');
     if (r) r.checked = true;
-    els.fDate.value = p ? p.date : "";
-    els.fTime.value = p ? p.startTime : "";
-    els.fEndDate.value = p ? p.endDate : "";
-    els.fEndTime.value = p ? p.endTime : "";
-    els.fYearly.checked = p ? p.yearly : false;
-    els.fLoc.value = p ? p.location : "";
-    els.fNotes.value = p ? p.notes : "";
-    els.fLink.value = p ? p.link : "";
-    els.delBtn.hidden = !p;
-    disarmDelete();
-    if (typeof els.dlg.showModal === "function") els.dlg.showModal(); else els.dlg.setAttribute("open", "");
-    setTimeout(() => els.fTitle.focus(), 30);
-  }
-  function closeForm() {
-    disarmDelete();
-    if (els.dlg.open) { if (typeof els.dlg.close === "function") els.dlg.close(); else els.dlg.removeAttribute("open"); }
+    E.fDate.value = src.date || "";
+    E.fTime.value = src.startTime || "";
+    E.fEndDate.value = src.endDate || "";
+    E.fEndTime.value = src.endTime || "";
+    E.fYearly.checked = !!src.yearly;
+    E.fLoc.value = p ? p.location : wish ? wish.location : "";
+    E.fMaps.value = src.mapsLink || "";
+    E.fNotes.value = p ? p.notes : wish ? wish.note : "";
+    E.fLink.value = p ? p.link : wish ? wish.link : "";
+    E.fSurprise.checked = !!src.surprise;
+    E.surpriseField.hidden = !(A.supportsSurprise && A.supportsSurprise());
+    E.delBtn.hidden = !p;
+    planDel.disarm();
+    openModal(E.dlg);
+    setTimeout(() => (wish ? E.fDate : E.fTitle).focus(), 30);
   }
 
-  els.form.addEventListener("submit", (e) => {
+  E.form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    els.formErr.textContent = "";
-    const title = els.fTitle.value.trim();
-    const date = els.fDate.value, startTime = els.fTime.value, endTime = els.fEndTime.value;
-    let endDate = els.fEndDate.value;
-    let link = els.fLink.value.trim();
-    const catInput = els.types.querySelector('input[name="cat"]:checked');
-    const fail = (msg, el) => { els.formErr.textContent = msg; if (el) el.focus(); };
-
-    if (!title) return fail("Give the plan a name.", els.fTitle);
-    if (!DATE_RE.test(date)) return fail("Pick a date for the plan.", els.fDate);
-    if (endDate && !DATE_RE.test(endDate)) return fail("The end date isn’t a valid date.", els.fEndDate);
-    if (endDate && endDate < date) return fail("The end date is before the start. Pick a later end date.", els.fEndDate);
-    if (endTime && !startTime) return fail("Add a start time too, or clear the end time.", els.fTime);
-    if (endDate === date) endDate = "";
-    if (link && !/^https:\/\//i.test(link)) {
-      if (/^http:\/\//i.test(link)) link = "https://" + link.slice(7);
-      else if (/^[\w-]+(\.[\w-]+)+/.test(link)) link = "https://" + link;
-      else return fail("The booking link should start with https://", els.fLink);
-    }
-
+    E.formErr.textContent = "";
+    const fail = (msg, el) => { E.formErr.textContent = msg; if (el) el.focus(); };
+    const title = E.fTitle.value.trim();
+    const date = E.fDate.value, startTime = E.fTime.value, endTime = E.fEndTime.value;
+    let endDate = E.fEndDate.value;
+    const catInput = E.types.querySelector('input[name="cat"]:checked');
     const existing = state.editingId ? state.plans.find((p) => p.id === state.editingId) : null;
-    const u = state.user;
+    const surprise = !E.surpriseField.hidden && E.fSurprise.checked;
+    const today = isoDay(todayMid());
+
+    if (!title) return fail("Give the plan a name.", E.fTitle);
+    if (!DATE_RE.test(date)) return fail("Pick a date for the plan.", E.fDate);
+    if (endDate && !DATE_RE.test(endDate)) return fail("The end date isn’t a valid date.", E.fEndDate);
+    if (endDate && endDate < date) return fail("The end date is before the start. Pick a later end date.", E.fEndDate);
+    if (endTime && !startTime) return fail("Add a start time too, or clear the end time.", E.fTime);
+    if (surprise && E.fYearly.checked) return fail("A surprise can’t repeat every year. Untick one of them.", E.fSurprise);
+    if (surprise && !(existing && existing.surprise) && date <= today) return fail("A surprise needs a date after today.", E.fDate);
+    if (endDate === date) endDate = "";
+    const link = normLink(E.fLink.value);
+    if (link === null) return fail("The booking link should start with https://", E.fLink);
+    const maps = normLink(E.fMaps.value);
+    if (maps === null) return fail("The Maps link should start with https://", E.fMaps);
+
+    let createdBy = existing ? existing.createdBy : (state.me || "");
+    let createdByName = existing ? existing.createdByName : (A.myName ? A.myName() : "");
+    if (surprise && existing && existing.createdBy !== state.me && state.me) {
+      createdBy = state.me;
+      createdByName = A.myName ? A.myName() : "";
+    }
     const now = new Date().toISOString();
     const data = {
       title: title.slice(0, 120),
       category: catInput && CATS[catInput.value] ? catInput.value : "other",
-      date, startTime: startTime || "", endDate: endDate || "", endTime: endTime || "",
-      yearly: els.fYearly.checked,
-      location: els.fLoc.value.trim().slice(0, 200),
-      notes: els.fNotes.value.trim().slice(0, 2000),
+      date: date, startTime: startTime || "", endDate: endDate || "", endTime: endTime || "",
+      yearly: E.fYearly.checked,
+      location: E.fLoc.value.trim().slice(0, 200),
+      mapsLink: maps.slice(0, 800),
+      notes: E.fNotes.value.trim().slice(0, 2000),
       link: link.slice(0, 600),
-      createdBy: existing ? existing.createdBy : (u ? u.uid : ""),
-      createdByName: existing ? existing.createdByName : (u ? (u.displayName || (u.email || "").split("@")[0]) : ""),
+      surprise: surprise,
+      createdBy: createdBy, createdByName: createdByName,
       createdAt: existing && existing.createdAt ? existing.createdAt : now,
       updatedAt: now
     };
 
-    // The change shows up right away; Firebase syncs it in the background.
-    savePlan(state.editingId, data).catch((err) => toast(writeError(err)));
-    closeForm();
-    toast(savedMsg());
-  });
-
-  els.cancelBtn.addEventListener("click", closeForm);
-  els.dlg.addEventListener("close", disarmDelete);
-  els.dlg.addEventListener("click", (e) => { if (e.target === els.dlg) closeForm(); });
-
-  els.delBtn.addEventListener("click", () => {
-    if (!els.delBtn.classList.contains("armed")) {
-      els.delBtn.classList.add("armed");
-      els.delBtn.textContent = "Tap again to delete";
-      clearTimeout(delArmTimer);
-      delArmTimer = setTimeout(disarmDelete, 4000);
-      return;
+    E.saveBtn.disabled = true; E.saveBtn.textContent = "Saving…";
+    try {
+      await A.savePlan(state.editingId, data, existing);
+      const fromWish = state.fromWishId;
+      closeModal(E.dlg);
+      if (fromWish) {
+        A.deleteWish(fromWish).catch((err) => toast(errMsg(err)));
+        toast("Plan saved and taken off the wishlist");
+      } else {
+        toast(A.savedMessage ? A.savedMessage() : "Plan saved");
+      }
+    } catch (err) {
+      E.formErr.textContent = errMsg(err);
+    } finally {
+      E.saveBtn.disabled = false; E.saveBtn.textContent = "Save plan";
     }
-    const id = state.editingId;
-    disarmDelete();
-    deleteDoc(doc(db, "plans", id)).catch((err) => toast(writeError(err)));
-    closeForm();
-    toast("Plan deleted");
+  });
+  E.cancelBtn.addEventListener("click", () => closeModal(E.dlg));
+  E.dlg.addEventListener("close", () => planDel.disarm());
+  E.delBtn.addEventListener("click", async () => {
+    if (planDel.tryArm()) return;
+    const id = state.editingId, existing = state.plans.find((p) => p.id === id);
+    planDel.disarm();
+    E.delBtn.disabled = true;
+    try { await A.deletePlan(id, existing); closeModal(E.dlg); toast("Plan deleted"); }
+    catch (err) { E.formErr.textContent = errMsg(err); }
+    finally { E.delBtn.disabled = false; }
   });
 
-  /* rename */
-  els.titleHost.addEventListener("click", (e) => {
+  /* wishlist form */
+  function openWish(w) {
+    state.editingWishId = w ? w.id : null;
+    E.wishDlgTitle.textContent = w ? "Edit idea" : "Add an idea";
+    E.wishErr.textContent = "";
+    E.wTitle.value = w ? w.title : "";
+    const cat = w ? w.category : (state.filter !== "all" ? state.filter : "movie");
+    const r = E.wTypes.querySelector('input[value="' + cat + '"]');
+    if (r) r.checked = true;
+    E.wLoc.value = w ? w.location : "";
+    E.wNote.value = w ? w.note : "";
+    E.wLink.value = w ? w.link : "";
+    E.wDel.hidden = !w;
+    wishDel.disarm();
+    openModal(E.wishDlg);
+    setTimeout(() => E.wTitle.focus(), 30);
+  }
+  E.wishForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    E.wishErr.textContent = "";
+    const title = E.wTitle.value.trim();
+    if (!title) { E.wishErr.textContent = "Give the idea a name."; E.wTitle.focus(); return; }
+    const link = normLink(E.wLink.value);
+    if (link === null) { E.wishErr.textContent = "The link should start with https://"; E.wLink.focus(); return; }
+    const existing = state.editingWishId ? state.wishes.find((w) => w.id === state.editingWishId) : null;
+    const catInput = E.wTypes.querySelector('input[name="wcat"]:checked');
+    const now = new Date().toISOString();
+    const data = {
+      title: title.slice(0, 120),
+      category: catInput && CATS[catInput.value] ? catInput.value : "other",
+      location: E.wLoc.value.trim().slice(0, 200),
+      note: E.wNote.value.trim().slice(0, 1000),
+      link: link.slice(0, 600),
+      createdBy: existing ? existing.createdBy : (state.me || ""),
+      createdByName: existing ? existing.createdByName : (A.myName ? A.myName() : ""),
+      createdAt: existing && existing.createdAt ? existing.createdAt : now,
+      updatedAt: now
+    };
+    try { await A.saveWish(state.editingWishId, data); closeModal(E.wishDlg); toast("Idea saved"); }
+    catch (err) { E.wishErr.textContent = errMsg(err); }
+  });
+  E.wCancel.addEventListener("click", () => closeModal(E.wishDlg));
+  E.wishDlg.addEventListener("close", () => wishDel.disarm());
+  E.wDel.addEventListener("click", async () => {
+    if (wishDel.tryArm()) return;
+    const id = state.editingWishId;
+    wishDel.disarm();
+    try { await A.deleteWish(id); closeModal(E.wishDlg); toast("Idea removed"); }
+    catch (err) { E.wishErr.textContent = errMsg(err); }
+  });
+
+  /* spinner */
+  let spinTimer = null;
+  function openSpin() {
+    state.spinPool = filteredWishes();
+    if (!state.spinPool.length) return;
+    openModal(E.spinDlg);
+    spin();
+  }
+  function spin() {
+    const pool = state.spinPool;
+    clearTimeout(spinTimer);
+    E.spinPlan.hidden = true;
+    E.spinAgain.disabled = true;
+    E.spinSub.textContent = "";
+    E.spinReel.classList.remove("landed");
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    state.spinPick = pick;
+    const show = (w) => { E.spinReel.textContent = CATS[w.category].emoji + " " + w.title; };
+    const land = () => {
+      show(pick);
+      void E.spinReel.offsetWidth;
+      E.spinReel.classList.add("landed");
+      E.spinSub.textContent = pick.location || pick.note || "";
+      E.spinPlan.hidden = !state.canWrite;
+      E.spinAgain.disabled = false;
+    };
+    if (pool.length === 1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return land();
+    const steps = 16 + Math.floor(Math.random() * 6), start = Math.floor(Math.random() * pool.length);
+    let n = 0;
+    const tick = () => {
+      n++;
+      if (n >= steps) return land();
+      show(pool[(start + n) % pool.length]);
+      spinTimer = setTimeout(tick, 55 + Math.pow(n / steps, 3) * 340);
+    };
+    tick();
+  }
+  E.spinAgain.addEventListener("click", spin);
+  E.spinClose.addEventListener("click", () => closeModal(E.spinDlg));
+  E.spinDlg.addEventListener("close", () => clearTimeout(spinTimer));
+  E.spinPlan.addEventListener("click", () => {
+    const w = state.spinPick;
+    closeModal(E.spinDlg);
+    if (w && state.canWrite) openForm(null, w);
+  });
+
+  /* memories */
+  E.mStars.innerHTML = [1, 2, 3, 4, 5].map((n) => '<button type="button" role="radio" aria-checked="false" aria-label="' + n + (n === 1 ? " star" : " stars") + '" data-star="' + n + '">★</button>').join("");
+  function setStars(n) {
+    state.memStars = n;
+    E.mStars.querySelectorAll("button").forEach((b) => {
+      const v = Number(b.dataset.star);
+      b.classList.toggle("on", v <= n);
+      b.setAttribute("aria-checked", String(v === n));
+    });
+  }
+  E.mStars.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-star]");
+    if (!b) return;
+    const v = Number(b.dataset.star);
+    setStars(state.memStars === v ? 0 : v);
+  });
+  function openMemory(p) {
+    state.memId = p.id;
+    E.memFor.textContent = p.title;
+    E.mText.value = p.memory || "";
+    const mine = ratingsFor(p).find((r) => r.id === state.me);
+    setStars(mine ? mine.stars : 0);
+    openModal(E.memDlg);
+  }
+  E.memForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const p = state.plans.find((x) => x.id === state.memId);
+    if (!p) { closeModal(E.memDlg); return; }
+    const text = E.mText.value.trim().slice(0, 500);
+    try { await A.saveMemory(p.id, text, state.memStars); closeModal(E.memDlg); toast("Memory saved"); }
+    catch (err) { toast(errMsg(err)); }
+  });
+  E.mCancel.addEventListener("click", () => closeModal(E.memDlg));
+
+  /* settings */
+  function openSettings() {
+    E.sTogether.value = state.settings.togetherSince || "";
+    E.sCity.value = state.settings.homeCity || "";
+    E.sCityField.hidden = !A.weather;
+    openModal(E.setDlg);
+  }
+  E.setForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const together = E.sTogether.value;
+    if (together && together > isoDay(todayMid())) { toast("Pick a day that’s already happened."); E.sTogether.focus(); return; }
+    const patch = { togetherSince: DATE_RE.test(together) ? together : "" };
+    if (A.weather) patch.homeCity = E.sCity.value.trim().slice(0, 80);
+    if (patch.homeCity !== undefined && patch.homeCity !== state.settings.homeCity) state.homeCC = "";
+    try { await A.saveSettings(patch); state.settings = Object.assign({}, state.settings, patch); closeModal(E.setDlg); render(); toast("Settings saved"); }
+    catch (err) { toast(errMsg(err)); }
+  });
+  E.sCancel.addEventListener("click", () => closeModal(E.setDlg));
+
+  /* rename by clicking the title */
+  E.titleHost.addEventListener("click", (e) => {
     const btn = e.target.closest("#titleBtn");
     if (!btn || btn.disabled || !state.canWrite) return;
     const input = document.createElement("input");
     input.className = "title-input";
     input.maxLength = 60;
-    input.value = state.title;
+    input.value = state.settings.title || DEFAULT_TITLE;
     input.setAttribute("aria-label", "Page name");
-    els.titleHost.innerHTML = "";
-    els.titleHost.appendChild(input);
+    E.titleHost.innerHTML = "";
+    E.titleHost.appendChild(input);
     input.focus(); input.select();
     let done = false;
     const finish = (save) => {
       if (done) return;
       done = true;
       const v = input.value.trim().slice(0, 60) || DEFAULT_TITLE;
-      const prev = state.title;
-      els.titleHost.innerHTML = "";
+      const prev = state.settings.title;
+      E.titleHost.innerHTML = "";
       if (save && v !== prev) {
-        state.title = v;
+        state.settings.title = v;
         renderTitle();
-        setDoc(settingsRef, { title: v }, { merge: true }).catch((err) => { state.title = prev; renderTitle(); toast(writeError(err)); });
+        A.saveSettings({ title: v }).catch((err) => { state.settings.title = prev; renderTitle(); toast(errMsg(err)); });
       } else {
         renderTitle();
       }
@@ -1177,7 +1675,7 @@ function start() {
     input.addEventListener("blur", () => finish(true));
   });
 
-  /* page clicks */
+  /* clicks */
   document.addEventListener("click", (e) => {
     const chip = e.target.closest("[data-filter]");
     if (chip) { state.filter = chip.dataset.filter; render(); return; }
@@ -1187,63 +1685,338 @@ function start() {
     if (!act) return;
     const kind = act.dataset.act;
     if (kind === "add") { if (state.canWrite) openForm(null); return; }
+    if (kind === "wish-add") { if (state.canWrite) openWish(null); return; }
+    if (kind === "spin") { openSpin(); return; }
+    if (kind === "settings") { if (state.canWrite) openSettings(); return; }
+    const wEl = act.closest("[data-wid]");
+    if (wEl) {
+      const w = state.wishes.find((x) => x.id === wEl.dataset.wid);
+      if (!w || !state.canWrite) return;
+      if (kind === "wish-edit") openWish(w);
+      if (kind === "wish-plan") openForm(null, w);
+      return;
+    }
     const art = act.closest(".ticket");
     const p = art && state.plans.find((x) => x.id === art.dataset.id);
     if (!p) return;
-    if (kind === "edit" && state.canWrite) openForm(p);
-    if (kind === "ics") downloadIcs(slug(p.title) + ".ics", icsFile([p]));
+    if (kind === "edit" && canEdit(p)) openForm(p);
+    if (kind === "mem" && state.canWrite) openMemory(p);
+    if (kind === "ics" && A.download) A.download(slug(calView(p).title) + ".ics", icsFile([p]));
   });
-  els.addBtn.addEventListener("click", () => { if (state.canWrite) openForm(null); });
-  els.exportAll.addEventListener("click", () => { if (state.plans.length) downloadIcs(slug(state.title) + ".ics", icsFile(state.plans)); });
+  E.addBtn.addEventListener("click", () => { if (state.canWrite) openForm(null); });
+  E.settingsBtn.addEventListener("click", () => { if (state.canWrite) openSettings(); });
+  E.exportAll.addEventListener("click", () => {
+    if (state.plans.length && A.download) A.download(slug(state.settings.title || DEFAULT_TITLE) + ".ics", icsFile(state.plans));
+  });
+
+  setInterval(() => { if (state.loaded && isoDay(todayMid()) !== state.lastDay) render(); }, 60000);
+  render();
+
+  /* ---------- what the data layer talks to ---------- */
+  return {
+    setPlans(list) { state.plans = (list || []).map((r) => clean(r, r.id)).filter(Boolean); state.loaded = true; render(); },
+    setWishes(list) { state.wishes = (list || []).map((r) => cleanWish(r, r.id)).filter(Boolean); render(); },
+    setSettings(s) {
+      s = s || {};
+      state.settings = {
+        title: typeof s.title === "string" && s.title.trim() ? s.title.trim() : DEFAULT_TITLE,
+        togetherSince: DATE_RE.test(str(s.togetherSince)) ? s.togetherSince : "",
+        homeCity: str(s.homeCity)
+      };
+      render();
+    },
+    setStatus(msg) { state.status = msg || ""; renderStatus(); },
+    setMe(id) { state.me = id || null; render(); },
+    setCanWrite(b) { state.canWrite = !!b; render(); },
+    setLoaded() { state.loaded = true; render(); },
+    reset() { state.loaded = false; state.plans = []; state.wishes = []; state.heroShown = false; state.status = ""; render(); },
+    render: render,
+    toast: toast
+  };
+};
+
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut,
+  sendPasswordResetEmail, updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager,
+  collection, doc, onSnapshot, setDoc, deleteDoc, updateDoc, getDoc, query, where,
+  Timestamp, deleteField
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+window.__plansStarted = true;
+
+const $ = (id) => document.getElementById(id);
+const views = { setup: $("setupView"), signin: $("signinView"), app: $("appView") };
+function show(v) { Object.keys(views).forEach((k) => { views[k].hidden = k !== v; }); }
+
+const cfg = window.PLANS_CONFIG && window.PLANS_CONFIG.firebase;
+const configured = cfg && typeof cfg.apiKey === "string" && cfg.apiKey && !/^PASTE/i.test(cfg.apiKey) && cfg.projectId && !/^your-project/.test(cfg.projectId);
+
+if (!configured) show("setup");
+else start();
+
+function start() {
+  const app = initializeApp(cfg);
+  const auth = getAuth(app);
+  let db;
+  try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
+  catch (e) { db = getFirestore(app); }
+
+  const plansCol = collection(db, "plans");
+  const wishCol = collection(db, "wishlist");
+  const settingsRef = doc(db, "settings", "main");
+
+  const pad = (n) => String(n).padStart(2, "0");
+  const todayIso = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+  const localMidnight = (iso) => { const a = iso.split("-").map(Number); return new Date(a[0], a[1] - 1, a[2]); };
+  const uid = () => (auth.currentUser ? auth.currentUser.uid : "");
+  const myName = () => { const u = auth.currentUser; return u ? (u.displayName || (u.email || "").split("@")[0]) : ""; };
+
+  let ui = null;
+  let plansRaw = [], mySecrets = {}, revealed = {}, revealTried = {};
+  let unsubs = [];
+  const status = { denied: "", rules: "", offline: !navigator.onLine };
+
+  function pushStatus() {
+    if (!ui) return;
+    const parts = [];
+    if (status.denied) parts.push(status.denied);
+    else if (status.rules) parts.push(status.rules);
+    if (status.offline) parts.push("You’re offline. Changes you make will sync when you’re back online.");
+    ui.setStatus(parts.join(" "));
+  }
+  window.addEventListener("online", () => { status.offline = false; pushStatus(); });
+  window.addEventListener("offline", () => { status.offline = true; pushStatus(); });
+
+  const RULES_NOTE = "To use the wishlist and surprise plans, update your Firebase rules (SETUP.md, step 5).";
+  function isRulesError(e) { return e && e.code === "permission-denied"; }
+
+  /* ----- merge surprises: details come from "secrets", which the rules hide until the day ----- */
+  function publishPlans() {
+    const me = uid(), today = todayIso();
+    const merged = plansRaw.map((p) => {
+      if (!p.surprise) return p;
+      const sec = mySecrets[p.id] || revealed[p.id];
+      if (sec) {
+        return Object.assign({}, p, {
+          title: sec.title || p.title, category: sec.category || p.category,
+          location: sec.location || "", mapsLink: sec.mapsLink || "", notes: sec.notes || "", link: sec.link || "",
+          masked: false
+        });
+      }
+      return Object.assign({}, p, { masked: p.createdBy !== me });
+    });
+    ui.setPlans(merged);
+    merged.forEach((p) => { if (p.masked && p.date <= today) tryReveal(p.id); });
+  }
+  function tryReveal(id) {
+    const now = Date.now();
+    if (revealTried[id] && now - revealTried[id] < 60000) return;
+    revealTried[id] = now;
+    getDoc(doc(db, "secrets", id)).then((s) => {
+      if (s.exists()) { revealed[id] = s.data(); publishPlans(); }
+    }).catch(() => {});
+  }
+  setInterval(() => { if (ui && plansRaw.some((p) => p.surprise)) publishPlans(); }, 5 * 60000);
+
+  /* ----- data layer for the shared app ----- */
+  const fire = (promise, onErr) => { promise.catch((e) => ui.toast(onErr ? onErr(e) : A.errorMessage(e))); return Promise.resolve(); };
+
+  const A = {
+    weather: true,
+    hideSurprisesByDate: false,
+    canDownload: () => true,
+    supportsSurprise: () => true,
+    myName: myName,
+    savedMessage: () => (navigator.onLine ? "Plan saved" : "Plan saved. It’ll sync when you’re back online."),
+    names: () => Promise.resolve({}),
+    ratingList: (p) => Object.keys(p.ratings || {}).map((id) => {
+      const v = p.ratings[id];
+      return { id: id, stars: v && typeof v === "object" ? Number(v.stars) || 0 : Number(v) || 0, name: v && typeof v === "object" ? String(v.name || "") : "" };
+    }),
+    errorMessage(e) {
+      if (e && e.code === "permission-denied") return "That change wasn’t allowed. Check your Firebase rules (SETUP.md, step 5).";
+      if (e && e.code === "resource-exhausted") return "The free daily limit is used up. Try again tomorrow.";
+      return "Couldn’t save that change. Check your connection and try again.";
+    },
+    download(filename, text) {
+      try {
+        const blob = new Blob([text], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = filename; a.rel = "noopener";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      } catch (e) { ui.toast("This browser couldn’t download the file."); }
+    },
+
+    savePlan(id, data, existing) {
+      const ref = id ? doc(db, "plans", id) : doc(plansCol);
+      const writes = [];
+      if (data.surprise) {
+        const placeholder = Object.assign({}, data, { title: "🎁 Surprise", category: "other", location: "", mapsLink: "", notes: "", link: "", surprise: true });
+        const secret = {
+          createdBy: uid(), revealAt: Timestamp.fromDate(localMidnight(data.date)),
+          title: data.title, category: data.category, location: data.location, mapsLink: data.mapsLink, notes: data.notes, link: data.link
+        };
+        mySecrets[ref.id] = secret;                     // show my own details straight away
+        writes.push(setDoc(doc(db, "secrets", ref.id), secret));
+        writes.push(setDoc(ref, placeholder, { merge: true }));
+      } else {
+        writes.push(setDoc(ref, Object.assign({}, data, { surprise: false }), { merge: true }));
+        if (existing && existing.surprise) { delete mySecrets[ref.id]; writes.push(deleteDoc(doc(db, "secrets", ref.id))); }
+      }
+      return fire(Promise.all(writes));
+    },
+    deletePlan(id, existing) {
+      const writes = [deleteDoc(doc(db, "plans", id))];
+      if (existing && existing.surprise && existing.createdBy === uid()) writes.push(deleteDoc(doc(db, "secrets", id)));
+      return fire(Promise.all(writes));
+    },
+    saveMemory(id, text, stars) {
+      const patch = { memory: text };
+      patch["ratings." + uid()] = stars ? { stars: stars, name: myName() } : deleteField();
+      return fire(updateDoc(doc(db, "plans", id), patch));
+    },
+    saveWish(id, data) {
+      const ref = id ? doc(db, "wishlist", id) : doc(wishCol);
+      return fire(setDoc(ref, data, { merge: true }), (e) => (isRulesError(e) ? RULES_NOTE : A.errorMessage(e)));
+    },
+    deleteWish(id) {
+      return fire(deleteDoc(doc(db, "wishlist", id)), (e) => (isRulesError(e) ? RULES_NOTE : A.errorMessage(e)));
+    },
+    saveSettings(patch) { return fire(setDoc(settingsRef, patch, { merge: true })); }
+  };
+
+  ui = window.OurPlansUI(A);
+
+  function stopData() { unsubs.forEach((u) => { try { u(); } catch (e) {} }); unsubs = []; }
+
+  function startData() {
+    stopData();
+    plansRaw = []; mySecrets = {}; revealed = {}; revealTried = {};
+    status.denied = ""; status.rules = "";
+    ui.reset();
+    ui.setMe(uid());
+    ui.setCanWrite(true);
+    pushStatus();
+
+    unsubs.push(onSnapshot(plansCol, (snap) => {
+      plansRaw = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+      publishPlans();
+    }, (err) => {
+      if (isRulesError(err)) {
+        status.denied = "This account doesn’t have access to the plans. Check that its email is in your Firestore rules, then sign in again.";
+        ui.setCanWrite(false);
+      } else ui.toast("Couldn’t load your plans. Check your connection and reopen the page.");
+      ui.setLoaded();
+      pushStatus();
+    }));
+
+    unsubs.push(onSnapshot(wishCol, (snap) => {
+      ui.setWishes(snap.docs.map((d) => Object.assign({ id: d.id }, d.data())));
+    }, (err) => { if (isRulesError(err)) { status.rules = RULES_NOTE; pushStatus(); } }));
+
+    unsubs.push(onSnapshot(query(collection(db, "secrets"), where("createdBy", "==", uid())), (snap) => {
+      mySecrets = {};
+      snap.docs.forEach((d) => { mySecrets[d.id] = d.data(); });
+      publishPlans();
+    }, (err) => { if (isRulesError(err)) { status.rules = RULES_NOTE; pushStatus(); } }));
+
+    unsubs.push(onSnapshot(settingsRef, (s) => { ui.setSettings(s.exists() ? s.data() : {}); }, () => {}));
+  }
+
+  /* ----- sign in ----- */
+  const signinForm = $("signinForm"), signinMsg = $("signinMsg"), sEmail = $("sEmail"), sPass = $("sPass"), signinBtn = $("signinBtn");
+  const nameCard = $("nameCard"), whoText = $("whoText");
+
+  function renderWho() {
+    const u = auth.currentUser;
+    nameCard.hidden = !(u && !u.displayName);
+    whoText.textContent = u ? "Signed in as " + (u.displayName ? u.displayName + " (" + u.email + ")" : u.email) : "";
+  }
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) { show("app"); startData(); renderWho(); maybeShowInstall(); }
+    else { stopData(); ui.reset(); show("signin"); }
+  });
+
+  const authMessage = (code) => ({
+    "auth/invalid-credential": "That email and password don’t match. Try again, or reset your password.",
+    "auth/wrong-password": "That email and password don’t match. Try again, or reset your password.",
+    "auth/user-not-found": "That email and password don’t match. Try again, or reset your password.",
+    "auth/invalid-email": "Enter a valid email address.",
+    "auth/missing-password": "Enter your password.",
+    "auth/too-many-requests": "Too many tries. Wait a few minutes, or reset your password.",
+    "auth/network-request-failed": "Can’t connect. Check your internet and try again.",
+    "auth/user-disabled": "This account has been turned off in Firebase."
+  }[code] || "Couldn’t sign in. Try again.");
+  function setSigninMsg(text, ok) { signinMsg.textContent = text; signinMsg.className = "msg " + (ok ? "ok" : "bad"); }
+
+  signinForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = sEmail.value.trim(), pass = sPass.value;
+    if (!email) { setSigninMsg("Enter your email."); sEmail.focus(); return; }
+    if (!pass) { setSigninMsg("Enter your password."); sPass.focus(); return; }
+    signinBtn.disabled = true; signinBtn.textContent = "Signing in…";
+    try { await signInWithEmailAndPassword(auth, email, pass); setSigninMsg(""); sPass.value = ""; }
+    catch (err) { setSigninMsg(authMessage(err && err.code)); }
+    finally { signinBtn.disabled = false; signinBtn.textContent = "Sign in"; }
+  });
+  $("forgotBtn").addEventListener("click", async () => {
+    const email = sEmail.value.trim();
+    if (!email) { setSigninMsg("Enter your email above first, then tap Forgot password."); sEmail.focus(); return; }
+    try { await sendPasswordResetEmail(auth, email); setSigninMsg("If that email has an account, a reset link is on its way. Check your inbox and spam folder.", true); }
+    catch (err) { setSigninMsg(err && err.code === "auth/invalid-email" ? "Enter a valid email address." : "Couldn’t send the reset email. Try again."); }
+  });
+  $("signoutBtn").addEventListener("click", async () => { stopData(); try { await signOut(auth); } catch (e) {} });
+
+  $("nameForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const input = $("nameInput");
+    const name = input.value.trim().slice(0, 40);
+    if (!name || !auth.currentUser) { input.focus(); return; }
+    try { await updateProfile(auth.currentUser, { displayName: name }); renderWho(); ui.render(); ui.toast("Name saved"); }
+    catch (err) { ui.toast("Couldn’t save your name. Check your connection and try again."); }
+  });
 }
 
-/* ---------- phone extras ---------- */
-window.addEventListener("online", () => { state.offline = false; if (!els.appView.hidden) renderStatus(); });
-window.addEventListener("offline", () => { state.offline = true; if (!els.appView.hidden) renderStatus(); });
-setInterval(() => { if (state.loaded && isoDay(todayMid()) !== state.lastDay) render(); }, 60000);
-
+/* ----- install on phone ----- */
+const installCard = $("installCard"), installText = $("installText"), installBtn = $("installBtn");
 const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 const isPhone = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const isIOS = () => /iPhone|iPad|iPod/i.test(navigator.userAgent);
 const TIP_KEY = "our-plans-install-tip";
 let installEvent = null;
-
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  installEvent = e;
-  maybeShowInstall();
-});
-
 function tipDismissed() { try { return localStorage.getItem(TIP_KEY) === "1"; } catch (e) { return false; } }
 function maybeShowInstall() {
-  if (isStandalone() || tipDismissed() || !state.user) return;
+  if (isStandalone() || tipDismissed() || views.app.hidden) return;
   if (installEvent) {
-    els.installText.textContent = "Put this page on your home screen so it opens like an app.";
-    els.installBtn.hidden = false;
-    els.installCard.hidden = false;
+    installText.textContent = "Put this page on your home screen so it opens like an app.";
+    installBtn.hidden = false; installCard.hidden = false;
   } else if (isPhone()) {
-    els.installText.textContent = isIOS()
+    installText.textContent = isIOS()
       ? "Put this page on your home screen: tap the Share button in Safari, then Add to Home Screen."
       : "Put this page on your home screen: open the browser menu (⋮), then Add to Home screen or Install app.";
-    els.installBtn.hidden = true;
-    els.installCard.hidden = false;
+    installBtn.hidden = true; installCard.hidden = false;
   }
 }
-els.installBtn.addEventListener("click", async () => {
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvent = e; maybeShowInstall(); });
+installBtn.addEventListener("click", async () => {
   if (!installEvent) return;
   installEvent.prompt();
   try { await installEvent.userChoice; } catch (e) {}
-  installEvent = null;
-  els.installCard.hidden = true;
+  installEvent = null; installCard.hidden = true;
 });
-els.installDismiss.addEventListener("click", () => {
-  try { localStorage.setItem(TIP_KEY, "1"); } catch (e) {}
-  els.installCard.hidden = true;
-});
+$("installDismiss").addEventListener("click", () => { try { localStorage.setItem(TIP_KEY, "1"); } catch (e) {} installCard.hidden = true; });
 
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
-}
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
+
 </script>
 </body>
 </html>
