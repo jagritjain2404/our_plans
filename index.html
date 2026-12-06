@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("our-plans-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <style>
 :root {
   --bg: #ECEAF3;
@@ -449,6 +450,231 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
 .spin-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .spin-foot .linkbtn { grid-column: 1 / -1; justify-self: center; }
 
+/* ---------- month calendar ---------- */
+.seg { flex-wrap: wrap; }
+.cal { margin-top: 22px; }
+.cal-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.cal-head h2 { flex: 1 1 auto; margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.35rem, 5vw, 1.7rem); line-height: 1.1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-nav { width: 42px; height: 42px; border-radius: 10px; border: 1.5px solid var(--line); background: transparent; cursor: pointer; display: inline-grid; place-items: center; }
+.cal-nav:hover { border-color: var(--muted); }
+.cal-nav svg { width: 18px; height: 18px; }
+.cal-today { font-weight: 600; font-size: .95rem; padding: 9px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: transparent; cursor: pointer; }
+.cal-today:hover { border-color: var(--muted); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-dow { text-align: center; font-size: .82rem; font-weight: 600; color: var(--muted); padding: 2px 0 6px; }
+.cal-blank { min-height: 62px; }
+.cal-day {
+  min-height: 62px; min-width: 0;
+  display: flex; flex-direction: column; align-items: stretch; gap: 3px;
+  padding: 6px 4px 5px; text-align: left;
+  border-radius: 10px; border: 1.5px solid transparent;
+  background: var(--surface); cursor: pointer;
+}
+.cal-day:hover { border-color: var(--line); }
+.cal-day .n { font-weight: 600; font-size: .92rem; line-height: 1; padding: 0 2px 2px; }
+.cal-day.past .n { color: var(--muted); font-weight: 500; }
+.cal-day.today .n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--focus); color: #fff; padding: 0; margin: -3px 0 0 -2px; }
+.cal-day[aria-pressed="true"] { border-color: var(--ink); }
+.cal-ev { display: block; height: 6px; border-radius: 3px; background: var(--t, var(--t-other)); }
+.cal-ev-t { display: none; }
+.cal-more { font-size: .72rem; font-weight: 600; color: var(--muted); padding-left: 2px; line-height: 1; }
+.cal-panel { margin-top: 24px; }
+.cal-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.cal-panel-head h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.35rem; color: var(--muted); }
+.cal-panel-head .btn { font-size: .95rem; padding: 9px 14px; }
+@media (min-width: 640px) {
+  .cal-day, .cal-blank { min-height: 96px; }
+  .cal-ev { height: auto; padding: 2px 6px; font-size: .76rem; font-weight: 500; line-height: 1.3; color: var(--t-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cal-ev-t { display: inline; }
+}
+
+/* ---------- v3: polish ---------- */
+:root {
+  --shadow-c: rgba(42, 35, 64, .42);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .14 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --shadow-c: rgba(0, 0, 0, .6); } }
+:root[data-theme="dark"] { --shadow-c: rgba(0, 0, 0, .6); }
+
+/* Header: title on the left, settings and profile on the right */
+.topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title icons" "add add"; gap: 18px 12px; align-items: start; }
+.topbar .title-wrap { grid-area: title; min-width: 0; }
+.top-icons { grid-area: icons; display: flex; gap: 10px; align-items: center; padding-top: 4px; }
+.add-top { grid-area: add; width: 100%; padding-top: 13px; padding-bottom: 13px; border-radius: 14px; box-shadow: 0 10px 24px -14px var(--shadow-c); }
+@media (min-width: 640px) {
+  .topbar { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "title add icons"; align-items: center; }
+  .add-top { width: auto; }
+  .top-icons { padding-top: 0; }
+}
+h1 { font-size: clamp(2.5rem, 8vw, 3.4rem); letter-spacing: -.015em; }
+
+.icon-btn {
+  width: 46px; height: 46px; border-radius: 50%;
+  display: inline-grid; place-items: center;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  cursor: pointer; transition: border-color .2s, box-shadow .2s;
+}
+.icon-btn svg { width: 22px; height: 22px; transition: transform .7s cubic-bezier(.3, 1.4, .5, 1); }
+.icon-btn:hover { border-color: var(--muted); box-shadow: 0 8px 18px -10px var(--shadow-c); }
+.gear:hover svg, .gear:focus-visible svg { transform: rotate(120deg); }
+.avatar-btn {
+  position: relative;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: inline-grid; place-items: center;
+  border: 2px solid var(--ink);
+  background: var(--av, var(--t-concert)) var(--grain);
+  color: var(--t-ink);
+  font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px var(--bg), 0 8px 18px -8px var(--shadow-c);
+  transition: transform .25s cubic-bezier(.3, 1.5, .5, 1);
+}
+.avatar-btn:hover { transform: rotate(-8deg) scale(1.04); }
+.avatar-dot { position: absolute; top: -3px; right: -3px; width: 14px; height: 14px; border-radius: 50%; background: #E5484D; border: 2.5px solid var(--bg); }
+
+.together { display: inline-flex; align-items: center; margin: 12px 0 0; padding: 6px 14px 6px 11px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line); font-weight: 600; font-size: .95rem; color: var(--ink); }
+.together:empty { display: none; }
+.together .linkbtn { padding: 0; font-weight: 600; text-decoration: none; color: var(--ink); }
+.together .linkbtn:hover { color: var(--focus); }
+
+/* Tickets feel like paper */
+.ticket {
+  background-image: var(--grain);
+  box-shadow: 0 1px 0 rgba(42, 35, 64, .05), 0 16px 30px -20px var(--shadow-c);
+  transition: transform .3s cubic-bezier(.2, .9, .3, 1.2), box-shadow .3s;
+}
+.cat-surprise { background-image: var(--grain), repeating-linear-gradient(135deg, var(--gift-a) 0 16px, var(--gift-b) 16px 32px); }
+@media (hover: hover) {
+  .stack .ticket:hover { transform: translateY(-3px) rotate(-.4deg); box-shadow: 0 1px 0 rgba(42, 35, 64, .05), 0 22px 36px -20px var(--shadow-c); }
+  .wish:hover { border-color: var(--muted); }
+}
+.ticket--hero { box-shadow: 0 1px 0 rgba(42, 35, 64, .05), 0 26px 44px -24px var(--shadow-c); }
+.barcode {
+  display: block; width: 66%; height: 26px; margin-top: 16px; opacity: .78;
+  background: repeating-linear-gradient(90deg, var(--t-ink) 0 2px, transparent 2px 4px, var(--t-ink) 4px 5px, transparent 5px 7px, var(--t-ink) 7px 10px, transparent 10px 12px, var(--t-ink) 12px 13px, transparent 13px 16px);
+}
+.admit { display: block; margin-top: 6px; font-family: var(--display); font-weight: 600; font-size: .82rem; letter-spacing: .04em; color: var(--t-muted); }
+
+.actions { gap: 8px; margin-top: 14px; }
+.tbtn { border-radius: 999px; padding: 8px 14px; }
+.tbtn svg { width: 15px; height: 15px; }
+
+/* Views and filters */
+.toolbar { margin-top: 48px; display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.tabs { display: flex; gap: 4px; padding: 4px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; }
+.tabs button {
+  flex: 1 1 auto; min-width: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  border: none; background: transparent; border-radius: 999px;
+  padding: 9px 6px; font-weight: 600; font-size: .93rem; color: var(--muted);
+  cursor: pointer; white-space: nowrap; transition: background .2s, color .2s;
+}
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: 0 6px 14px -8px var(--shadow-c); }
+.tabs .cnt { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; font-size: .72rem; background: var(--t-date); color: var(--t-ink); }
+@media (min-width: 640px) { .tabs { align-self: flex-start; } .tabs button { flex: none; padding: 9px 18px; } }
+.chips { -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); padding-right: 28px; }
+.chip { font-size: .88rem; padding: 6px 12px; }
+.toolbar .seg { display: none; }
+
+/* Footer */
+.foot { margin-top: 72px; padding-top: 0; border-top: none; text-align: center; }
+.foot p { margin: 0 auto; font-family: var(--display); font-weight: 600; font-size: 1.05rem; letter-spacing: .04em; color: var(--muted); }
+
+/* Dialogs: bottom sheets on phones */
+dialog[open] { animation: rise .25s cubic-bezier(.2, .9, .3, 1); }
+@keyframes rise { from { transform: translateY(14px) scale(.985); opacity: 0; } }
+@media (max-width: 560px) {
+  dialog {
+    width: 100%; max-width: 100%;
+    margin: auto 0 0;
+    border-radius: 24px 24px 0 0;
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 20px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  dialog[open] { animation: sheet .34s cubic-bezier(.2, .9, .3, 1); }
+  dialog[open]::before { content: ""; flex: none; align-self: center; width: 42px; height: 5px; border-radius: 3px; background: var(--line); margin-top: 10px; }
+}
+@keyframes sheet { from { transform: translateY(60px); opacity: .3; } }
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] { animation: none; }
+  .ticket, .icon-btn svg, .avatar-btn { transition: none; }
+  .stack .ticket:hover, .avatar-btn:hover { transform: none; }
+  .gear:hover svg { transform: none; }
+}
+
+/* Calendar shortcut inside a plan's edit screen */
+.cal-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; margin-bottom: 18px; border-radius: 14px; background: var(--bg); border: 1.5px solid var(--line); }
+.cl-label { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: .95rem; margin-right: auto; }
+.cl-label svg { width: 18px; height: 18px; }
+.cl-btn { font-weight: 600; font-size: .9rem; padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; cursor: pointer; }
+.cl-btn:hover { border-color: var(--muted); }
+
+/* Profile and settings sheets */
+.prof-head { display: flex; align-items: center; gap: 16px; padding: 22px 22px 6px; }
+.avatar-big { width: 66px; height: 66px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--av, var(--t-concert)) var(--grain); color: var(--t-ink); border: 2.5px solid var(--ink); font-family: var(--display); font-weight: 700; font-size: 2rem; box-shadow: 0 10px 22px -12px var(--shadow-c); }
+.prof-id { min-width: 0; }
+.prof-id h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.75rem; line-height: 1.1; overflow-wrap: anywhere; }
+.prof-id p { margin: 3px 0 0; color: var(--muted); overflow-wrap: anywhere; }
+.inline-row { display: flex; gap: 10px; }
+.inline-row input { flex: 1 1 auto; min-width: 0; }
+.inline-row .btn { flex: none; }
+.prof-note { color: var(--muted); margin: 4px 0 8px; }
+.set-block { margin-top: 6px; padding: 16px; border-radius: 14px; background: var(--bg); border: 1.5px solid var(--line); }
+.set-block h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 600; font-size: 1.2rem; }
+.set-block p { margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
+.set-block .btn { font-size: .95rem; padding: 9px 14px; }
+.note-card { border-radius: 16px; }
+.toolbar, .toolbar > * { min-width: 0; max-width: 100%; }
+.chips-wrap { overflow: hidden; }
+.chips { max-width: 100%; }
+.icon-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tab-ic { display: inline-flex; }
+.tab-ic svg { width: 15px; height: 15px; }
+.top-icons { gap: 8px; }
+@media (max-width: 380px) { .icon-btn, .avatar-btn { width: 42px; height: 42px; } .tab-ic { display: none; } }
+@media (hover: none) { .title-btn .pen { display: none; } }
+@media (max-width: 480px) { .icon-btn, .avatar-btn { width: 42px; height: 42px; } .icon-btn svg { width: 20px; height: 20px; } .top-icons { gap: 6px; } }
+@media (max-width: 380px) { h1, .title-input { font-size: 2.15rem; } }
+
+/* ---------- posters and theme switch ---------- */
+.theme-seg { display: flex; gap: 4px; padding: 4px; background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px; }
+.theme-seg button { flex: 1 1 0; min-width: 0; border: none; background: transparent; border-radius: 999px; padding: 9px 6px; font-weight: 600; font-size: .93rem; color: var(--muted); cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+.theme-seg button:hover { color: var(--ink); }
+.theme-seg button[aria-checked="true"] { background: var(--ink); color: var(--bg); box-shadow: 0 6px 14px -8px var(--shadow-c); }
+
+.poster-pick { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 8px; margin: 0 -2px; scrollbar-width: thin; }
+.poster-pick:empty { display: none; }
+.pp { flex: none; position: relative; width: 78px; padding: 0; border: 2px solid transparent; border-radius: 10px; background: var(--bg); cursor: pointer; overflow: hidden; }
+.pp img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.pp span { position: absolute; left: 4px; bottom: 4px; font-size: .7rem; font-weight: 700; background: rgba(20, 14, 40, .78); color: #fff; padding: 1px 6px; border-radius: 999px; }
+.pp[aria-pressed="true"] { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 30%, transparent); }
+.pp-none { height: 121px; display: grid; place-items: center; padding: 6px; font-size: .82rem; font-weight: 600; color: var(--muted); border: 2px dashed var(--line); text-align: center; }
+.pp-none[aria-pressed="true"] { border-style: solid; color: var(--ink); }
+.poster-hint { margin: 2px 0 0; }
+.poster-hint:empty { display: none; }
+
+.stub.poster {
+  position: relative; overflow: hidden;
+  justify-content: flex-end; padding-bottom: 14px;
+  background-color: #2A2340; background-size: cover; background-position: center top;
+  border-right-color: rgba(255, 255, 255, .6);
+  border-radius: 14px 0 0 14px;
+  color: #fff;
+}
+.ticket--hero .stub.poster { border-radius: 18px 0 0 18px; }
+.stub.poster::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 14, 40, 0) 28%, rgba(20, 14, 40, .85) 100%); }
+.stub.poster > * { position: relative; }
+.stub.poster .day { color: #fff; }
+.stub.poster .dow, .stub.poster .mon, .stub.poster .yr, .stub.poster .admit { color: rgba(255, 255, 255, .9); }
+.stub.poster .barcode { opacity: .9; background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 4px, #fff 4px 5px, transparent 5px 7px, #fff 7px 10px, transparent 10px 12px, #fff 12px 13px, transparent 13px 16px); }
+
+.wish.has-poster { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 14px; align-items: start; }
+.wish-poster { width: 66px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; transform: rotate(-2deg); box-shadow: 0 10px 18px -10px var(--shadow-c); }
+.wish-body { min-width: 0; }
+.stub.poster::before { background: linear-gradient(180deg, rgba(20, 14, 40, .05) 0%, rgba(20, 14, 40, .55) 45%, rgba(20, 14, 40, .9) 100%); }
+.stub.poster .dow, .stub.poster .day, .stub.poster .mon { text-shadow: 0 1px 10px rgba(0, 0, 0, .55); }
+
 .who-wrap { color: var(--muted); }
 </style>
 </head>
@@ -496,25 +722,28 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
 </main>
 
 <div class="wrap" id="appView" hidden>
-  <header class="head">
+  <header class="topbar">
     <div class="title-wrap">
       <h1 id="titleHost"></h1>
       <p class="together" id="together"></p>
       <p class="status" id="status" role="status"></p>
     </div>
-    <button class="btn btn-primary" id="addBtn" type="button" hidden>
+    <button class="btn btn-primary add-top" id="addBtn" type="button" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
       Add a plan
     </button>
+    <div class="top-icons">
+      <button class="icon-btn" id="calBtn" type="button" aria-label="Calendar" title="Calendar" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r=".6" fill="currentColor"/><circle cx="12" cy="14.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".6" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn gear" id="settingsBtn" type="button" aria-label="Settings" title="Settings" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button class="avatar-btn" id="profileBtn" type="button" aria-label="Your profile" title="Your profile" hidden>
+        <span id="avatarInitial" aria-hidden="true"></span><span class="avatar-dot" id="avatarDot" hidden></span>
+      </button>
+    </div>
   </header>
-  <div class="note-card" id="nameCard" hidden>
-    <p>What should the page call you? Your name shows on the plans you add.</p>
-    <form class="row" id="nameForm">
-      <input type="text" id="nameInput" maxlength="40" autocomplete="given-name" aria-label="Your name" placeholder="Your name">
-      <button type="submit" class="btn btn-primary">Save name</button>
-    </form>
-  </div>
-
   <div class="note-card" id="installCard" hidden>
     <p id="installText"></p>
     <div class="row">
@@ -529,31 +758,20 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
     <div id="hero"><p class="loading">Loading your plans…</p></div>
   </section>
 
-  <section aria-label="All plans">
+  <section aria-label="All plans" class="all">
     <div class="toolbar">
-      <div class="chips" id="chips" role="group" aria-label="Show plans of type"></div>
-      <div class="seg" role="group" aria-label="Show">
+      <div class="tabs" role="group" aria-label="Show">
         <button type="button" data-view="upcoming" aria-pressed="true">Upcoming</button>
         <button type="button" data-view="past" aria-pressed="false">Past</button>
+        <button type="button" data-view="calendar" aria-pressed="false"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r=".6" fill="currentColor"/><circle cx="12" cy="14.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".6" fill="currentColor"/></svg></span>Calendar</button>
         <button type="button" data-view="wishlist" aria-pressed="false" id="wishSeg">Wishlist</button>
       </div>
+      <div class="chips-wrap"><div class="chips" id="chips" role="group" aria-label="Show plans of type"></div></div>
     </div>
     <div class="list" id="list"></div>
   </section>
 
-  <footer class="foot">
-    <div id="exportBox" hidden>
-      <p>Want everything in Google Calendar at once? Download all your plans as one calendar file, then open Google Calendar on a computer, go to Settings, then Import &amp; export, and import the file.</p>
-      <button class="btn btn-ghost" type="button" id="exportAll">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
-        Download all plans (.ics)
-      </button>
-    </div>
-    <div class="foot-row">
-      <button type="button" class="linkbtn" id="settingsBtn" hidden>Settings</button>
-      <span class="who-wrap"><span id="whoText"></span> <button type="button" class="linkbtn" id="signoutBtn">Sign out</button></span>
-    </div>
-  </footer>
+  <footer class="foot"><p>🎟️ Admit two</p></footer>
 </div>
 
 <!-- Add / edit a plan -->
@@ -561,6 +779,7 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
   <form id="form" novalidate>
     <div class="d-head"><h2 id="dlgTitle">Add a plan</h2></div>
     <div class="d-body">
+      <div class="cal-links" id="calLinks" hidden></div>
       <p class="err" id="formErr" role="alert"></p>
       <div class="field">
         <label for="fTitle">What’s the plan?</label>
@@ -569,6 +788,11 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
       <div class="field">
         <span class="lbl" id="typeLbl">Type</span>
         <fieldset class="types" id="types" aria-labelledby="typeLbl"></fieldset>
+      </div>
+      <div class="field" id="posterField" hidden>
+        <span class="lbl" id="posterLbl">Poster</span>
+        <div class="poster-pick" id="posterPick" role="group" aria-labelledby="posterLbl"></div>
+        <p class="hint poster-hint" id="posterHint"></p>
       </div>
       <div class="pair">
         <div class="field">
@@ -637,6 +861,11 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
         <span class="lbl" id="wTypeLbl">Type</span>
         <fieldset class="types" id="wTypes" aria-labelledby="wTypeLbl"></fieldset>
       </div>
+      <div class="field" id="wPosterField" hidden>
+        <span class="lbl" id="wPosterLbl">Poster</span>
+        <div class="poster-pick" id="wPosterPick" role="group" aria-labelledby="wPosterLbl"></div>
+        <p class="hint poster-hint" id="wPosterHint"></p>
+      </div>
       <div class="field">
         <label for="wLoc">Where <span class="hint">(optional)</span></label>
         <input type="text" id="wLoc" maxlength="200" autocomplete="off">
@@ -701,20 +930,73 @@ dialog form { display: flex; flex-direction: column; min-height: 0; max-height: 
     <div class="d-head"><h2 id="setDlgTitle">Settings</h2></div>
     <div class="d-body">
       <div class="field">
-        <label for="sTogether">Together since <span class="hint">(shows your days-together counter)</span></label>
+        <span class="lbl" id="themeLbl">Look</span>
+        <div class="theme-seg" id="themeSeg" role="radiogroup" aria-labelledby="themeLbl">
+          <button type="button" role="radio" aria-checked="false" data-theme-set="auto">🌗 Auto</button>
+          <button type="button" role="radio" aria-checked="false" data-theme-set="light">☀️ Light</button>
+          <button type="button" role="radio" aria-checked="false" data-theme-set="dark">🌙 Dark</button>
+        </div>
+        <p class="hint" style="margin:6px 0 0">Just for this device. Auto follows your phone’s setting.</p>
+      </div>
+      <div class="field">
+        <label for="sTitle">Page name</label>
+        <input type="text" id="sTitle" maxlength="60" autocomplete="off" placeholder="Our plans">
+      </div>
+      <div class="field">
+        <label for="sTogether">Together since <span class="hint">(your day one, for the days-together counter)</span></label>
         <input type="date" id="sTogether">
       </div>
       <div class="field" id="sCityField">
         <label for="sCity">Your city <span class="hint">(used for weather when a plan has no city)</span></label>
         <input type="text" id="sCity" maxlength="80" autocomplete="address-level2" placeholder="City name">
       </div>
+      <div class="field" id="sTmdbField" hidden>
+        <label for="sTmdb">Movie posters key <span class="hint">(optional)</span></label>
+        <input type="text" id="sTmdb" maxlength="400" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="TMDB API key">
+        <p class="hint" style="margin:6px 0 0">Posters work without this. A free key from themoviedb.org also finds movies still in cinemas and more regional films.</p>
+      </div>
+      <div class="set-block" id="exportBox" hidden>
+        <h3>Calendar</h3>
+        <p>Put all your plans in Google Calendar at once: download them as one file, then on a computer open Google Calendar, go to Settings, then Import &amp; export, and import it. Single plans can be added from their Edit screen.</p>
+        <button class="btn btn-ghost" type="button" id="exportAll">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          Download all plans (.ics)
+        </button>
+      </div>
     </div>
     <div class="d-foot">
       <span class="spacer"></span>
       <button type="button" class="btn btn-ghost" id="sCancel">Cancel</button>
-      <button type="submit" class="btn btn-primary">Save settings</button>
+      <button type="submit" class="btn btn-primary" id="sSave">Save settings</button>
     </div>
   </form>
+</dialog>
+
+<!-- Profile -->
+<dialog id="profDlg" aria-labelledby="profName">
+  <div class="prof-head">
+    <span class="avatar-big" id="profAvatar" aria-hidden="true"></span>
+    <div class="prof-id">
+      <h2 id="profName"></h2>
+      <p id="profEmail"></p>
+    </div>
+  </div>
+  <div class="d-body">
+    <form class="field" id="profNameForm" hidden>
+      <label for="profNameInput">Your name <span class="hint">(shows on the plans you add)</span></label>
+      <div class="inline-row">
+        <input type="text" id="profNameInput" maxlength="40" autocomplete="given-name">
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+    <p class="prof-note" id="profNote" hidden></p>
+    <div class="set-block" id="profInstall" hidden></div>
+  </div>
+  <div class="d-foot">
+    <button type="button" class="btn btn-danger" id="profSignout" hidden>Sign out</button>
+    <span class="spacer"></span>
+    <button type="button" class="btn btn-ghost" id="profClose">Close</button>
+  </div>
 </dialog>
 
 <div class="toasts" aria-live="polite"><div class="toast" id="toast"></div></div>
@@ -749,6 +1031,9 @@ window.OurPlansUI = function (A) {
   const ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   const ICON_NAV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8-8-2z"/></svg>';
   const ICON_PEN = '<svg class="pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>';
+  const ICON_PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
+  const ICON_NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+  const ICON_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>';
   const ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
   const WX = {
@@ -769,15 +1054,20 @@ window.OurPlansUI = function (A) {
     "wishDlg", "wishForm", "wishDlgTitle", "wishErr", "wTitle", "wTypes", "wLoc", "wNote", "wLink", "wDel", "wCancel",
     "memDlg", "memForm", "memFor", "mText", "mStars", "mCancel",
     "spinDlg", "spinReel", "spinSub", "spinPlan", "spinAgain", "spinClose",
-    "setDlg", "setForm", "sTogether", "sCity", "sCityField", "sCancel", "toast"
+    "setDlg", "setForm", "sTitle", "sTogether", "sCity", "sCityField", "sCancel", "toast", "calLinks",
+    "profileBtn", "avatarInitial", "avatarDot", "profDlg", "profAvatar", "profName", "profEmail", "profNameForm", "profNameInput",
+    "profNote", "profSignout", "profClose", "calBtn",
+    "posterField", "posterPick", "posterHint", "wPosterField", "wPosterPick", "wPosterHint",
+    "themeSeg", "sTmdb", "sTmdbField", "sSave"
   ].forEach((id) => { E[id] = $(id); });
 
   const state = {
     loaded: false, plans: [], wishes: [],
-    settings: { title: DEFAULT_TITLE, togetherSince: "", homeCity: "" },
+    settings: { title: DEFAULT_TITLE, togetherSince: "", homeCity: "", tmdbKey: "" },
     filter: "all", view: "upcoming", canWrite: true, me: null, status: "",
     editingId: null, fromWishId: null, editingWishId: null, memId: null, memStars: 0,
-    spinPool: [], spinPick: null, heroShown: false, lastDay: null, homeCC: ""
+    spinPool: [], spinPick: null, heroShown: false, lastDay: null, homeCC: "",
+    calMonth: null, calSel: null, profile: null
   };
 
   /* ---------- helpers ---------- */
@@ -794,6 +1084,8 @@ window.OurPlansUI = function (A) {
   const fmtLong = (d) => d.toLocaleDateString([], { day: "numeric", month: "long", year: "numeric" });
   const safeLink = (u) => (typeof u === "string" && /^https:\/\//i.test(u.trim()) ? u.trim() : "");
   const str = (v) => (typeof v === "string" ? v : "");
+  const POSTER_RE = /^https:\/\/(image\.tmdb\.org|is\d+-ssl\.mzstatic\.com)\/[\w\-.\/%]+\.(jpg|jpeg|png|webp)$/i;
+  const safePoster = (u) => (typeof u === "string" && POSTER_RE.test(u) ? u : "");
 
   function normLink(v) {
     v = v.trim();
@@ -816,6 +1108,7 @@ window.OurPlansUI = function (A) {
       endTime: TIME_RE.test(str(raw.endTime)) ? raw.endTime : "",
       yearly: raw.yearly === true,
       location: str(raw.location), mapsLink: str(raw.mapsLink), notes: str(raw.notes), link: str(raw.link),
+      poster: safePoster(raw.poster),
       surprise: raw.surprise === true, maskedRaw: raw.masked === true,
       memory: str(raw.memory),
       ratings: raw.ratings && typeof raw.ratings === "object" ? raw.ratings : {},
@@ -828,6 +1121,7 @@ window.OurPlansUI = function (A) {
       id: id, title: raw.title.trim(),
       category: CATS[raw.category] ? raw.category : "other",
       location: str(raw.location), note: str(raw.note), link: str(raw.link),
+      poster: safePoster(raw.poster),
       createdBy: str(raw.createdBy), createdByName: str(raw.createdByName), createdAt: str(raw.createdAt)
     };
   }
@@ -1115,7 +1409,9 @@ window.OurPlansUI = function (A) {
   function renderStatus() {
     E.status.textContent = state.status || "";
     E.addBtn.hidden = !(state.loaded && state.canWrite);
-    E.settingsBtn.hidden = !(state.loaded && state.canWrite);
+    E.settingsBtn.hidden = !state.loaded;
+    E.profileBtn.hidden = !state.profile;
+    E.calBtn.hidden = !state.loaded;
   }
   function togetherText() {
     const s = state.settings.togetherSince;
@@ -1133,7 +1429,7 @@ window.OurPlansUI = function (A) {
   function renderTogether() {
     const t = togetherText();
     if (t) E.together.textContent = t;
-    else if (state.loaded && state.canWrite) E.together.innerHTML = '<button type="button" class="linkbtn" data-act="settings">❤️ Add the day you got together</button>';
+    else if (state.loaded && state.canWrite) E.together.innerHTML = '<button type="button" class="linkbtn" data-act="settings">❤️ Add your day one</button>';
     else E.together.textContent = "";
   }
   function renderChips() {
@@ -1142,8 +1438,9 @@ window.OurPlansUI = function (A) {
       const label = k === "all" ? "All" : CATS[k].emoji + " " + CATS[k].plural;
       return '<button type="button" class="chip" data-filter="' + k + '" aria-pressed="' + (state.filter === k) + '">' + esc(label) + "</button>";
     }).join("");
-    document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
-    E.wishSeg.textContent = state.wishes.length ? "Wishlist (" + state.wishes.length + ")" : "Wishlist";
+    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
+    E.calBtn.setAttribute("aria-pressed", String(state.view === "calendar"));
+    E.wishSeg.innerHTML = "Wishlist" + (state.wishes.length ? ' <span class="cnt">' + state.wishes.length + "</span>" : "");
   }
 
   function starsText(n) { return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
@@ -1171,35 +1468,34 @@ window.OurPlansUI = function (A) {
     return '<p class="by" data-needs-name' + (has ? "" : " hidden") + ">" + verb + " by " + nameSpan(p.createdBy, p.createdByName) + "</p>";
   }
 
-  function stubHTML(s) {
+  function stubHTML(s, hero, poster) {
     const showYear = s.getFullYear() !== new Date().getFullYear();
-    return '<div class="stub"><span class="dow">' + esc(s.toLocaleDateString([], { weekday: "short" })) + "</span>" +
+    const open = poster ? '<div class="stub poster" style="background-image:url(\'' + esc(poster) + '\')">' : '<div class="stub">';
+    return open + '<span class="dow">' + esc(s.toLocaleDateString([], { weekday: "short" })) + "</span>" +
       '<span class="day">' + s.getDate() + "</span>" +
       '<span class="mon">' + esc(s.toLocaleDateString([], { month: "short" })) + "</span>" +
-      (showYear ? '<span class="yr">' + s.getFullYear() + "</span>" : "") + "</div>";
+      (showYear ? '<span class="yr">' + s.getFullYear() + "</span>" : "") +
+      (hero ? '<span class="barcode" aria-hidden="true"></span><span class="admit" aria-hidden="true">Admit two</span>' : "") + "</div>";
   }
 
   function ticketHTML(x, hero, past) {
     const p = x.p, o = x.o;
     const masked = isMasked(p);
-    const dl = A.canDownload && A.canDownload();
     const top = (kind) => '<div class="top"><span class="kind">' + kind + "</span>" + '<span class="' + (hero ? "stamp" : "count") + '">' + esc(countdown(o)) + "</span></div>";
 
     if (masked) {
-      let h = '<article class="ticket cat-surprise masked' + (hero ? " ticket--hero" : "") + '" data-id="' + esc(p.id) + '">' + stubHTML(o.start);
+      let h = '<article class="ticket cat-surprise masked' + (hero ? " ticket--hero" : "") + '" data-id="' + esc(p.id) + '">' + stubHTML(o.start, hero);
       h += '<div class="main">' + top("🎁 Surprise");
       h += "<h3>Something special is planned</h3>";
       h += '<p class="when">' + esc(keepFreeText(p, o)) + "</p>";
       h += '<p class="repeat">The details appear on the day.</p>';
-      h += '<div class="actions"><a class="tbtn tbtn--gcal" href="' + esc(gcalUrl(p)) + '" target="_blank" rel="noopener noreferrer">' + ICON_CAL + "Add to Google Calendar</a>" +
-        (dl ? '<button type="button" class="tbtn" data-act="ics">Download .ics</button>' : "") + "</div>";
       h += byLine(p, "Planned");
       return h + "</div></article>";
     }
 
     const c = CATS[p.category];
     const link = safeLink(p.link);
-    let h = '<article class="ticket cat-' + p.category + (hero ? " ticket--hero" : "") + '" data-id="' + esc(p.id) + '">' + stubHTML(o.start);
+    let h = '<article class="ticket cat-' + p.category + (hero ? " ticket--hero" : "") + '" data-id="' + esc(p.id) + '">' + stubHTML(o.start, hero, p.poster);
     h += '<div class="main">' + top(c.emoji + " " + esc(c.label));
     h += "<h3>" + esc(p.title) + "</h3>";
     if (p.surprise) {
@@ -1219,17 +1515,16 @@ window.OurPlansUI = function (A) {
 
     h += '<div class="actions">';
     if (!past) {
-      h += '<a class="tbtn tbtn--gcal" href="' + esc(gcalUrl(p)) + '" target="_blank" rel="noopener noreferrer">' + ICON_CAL + "Add to Google Calendar</a>";
       const dir = directionsUrl(p);
-      if (dir) h += '<a class="tbtn" href="' + esc(dir) + '" target="_blank" rel="noopener noreferrer">' + ICON_NAV + "Directions</a>";
-      if (dl) h += '<button type="button" class="tbtn" data-act="ics">Download .ics</button>';
+      if (dir) h += '<a class="tbtn tbtn--gcal" href="' + esc(dir) + '" target="_blank" rel="noopener noreferrer">' + ICON_NAV + "Directions</a>";
     } else if (state.canWrite) {
       const mine = ratingsFor(p).some((r) => r.id === state.me);
       const label = mine ? "Edit memory" : p.memory ? "⭐ Add your rating" : "⭐ Add a memory";
       h += '<button type="button" class="tbtn tbtn--gcal" data-act="mem">' + label + "</button>";
     }
-    if (canEdit(p)) h += '<button type="button" class="tbtn" data-act="edit">Edit</button>';
+    if (canEdit(p)) h += '<button type="button" class="tbtn" data-act="edit">' + ICON_EDIT + "Edit</button>";
     h += "</div>";
+    h = h.replace('<div class="actions"></div>', "");
     if (past) h += memoryHTML(p);
     h += byLine(p, "Added");
     return h + "</div></article>";
@@ -1237,7 +1532,8 @@ window.OurPlansUI = function (A) {
 
   function wishHTML(w) {
     const c = CATS[w.category], link = safeLink(w.link);
-    let h = '<article class="wish cat-' + w.category + '" data-wid="' + esc(w.id) + '">';
+    let h = '<article class="wish cat-' + w.category + (w.poster ? " has-poster" : "") + '" data-wid="' + esc(w.id) + '">';
+    if (w.poster) h += '<img class="wish-poster" src="' + esc(w.poster) + '" alt="" loading="lazy"><div class="wish-body">';
     h += '<span class="kind">' + c.emoji + " " + esc(c.label) + "</span>";
     h += "<h3>" + esc(w.title) + "</h3>";
     if (w.location) h += '<p class="where">' + ICON_PIN + "<span>" + esc(w.location) + "</span></p>";
@@ -1248,6 +1544,7 @@ window.OurPlansUI = function (A) {
       h += isMine(w) ? '<p class="by">Added by you</p>'
         : '<p class="by" data-needs-name' + (w.createdByName ? "" : " hidden") + ">Added by " + nameSpan(w.createdBy, w.createdByName) + "</p>";
     }
+    if (w.poster) h += "</div>";
     return h + "</article>";
   }
 
@@ -1285,6 +1582,101 @@ window.OurPlansUI = function (A) {
       '<p><span class="yr">' + p.date.slice(0, 4) + "</span>" + CATS[p.category].emoji + " " + esc(p.title) +
       (p.memory ? '<span class="mem-q">“' + esc(p.memory) + "”</span>" : "") + "</p>").join("") + "</div>";
     E.otd.hidden = false;
+  }
+
+
+  /* ---------- month calendar ---------- */
+  function firstDow() {
+    try {
+      const loc = new Intl.Locale(navigator.language || "en");
+      const wi = typeof loc.getWeekInfo === "function" ? loc.getWeekInfo() : loc.weekInfo;
+      if (wi && wi.firstDay) return wi.firstDay % 7;
+    } catch (e) {}
+    return /-(US|CA|IN|JP|BR|MX|PH|IL|ZA)$/i.test(navigator.language || "") ? 0 : 1;
+  }
+  // Every time a plan happens between two days (yearly plans repeat).
+  function occurrencesIn(p, from, to) {
+    const s0 = parseDate(p.date);
+    let e0 = p.endDate ? parseDate(p.endDate) : s0;
+    if (e0 < s0) e0 = s0;
+    const span = dayDiff(e0, s0);
+    const out = [];
+    if (!p.yearly) {
+      if (e0 >= from && s0 <= to) out.push({ start: s0, end: e0 });
+      return out;
+    }
+    for (let y = from.getFullYear() - 1; y <= to.getFullYear(); y++) {
+      const s = new Date(y, s0.getMonth(), s0.getDate());
+      if (s < s0) continue;
+      const e = addDays(s, span);
+      if (e >= from && s <= to) out.push({ start: s, end: e });
+    }
+    return out;
+  }
+  function calendarMap(first, last) {
+    const map = {};
+    state.plans.forEach((p) => {
+      if (state.filter !== "all" && (isMasked(p) || p.category !== state.filter)) return;
+      occurrencesIn(p, first, last).forEach((o) => {
+        for (let d = o.start < first ? new Date(first) : new Date(o.start); d <= o.end && d <= last; d = addDays(d, 1)) {
+          const k = isoDay(d);
+          (map[k] = map[k] || []).push({ p: p, o: o });
+        }
+      });
+    });
+    Object.keys(map).forEach((k) => map[k].sort(byStart));
+    return map;
+  }
+  function renderCalendar() {
+    const today = todayMid();
+    if (!state.calMonth) state.calMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    const first = state.calMonth;
+    const last = new Date(first.getFullYear(), first.getMonth() + 1, 0);
+    const map = calendarMap(first, last);
+    if (!state.calSel || state.calSel.slice(0, 7) !== isoDay(first).slice(0, 7)) {
+      const inMonth = today >= first && today <= last;
+      const firstWithPlans = Object.keys(map).sort()[0];
+      state.calSel = inMonth ? isoDay(today) : (firstWithPlans || isoDay(first));
+    }
+
+    const fd = firstDow();
+    let h = '<div class="cal"><div class="cal-head">' +
+      '<h2>' + esc(first.toLocaleDateString([], { month: "long", year: "numeric" })) + "</h2>" +
+      '<button type="button" class="cal-today" data-cal="today">Today</button>' +
+      '<button type="button" class="cal-nav" data-cal="prev" aria-label="Previous month">' + ICON_PREV + "</button>" +
+      '<button type="button" class="cal-nav" data-cal="next" aria-label="Next month">' + ICON_NEXT + "</button></div>";
+    h += '<div class="cal-grid">';
+    for (let i = 0; i < 7; i++) {
+      const ref = new Date(2023, 0, 1 + ((fd + i) % 7)); // 1 Jan 2023 was a Sunday
+      h += '<div class="cal-dow" aria-hidden="true">' + esc(ref.toLocaleDateString([], { weekday: "short" })) + "</div>";
+    }
+    const lead = (first.getDay() - fd + 7) % 7;
+    for (let i = 0; i < lead; i++) h += '<div class="cal-blank"></div>';
+    for (let day = 1; day <= last.getDate(); day++) {
+      const d = new Date(first.getFullYear(), first.getMonth(), day), k = isoDay(d);
+      const evs = map[k] || [];
+      const cls = "cal-day" + (k === isoDay(today) ? " today" : "") + (d < today ? " past" : "");
+      const label = d.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" }) + (evs.length ? ", " + evs.length + (evs.length === 1 ? " plan" : " plans") : "");
+      h += '<button type="button" class="' + cls + '" data-day="' + k + '" aria-pressed="' + (state.calSel === k) + '" aria-label="' + esc(label) + '">';
+      h += '<span class="n" aria-hidden="true">' + day + "</span>";
+      evs.slice(0, 3).forEach((x) => {
+        const m = isMasked(x.p);
+        const t = m ? "🎁 Surprise" : CATS[x.p.category].emoji + " " + x.p.title;
+        h += '<span class="cal-ev ' + (m ? "cat-surprise" : "cat-" + x.p.category) + '" aria-hidden="true"><span class="cal-ev-t">' + esc(t) + "</span></span>";
+      });
+      if (evs.length > 3) h += '<span class="cal-more" aria-hidden="true">+' + (evs.length - 3) + "</span>";
+      h += "</button>";
+    }
+    h += "</div>";
+
+    const sel = parseDate(state.calSel), selEvs = map[state.calSel] || [];
+    h += '<div class="cal-panel"><div class="cal-panel-head"><h3>' + esc(sel.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" })) + "</h3>";
+    if (state.canWrite) h += '<button type="button" class="btn btn-ghost" data-act="add-on-day">' + ICON_PLUS + "Add a plan this day</button>";
+    h += "</div>";
+    if (selEvs.length) h += '<div class="stack">' + selEvs.map((x) => ticketHTML(x, false, x.o.end < today)).join("") + "</div>";
+    else h += '<p class="none" style="margin-top:0">Nothing planned this day.</p>';
+    h += "</div></div>";
+    E.list.innerHTML = h;
   }
 
   const byStart = (a, b) => (a.o.start - b.o.start) || (a.p.startTime || "").localeCompare(b.p.startTime || "") || a.p.title.localeCompare(b.p.title);
@@ -1327,6 +1719,8 @@ window.OurPlansUI = function (A) {
 
     if (state.view === "wishlist") {
       renderWishlist();
+    } else if (state.view === "calendar") {
+      renderCalendar();
     } else {
       const isPast = state.view === "past";
       let list = isPast ? past : upcoming.filter((x) => x !== hero);
@@ -1358,6 +1752,115 @@ window.OurPlansUI = function (A) {
     fillWeather();
   }
 
+
+  /* ---------- movie posters ---------- */
+  const posterMem = {};
+  let jsonpN = 0;
+  function jsonp(url, ms) {
+    return new Promise((resolve, reject) => {
+      const name = "__opPosterCb" + (++jsonpN);
+      const s = document.createElement("script");
+      let t = null;
+      const done = (v, err) => { clearTimeout(t); try { delete window[name]; } catch (e) { window[name] = undefined; } s.remove(); if (err) reject(err); else resolve(v); };
+      t = setTimeout(() => done(null, new Error("timeout")), ms || 8000);
+      window[name] = (d) => done(d);
+      s.onerror = () => done(null, new Error("load"));
+      s.src = url + "&callback=" + name;
+      document.head.appendChild(s);
+    });
+  }
+  function searchPosters(q) {
+    q = q.trim();
+    const key = (state.settings.tmdbKey || "").trim();
+    const mk = (key ? "t:" : "i:") + q.toLowerCase();
+    if (posterMem[mk]) return posterMem[mk];
+    let pr;
+    if (key) {
+      const bearer = key.length > 60;
+      const url = "https://api.themoviedb.org/3/search/movie?include_adult=false&page=1&query=" + encodeURIComponent(q) + (bearer ? "" : "&api_key=" + encodeURIComponent(key));
+      pr = fetch(url, bearer ? { headers: { Authorization: "Bearer " + key } } : undefined)
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((d) => ((d && d.results) || []).filter((r) => r.poster_path).slice(0, 8)
+          .map((r) => ({ url: "https://image.tmdb.org/t/p/w342" + r.poster_path, title: r.title || r.original_title || "", year: (r.release_date || "").slice(0, 4) })));
+    } else {
+      const cc = (prefCountry() || "US").toLowerCase();
+      pr = jsonp("https://itunes.apple.com/search?media=movie&entity=movie&limit=10&country=" + encodeURIComponent(cc) + "&term=" + encodeURIComponent(q))
+        .then((d) => ((d && d.results) || []).filter((r) => r.artworkUrl100).slice(0, 8)
+          .map((r) => ({ url: String(r.artworkUrl100).replace(/\/\d+x\d+bb(-\d+)?\.(jpg|png)$/i, "/600x600bb.jpg"), title: r.trackName || "", year: (r.releaseDate || "").slice(0, 4) })));
+    }
+    posterMem[mk] = pr.then((list) => list.filter((x) => safePoster(x.url))).catch(() => { delete posterMem[mk]; return null; });
+    return posterMem[mk];
+  }
+  function posterPicker(fieldEl, pickEl, hintEl, titleEl, typeHost, radioName) {
+    let current = "", timer = null, token = 0;
+    const isMovie = () => { const r = typeHost.querySelector('input[name="' + radioName + '"]:checked'); return !!(r && r.value === "movie"); };
+    const btn = (x) => '<button type="button" class="pp" data-url="' + esc(x.url) + '" aria-pressed="' + (x.url === current) + '" aria-label="' + esc((x.title || "Poster") + (x.year ? " (" + x.year + ")" : "")) + '">' +
+      '<img src="' + esc(x.url) + '" alt="" loading="lazy">' + (x.year ? "<span>" + esc(x.year) + "</span>" : "") + "</button>";
+    function draw(list) {
+      let h = '<button type="button" class="pp pp-none" data-url="" aria-pressed="' + (!current) + '">No poster</button>';
+      const seen = new Set();
+      if (current) { h += btn({ url: current, title: "Chosen poster", year: "" }); seen.add(current); }
+      (list || []).forEach((x) => { if (!seen.has(x.url)) { seen.add(x.url); h += btn(x); } });
+      pickEl.innerHTML = h;
+    }
+    async function search() {
+      const q = titleEl.value.trim(), my = ++token;
+      if (q.length < 2) { draw([]); hintEl.textContent = "Type the movie’s name to find its poster."; return; }
+      hintEl.textContent = "Looking for posters…";
+      const list = await searchPosters(q);
+      if (my !== token) return;
+      if (list === null) {
+        draw([]);
+        hintEl.textContent = state.settings.tmdbKey ? "Couldn’t search posters. Check the movie posters key in Settings." : "Couldn’t search posters right now. Try again in a moment.";
+        return;
+      }
+      draw(list);
+      hintEl.textContent = list.length ? "Tap a poster to put it on the ticket." : "No posters found for that name. Try the full title" + (state.settings.tmdbKey ? "." : ", or add a movie posters key in Settings.");
+    }
+    function sync() {
+      const show = !!A.posters && isMovie();
+      fieldEl.hidden = !show;
+      if (show) { draw([]); clearTimeout(timer); timer = setTimeout(search, 350); }
+    }
+    titleEl.addEventListener("input", () => { if (!fieldEl.hidden) { clearTimeout(timer); timer = setTimeout(search, 550); } });
+    typeHost.addEventListener("change", sync);
+    pickEl.addEventListener("click", (e) => {
+      const b = e.target.closest(".pp");
+      if (!b) return;
+      current = b.dataset.url || "";
+      pickEl.querySelectorAll(".pp").forEach((x) => x.setAttribute("aria-pressed", String((x.dataset.url || "") === current)));
+    });
+    return {
+      reset(url) { current = safePoster(url); token++; pickEl.innerHTML = ""; hintEl.textContent = ""; sync(); },
+      value() { return A.posters && isMovie() ? current : ""; }
+    };
+  }
+
+  /* ---------- light / dark ---------- */
+  const THEME_KEY = "our-plans-theme";
+  let themeSetByUs = false;
+  function getTheme() { try { const t = localStorage.getItem(THEME_KEY); return t === "light" || t === "dark" ? t : "auto"; } catch (e) { return "auto"; } }
+  function applyTheme(mode) {
+    const root = document.documentElement;
+    if (mode === "light" || mode === "dark") { root.setAttribute("data-theme", mode); themeSetByUs = true; }
+    else if (themeSetByUs || root.getAttribute("data-theme")) { root.removeAttribute("data-theme"); themeSetByUs = false; }
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+      if (m.dataset.origContent === undefined) { m.dataset.origContent = m.getAttribute("content") || ""; m.dataset.origMedia = m.getAttribute("media") || ""; }
+      if (mode === "auto") { m.setAttribute("content", m.dataset.origContent); if (m.dataset.origMedia) m.setAttribute("media", m.dataset.origMedia); }
+      else { m.removeAttribute("media"); m.setAttribute("content", mode === "dark" ? "#1B1729" : "#ECEAF3"); }
+    });
+    E.themeSeg.querySelectorAll("[data-theme-set]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.themeSet === mode)));
+  }
+  E.themeSeg.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-theme-set]");
+    if (!b) return;
+    const mode = b.dataset.themeSet;
+    try { if (mode === "auto") localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, mode); } catch (err) {}
+    applyTheme(mode);
+  });
+  if (document.documentElement.getAttribute("data-theme") && getTheme() !== "auto") themeSetByUs = true;
+  applyTheme(getTheme());
+
   /* ---------- dialogs ---------- */
   function openModal(d) { if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", ""); }
   function closeModal(d) { if (d.open) { if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); } }
@@ -1370,6 +1873,8 @@ window.OurPlansUI = function (A) {
   }
   buildTypes(E.types, "cat");
   buildTypes(E.wTypes, "wcat");
+  const planPoster = posterPicker(E.posterField, E.posterPick, E.posterHint, E.fTitle, E.types, "cat");
+  const wishPoster = posterPicker(E.wPosterField, E.wPosterPick, E.wPosterHint, E.wTitle, E.wTypes, "wcat");
 
   function twoStep(btn, label, armedLabel) {
     let timer = null;
@@ -1387,7 +1892,7 @@ window.OurPlansUI = function (A) {
   const wishDel = twoStep(E.wDel, "Remove idea", "Tap again to remove");
 
   /* plan form */
-  function openForm(p, wish) {
+  function openForm(p, wish, presetDate) {
     state.editingId = p ? p.id : null;
     state.fromWishId = wish ? wish.id : null;
     E.dlgTitle.textContent = p ? "Edit plan" : "Add a plan";
@@ -1397,7 +1902,7 @@ window.OurPlansUI = function (A) {
     const cat = p ? p.category : wish ? wish.category : (state.filter !== "all" ? state.filter : "movie");
     const r = E.types.querySelector('input[value="' + cat + '"]');
     if (r) r.checked = true;
-    E.fDate.value = src.date || "";
+    E.fDate.value = src.date || presetDate || "";
     E.fTime.value = src.startTime || "";
     E.fEndDate.value = src.endDate || "";
     E.fEndTime.value = src.endTime || "";
@@ -1407,8 +1912,18 @@ window.OurPlansUI = function (A) {
     E.fNotes.value = p ? p.notes : wish ? wish.note : "";
     E.fLink.value = p ? p.link : wish ? wish.link : "";
     E.fSurprise.checked = !!src.surprise;
+    planPoster.reset(p ? p.poster : wish ? wish.poster : "");
     E.surpriseField.hidden = !(A.supportsSurprise && A.supportsSurprise());
     E.delBtn.hidden = !p;
+    if (p) {
+      E.calLinks.innerHTML = '<span class="cl-label">' + ICON_CAL + 'Add to your calendar</span>' +
+        '<a class="cl-btn" href="' + esc(gcalUrl(p)) + '" target="_blank" rel="noopener noreferrer">Google Calendar</a>' +
+        (A.canDownload && A.canDownload() ? '<button type="button" class="cl-btn" data-ics-id="' + esc(p.id) + '">.ics file</button>' : "");
+      E.calLinks.hidden = false;
+    } else {
+      E.calLinks.hidden = true;
+      E.calLinks.innerHTML = "";
+    }
     planDel.disarm();
     openModal(E.dlg);
     setTimeout(() => (wish ? E.fDate : E.fTitle).focus(), 30);
@@ -1455,6 +1970,7 @@ window.OurPlansUI = function (A) {
       mapsLink: maps.slice(0, 800),
       notes: E.fNotes.value.trim().slice(0, 2000),
       link: link.slice(0, 600),
+      poster: planPoster.value(),
       surprise: surprise,
       createdBy: createdBy, createdByName: createdByName,
       createdAt: existing && existing.createdAt ? existing.createdAt : now,
@@ -1479,6 +1995,12 @@ window.OurPlansUI = function (A) {
     }
   });
   E.cancelBtn.addEventListener("click", () => closeModal(E.dlg));
+  E.calLinks.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ics-id]");
+    if (!b) return;
+    const p = state.plans.find((x) => x.id === b.dataset.icsId);
+    if (p && A.download) A.download(slug(p.title) + ".ics", icsFile([p]));
+  });
   E.dlg.addEventListener("close", () => planDel.disarm());
   E.delBtn.addEventListener("click", async () => {
     if (planDel.tryArm()) return;
@@ -1502,6 +2024,7 @@ window.OurPlansUI = function (A) {
     E.wLoc.value = w ? w.location : "";
     E.wNote.value = w ? w.note : "";
     E.wLink.value = w ? w.link : "";
+    wishPoster.reset(w ? w.poster : "");
     E.wDel.hidden = !w;
     wishDel.disarm();
     openModal(E.wishDlg);
@@ -1523,6 +2046,7 @@ window.OurPlansUI = function (A) {
       location: E.wLoc.value.trim().slice(0, 200),
       note: E.wNote.value.trim().slice(0, 1000),
       link: link.slice(0, 600),
+      poster: wishPoster.value(),
       createdBy: existing ? existing.createdBy : (state.me || ""),
       createdByName: existing ? existing.createdByName : (A.myName ? A.myName() : ""),
       createdAt: existing && existing.createdAt ? existing.createdAt : now,
@@ -1623,22 +2147,77 @@ window.OurPlansUI = function (A) {
 
   /* settings */
   function openSettings() {
+    E.sTitle.value = state.settings.title || DEFAULT_TITLE;
     E.sTogether.value = state.settings.togetherSince || "";
     E.sCity.value = state.settings.homeCity || "";
     E.sCityField.hidden = !A.weather;
+    E.sTmdb.value = state.settings.tmdbKey || "";
+    E.sTmdbField.hidden = !A.posters;
+    E.setForm.querySelectorAll("input").forEach((i) => { i.disabled = !state.canWrite; });
+    E.sSave.hidden = !state.canWrite;
+    applyTheme(getTheme());
     openModal(E.setDlg);
   }
   E.setForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const together = E.sTogether.value;
     if (together && together > isoDay(todayMid())) { toast("Pick a day that’s already happened."); E.sTogether.focus(); return; }
-    const patch = { togetherSince: DATE_RE.test(together) ? together : "" };
+    const patch = { togetherSince: DATE_RE.test(together) ? together : "", title: E.sTitle.value.trim().slice(0, 60) || DEFAULT_TITLE };
     if (A.weather) patch.homeCity = E.sCity.value.trim().slice(0, 80);
+    if (A.posters) {
+      patch.tmdbKey = E.sTmdb.value.trim().slice(0, 400);
+      if (patch.tmdbKey !== state.settings.tmdbKey) Object.keys(posterMem).forEach((k) => delete posterMem[k]);
+    }
     if (patch.homeCity !== undefined && patch.homeCity !== state.settings.homeCity) state.homeCC = "";
     try { await A.saveSettings(patch); state.settings = Object.assign({}, state.settings, patch); closeModal(E.setDlg); render(); toast("Settings saved"); }
     catch (err) { toast(errMsg(err)); }
   });
   E.sCancel.addEventListener("click", () => closeModal(E.setDlg));
+
+
+  /* profile */
+  const AV_COLORS = ["var(--t-movie)", "var(--t-concert)", "var(--t-standup)", "var(--t-date)", "var(--t-trip)", "var(--t-food)", "var(--t-special)"];
+  function avatarFor(name) {
+    const n = (name || "").trim();
+    let hsh = 0;
+    for (const ch of n) hsh = (hsh * 31 + ch.codePointAt(0)) >>> 0;
+    return { initial: n ? Array.from(n)[0].toUpperCase() : "♥", color: AV_COLORS[hsh % AV_COLORS.length] };
+  }
+  function renderProfile() {
+    const pr = state.profile;
+    if (!pr) { E.profileBtn.hidden = true; return; }
+    const av = avatarFor(pr.name);
+    E.avatarInitial.textContent = av.initial;
+    E.profileBtn.style.setProperty("--av", av.color);
+    E.profAvatar.style.setProperty("--av", av.color);
+    E.profAvatar.textContent = av.initial;
+    E.avatarDot.hidden = !pr.needsName;
+    E.profName.textContent = pr.name || "Hello there";
+    E.profEmail.textContent = pr.email || "";
+    E.profEmail.hidden = !pr.email;
+    E.profNameForm.hidden = !pr.canEditName;
+    E.profNote.hidden = !pr.note;
+    E.profNote.textContent = pr.note || "";
+    E.profSignout.hidden = !pr.canSignOut;
+    E.profileBtn.hidden = false;
+  }
+  function openProfile() {
+    if (!state.profile) return;
+    E.profNameInput.value = state.profile.name && !state.profile.needsName ? state.profile.name : "";
+    openModal(E.profDlg);
+    if (state.profile.needsName) setTimeout(() => E.profNameInput.focus(), 30);
+  }
+  E.profileBtn.addEventListener("click", openProfile);
+  E.profClose.addEventListener("click", () => closeModal(E.profDlg));
+  E.profDlg.addEventListener("click", (e) => { if (e.target === E.profDlg) closeModal(E.profDlg); });
+  E.profNameForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = E.profNameInput.value.trim().slice(0, 40);
+    if (!name) { E.profNameInput.focus(); return; }
+    try { await A.saveName(name); closeModal(E.profDlg); toast("Name saved"); }
+    catch (err) { toast("Couldn’t save your name. Check your connection and try again."); }
+  });
+  E.profSignout.addEventListener("click", () => { closeModal(E.profDlg); if (A.signOut) A.signOut(); });
 
   /* rename by clicking the title */
   E.titleHost.addEventListener("click", (e) => {
@@ -1681,9 +2260,29 @@ window.OurPlansUI = function (A) {
     if (chip) { state.filter = chip.dataset.filter; render(); return; }
     const seg = e.target.closest("[data-view]");
     if (seg) { state.view = seg.dataset.view; render(); return; }
+    const calBtn = e.target.closest("[data-cal]");
+    if (calBtn) {
+      const m = state.calMonth || new Date();
+      if (calBtn.dataset.cal === "prev") state.calMonth = new Date(m.getFullYear(), m.getMonth() - 1, 1);
+      if (calBtn.dataset.cal === "next") state.calMonth = new Date(m.getFullYear(), m.getMonth() + 1, 1);
+      if (calBtn.dataset.cal === "today") { const t = todayMid(); state.calMonth = new Date(t.getFullYear(), t.getMonth(), 1); state.calSel = isoDay(t); }
+      render();
+      return;
+    }
+    const dayBtn = e.target.closest("[data-day]");
+    if (dayBtn) {
+      state.calSel = dayBtn.dataset.day;
+      render();
+      const panel = document.querySelector(".cal-panel");
+      if (panel && panel.getBoundingClientRect().top > window.innerHeight - 120) panel.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      const again = document.querySelector('[data-day="' + state.calSel + '"]');
+      if (again) again.focus({ preventScroll: true });
+      return;
+    }
     const act = e.target.closest("[data-act]");
     if (!act) return;
     const kind = act.dataset.act;
+    if (kind === "add-on-day") { if (state.canWrite) openForm(null, null, state.calSel); return; }
     if (kind === "add") { if (state.canWrite) openForm(null); return; }
     if (kind === "wish-add") { if (state.canWrite) openWish(null); return; }
     if (kind === "spin") { openSpin(); return; }
@@ -1704,7 +2303,13 @@ window.OurPlansUI = function (A) {
     if (kind === "ics" && A.download) A.download(slug(calView(p).title) + ".ics", icsFile([p]));
   });
   E.addBtn.addEventListener("click", () => { if (state.canWrite) openForm(null); });
-  E.settingsBtn.addEventListener("click", () => { if (state.canWrite) openSettings(); });
+  E.calBtn.addEventListener("click", () => {
+    state.view = "calendar";
+    render();
+    const tb = document.querySelector(".toolbar");
+    if (tb) tb.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
+  E.settingsBtn.addEventListener("click", () => openSettings());
   E.exportAll.addEventListener("click", () => {
     if (state.plans.length && A.download) A.download(slug(state.settings.title || DEFAULT_TITLE) + ".ics", icsFile(state.plans));
   });
@@ -1721,11 +2326,14 @@ window.OurPlansUI = function (A) {
       state.settings = {
         title: typeof s.title === "string" && s.title.trim() ? s.title.trim() : DEFAULT_TITLE,
         togetherSince: DATE_RE.test(str(s.togetherSince)) ? s.togetherSince : "",
-        homeCity: str(s.homeCity)
+        homeCity: str(s.homeCity),
+        tmdbKey: str(s.tmdbKey)
       };
       render();
     },
     setStatus(msg) { state.status = msg || ""; renderStatus(); },
+    setProfile(pr) { state.profile = pr || null; renderProfile(); },
+    openProfile: openProfile,
     setMe(id) { state.me = id || null; render(); },
     setCanWrite(b) { state.canWrite = !!b; render(); },
     setLoaded() { state.loaded = true; render(); },
@@ -1805,7 +2413,7 @@ function start() {
       if (sec) {
         return Object.assign({}, p, {
           title: sec.title || p.title, category: sec.category || p.category,
-          location: sec.location || "", mapsLink: sec.mapsLink || "", notes: sec.notes || "", link: sec.link || "",
+          location: sec.location || "", mapsLink: sec.mapsLink || "", notes: sec.notes || "", link: sec.link || "", poster: sec.poster || "",
           masked: false
         });
       }
@@ -1829,6 +2437,7 @@ function start() {
 
   const A = {
     weather: true,
+    posters: true,
     hideSurprisesByDate: false,
     canDownload: () => true,
     supportsSurprise: () => true,
@@ -1859,10 +2468,11 @@ function start() {
       const ref = id ? doc(db, "plans", id) : doc(plansCol);
       const writes = [];
       if (data.surprise) {
-        const placeholder = Object.assign({}, data, { title: "🎁 Surprise", category: "other", location: "", mapsLink: "", notes: "", link: "", surprise: true });
+        const placeholder = Object.assign({}, data, { title: "🎁 Surprise", category: "other", location: "", mapsLink: "", notes: "", link: "", poster: "", surprise: true });
         const secret = {
           createdBy: uid(), revealAt: Timestamp.fromDate(localMidnight(data.date)),
-          title: data.title, category: data.category, location: data.location, mapsLink: data.mapsLink, notes: data.notes, link: data.link
+          title: data.title, category: data.category, location: data.location, mapsLink: data.mapsLink, notes: data.notes, link: data.link,
+          poster: data.poster || ""
         };
         mySecrets[ref.id] = secret;                     // show my own details straight away
         writes.push(setDoc(doc(db, "secrets", ref.id), secret));
@@ -1890,7 +2500,14 @@ function start() {
     deleteWish(id) {
       return fire(deleteDoc(doc(db, "wishlist", id)), (e) => (isRulesError(e) ? RULES_NOTE : A.errorMessage(e)));
     },
-    saveSettings(patch) { return fire(setDoc(settingsRef, patch, { merge: true })); }
+    saveSettings(patch) { return fire(setDoc(settingsRef, patch, { merge: true })); },
+    async saveName(name) {
+      if (!auth.currentUser) return;
+      await updateProfile(auth.currentUser, { displayName: name });
+      pushProfile();
+      ui.render();
+    },
+    signOut() { stopData(); signOut(auth).catch(() => {}); }
   };
 
   ui = window.OurPlansUI(A);
@@ -1933,17 +2550,18 @@ function start() {
 
   /* ----- sign in ----- */
   const signinForm = $("signinForm"), signinMsg = $("signinMsg"), sEmail = $("sEmail"), sPass = $("sPass"), signinBtn = $("signinBtn");
-  const nameCard = $("nameCard"), whoText = $("whoText");
-
-  function renderWho() {
+  let askedName = false;
+  function pushProfile() {
     const u = auth.currentUser;
-    nameCard.hidden = !(u && !u.displayName);
-    whoText.textContent = u ? "Signed in as " + (u.displayName ? u.displayName + " (" + u.email + ")" : u.email) : "";
+    if (!u) { ui.setProfile(null); return; }
+    ui.setProfile({ name: u.displayName || "", email: u.email || "", canEditName: true, canSignOut: true, needsName: !u.displayName });
   }
 
   onAuthStateChanged(auth, (user) => {
-    if (user) { show("app"); startData(); renderWho(); maybeShowInstall(); }
-    else { stopData(); ui.reset(); show("signin"); }
+    if (user) {
+      show("app"); startData(); pushProfile(); maybeShowInstall();
+      if (!user.displayName && !askedName) { askedName = true; setTimeout(() => ui.openProfile(), 600); }
+    } else { stopData(); ui.reset(); ui.setProfile(null); show("signin"); }
   });
 
   const authMessage = (code) => ({
@@ -1973,16 +2591,6 @@ function start() {
     if (!email) { setSigninMsg("Enter your email above first, then tap Forgot password."); sEmail.focus(); return; }
     try { await sendPasswordResetEmail(auth, email); setSigninMsg("If that email has an account, a reset link is on its way. Check your inbox and spam folder.", true); }
     catch (err) { setSigninMsg(err && err.code === "auth/invalid-email" ? "Enter a valid email address." : "Couldn’t send the reset email. Try again."); }
-  });
-  $("signoutBtn").addEventListener("click", async () => { stopData(); try { await signOut(auth); } catch (e) {} });
-
-  $("nameForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const input = $("nameInput");
-    const name = input.value.trim().slice(0, 40);
-    if (!name || !auth.currentUser) { input.focus(); return; }
-    try { await updateProfile(auth.currentUser, { displayName: name }); renderWho(); ui.render(); ui.toast("Name saved"); }
-    catch (err) { ui.toast("Couldn’t save your name. Check your connection and try again."); }
   });
 }
 
