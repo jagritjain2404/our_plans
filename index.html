@@ -675,6 +675,115 @@ dialog[open] { animation: rise .25s cubic-bezier(.2, .9, .3, 1); }
 .stub.poster::before { background: linear-gradient(180deg, rgba(20, 14, 40, .05) 0%, rgba(20, 14, 40, .55) 45%, rgba(20, 14, 40, .9) 100%); }
 .stub.poster .dow, .stub.poster .day, .stub.poster .mon { text-shadow: 0 1px 10px rgba(0, 0, 0, .55); }
 
+/* ---------- celebrations and scratch-off ---------- */
+.fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+.celebrate-msg {
+  position: fixed; left: 50%; top: 34%; z-index: 61; pointer-events: none;
+  width: max-content; max-width: calc(100vw - 40px);
+  text-align: center; background: var(--surface); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 22px; padding: 18px 28px 16px;
+  box-shadow: 0 26px 50px -20px var(--shadow-c);
+  animation: celebPop 3.3s cubic-bezier(.2, .9, .3, 1.2) forwards;
+}
+.celebrate-msg .e { display: block; font-size: 2.6rem; line-height: 1; }
+.celebrate-msg .t { display: block; margin-top: 8px; font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1.05; }
+.celebrate-msg .s { display: block; margin-top: 4px; color: var(--muted); font-weight: 500; overflow-wrap: anywhere; }
+@keyframes celebPop {
+  0% { opacity: 0; transform: translate(-50%, -40%) scale(.7) rotate(-4deg); }
+  12% { opacity: 1; transform: translate(-50%, -50%) scale(1.05) rotate(1deg); }
+  20% { transform: translate(-50%, -50%) scale(1) rotate(0); }
+  86% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -58%) scale(.96); }
+}
+@keyframes celebFade { 0%, 86% { opacity: 1; transform: translate(-50%, -50%); } 100% { opacity: 0; transform: translate(-50%, -50%); } }
+@media (prefers-reduced-motion: reduce) { .celebrate-msg { animation: celebFade 3.3s linear forwards; } }
+.stamp[data-act] { cursor: pointer; }
+
+.ticket::before, .ticket::after { z-index: 3; }
+.scratch { position: absolute; inset: 0; z-index: 2; border-radius: inherit; overflow: hidden; transition: opacity .55s ease, transform .55s ease; }
+.scratch canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.scratch canvas:active { cursor: grabbing; }
+.scratch.gone { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.scratch-skip { position: absolute; right: 12px; bottom: 12px; font-weight: 600; font-size: .85rem; padding: 7px 13px; border-radius: 999px; border: none; background: rgba(255, 255, 255, .9); color: #2A2340; cursor: pointer; box-shadow: 0 6px 14px -8px rgba(20, 14, 40, .5); }
+.scratch-skip:focus-visible { outline: 2.5px solid #2A2340; outline-offset: 2px; }
+
+/* ---------- Split ---------- */
+@media (max-width: 480px) { .tabs .tab-txt { display: none; } .tabs .tab-ic svg { width: 17px; height: 17px; } }
+.split-hero { margin-top: 22px; padding: 18px 20px; border-radius: 18px; background: var(--surface) var(--grain); border: 1.5px solid var(--line); box-shadow: 0 16px 30px -22px var(--shadow-c); }
+.sh-label { margin: 0; color: var(--muted); font-weight: 600; font-size: .9rem; }
+.sh-main { margin: 4px 0 0; font-family: var(--display); font-weight: 700; font-size: 1.75rem; line-height: 1.1; }
+.split-hero.pos .sh-main, .bal-main.pos, .rc-bal.pos, .exp-side.pos b { color: var(--ok); }
+.split-hero.neg .sh-main, .bal-main.neg, .rc-bal.neg, .exp-side.neg b { color: var(--owe); }
+:root { --ok: #1F7A4D; --owe: #B4235A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ok: #6FD39C; --owe: #FF8FB4; } }
+:root[data-theme="dark"] { --ok: #6FD39C; --owe: #FF8FB4; }
+
+.report-card {
+  display: flex; flex-direction: column; gap: 3px; width: 100%; text-align: left;
+  padding: 16px 18px; border-radius: 16px; cursor: pointer;
+  background: var(--surface); border: 1.5px solid var(--line); color: var(--ink);
+  transition: border-color .2s, transform .25s cubic-bezier(.2, .9, .3, 1.2);
+}
+.report-card:hover { border-color: var(--muted); }
+@media (hover: hover) { .report-card:hover { transform: translateY(-2px); } }
+.rc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.rc-title { font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.1; overflow-wrap: anywhere; }
+.rc-total { font-weight: 700; white-space: nowrap; }
+.rc-sub { color: var(--muted); font-size: .92rem; }
+.rc-bal { font-weight: 600; font-size: .95rem; margin-top: 4px; }
+.rc-bal.zero, .bal-main.zero { color: var(--muted); }
+
+.report { margin-top: 18px; }
+.report .back { font-weight: 600; text-decoration: none; color: var(--muted); padding: 4px 0; }
+.report .back:hover { color: var(--ink); }
+.report-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.report-head h3 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1.05; overflow-wrap: anywhere; }
+.tbtn.plain { background: transparent; border-color: var(--line); color: var(--ink); }
+.tbtn.plain:hover { border-color: var(--muted); background: transparent; }
+.report-sub { margin: 4px 0 0; color: var(--muted); }
+.bal-card { margin-top: 16px; padding: 18px; border-radius: 18px; background: var(--surface) var(--grain); border: 1.5px solid var(--line); box-shadow: 0 16px 30px -22px var(--shadow-c); }
+.bal-main { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.65rem; line-height: 1.1; }
+.bal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.bal-grid div { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--bg); min-width: 0; }
+.bal-grid span { font-size: .8rem; color: var(--muted); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bal-grid b { font-size: 1.02rem; overflow-wrap: anywhere; }
+.cat-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 14px; background: var(--bg); }
+.cat-bar span { display: block; height: 100%; }
+.cat-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
+.bal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.bal-actions .btn { flex: 1 1 auto; }
+
+.exp-day { margin: 24px 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.1rem; color: var(--muted); }
+.exp-list { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--line); background: var(--surface); }
+.exp-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; text-align: left; border: none; border-top: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.exp-row:first-child { border-top: none; }
+.exp-row:hover { background: var(--bg); }
+.exp-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; background: var(--bg); }
+.exp-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.exp-t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exp-s { font-size: .85rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exp-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.exp-side span { font-size: .75rem; color: var(--muted); font-weight: 600; }
+.exp-side b { font-size: .98rem; }
+.exp-side.zero span { font-style: italic; }
+.exp-row.settle .exp-ic { background: color-mix(in srgb, var(--ok) 18%, transparent); }
+
+.money-in { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); padding-left: 12px; }
+.money-in span { font-weight: 700; color: var(--muted); }
+.money-in input { border: none !important; background: transparent !important; box-shadow: none !important; flex: 1; min-width: 0; font-size: 1.15rem !important; font-weight: 600; }
+.money-in:focus-within { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent); }
+.split-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.split-modes button { border: 1.5px solid var(--line); background: transparent; border-radius: 12px; padding: 10px 8px; font-weight: 600; font-size: .9rem; color: var(--ink); cursor: pointer; overflow-wrap: anywhere; }
+.split-modes button[aria-checked="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.custom-split { margin-top: 10px; }
+.custom-split .field { margin-bottom: 0; }
+.split-preview { margin: 8px 0 0; font-weight: 600; color: var(--ink); }
+.split-preview:empty { display: none; }
+#eCats input:checked + span { background: var(--t); color: var(--t-ink); border-color: var(--t); }
+.field select { width: 100%; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); min-height: 44px; }
+.field select:focus { outline: none; border-color: var(--focus); }
+.settle-del { margin-right: auto; }
+
 .who-wrap { color: var(--muted); }
 </style>
 </head>
@@ -763,10 +872,11 @@ dialog[open] { animation: rise .25s cubic-bezier(.2, .9, .3, 1); }
       <div class="tabs" role="group" aria-label="Show">
         <button type="button" data-view="upcoming" aria-pressed="true">Upcoming</button>
         <button type="button" data-view="past" aria-pressed="false">Past</button>
-        <button type="button" data-view="calendar" aria-pressed="false"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r=".6" fill="currentColor"/><circle cx="12" cy="14.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".6" fill="currentColor"/></svg></span>Calendar</button>
+        <button type="button" data-view="calendar" aria-pressed="false" aria-label="Calendar"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r=".6" fill="currentColor"/><circle cx="12" cy="14.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".6" fill="currentColor"/></svg></span><span class="tab-txt">Calendar</span></button>
         <button type="button" data-view="wishlist" aria-pressed="false" id="wishSeg">Wishlist</button>
+        <button type="button" data-view="split" aria-pressed="false">Split</button>
       </div>
-      <div class="chips-wrap"><div class="chips" id="chips" role="group" aria-label="Show plans of type"></div></div>
+      <div class="chips-wrap" id="chipsWrap"><div class="chips" id="chips" role="group" aria-label="Show plans of type"></div></div>
     </div>
     <div class="list" id="list"></div>
   </section>
@@ -999,6 +1109,120 @@ dialog[open] { animation: rise .25s cubic-bezier(.2, .9, .3, 1); }
   </div>
 </dialog>
 
+<!-- Split: report -->
+<dialog id="repDlg" aria-labelledby="repDlgTitle">
+  <form id="repForm" novalidate>
+    <div class="d-head"><h2 id="repDlgTitle">New report</h2></div>
+    <div class="d-body">
+      <p class="err" id="repErr" role="alert"></p>
+      <div class="field">
+        <label for="rTitle">Name</label>
+        <input type="text" id="rTitle" maxlength="80" autocomplete="off" placeholder="e.g. Goa trip">
+      </div>
+      <div class="field">
+        <label for="rPlan">Link to a plan <span class="hint">(optional)</span></label>
+        <select id="rPlan"></select>
+      </div>
+      <div class="pair">
+        <div class="field">
+          <label for="rPartner">Splitting with</label>
+          <input type="text" id="rPartner" maxlength="40" autocomplete="off" placeholder="Their name">
+        </div>
+        <div class="field">
+          <label for="rCurrency">Currency</label>
+          <select id="rCurrency"></select>
+        </div>
+      </div>
+    </div>
+    <div class="d-foot">
+      <button type="button" class="btn btn-danger" id="rDel" hidden>Delete report</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-ghost" id="rCancel">Cancel</button>
+      <button type="submit" class="btn btn-primary" id="rSave">Create report</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Split: expense -->
+<dialog id="expDlg" aria-labelledby="expDlgTitle">
+  <form id="expForm" novalidate>
+    <div class="d-head"><h2 id="expDlgTitle">Add expense</h2></div>
+    <div class="d-body">
+      <p class="err" id="expErr" role="alert"></p>
+      <div class="field">
+        <label for="eTitle">What for?</label>
+        <input type="text" id="eTitle" maxlength="100" autocomplete="off" placeholder="e.g. Dinner at the beach shack">
+      </div>
+      <div class="field">
+        <label for="eAmount">Amount</label>
+        <div class="money-in"><span id="eCur">₹</span><input type="text" id="eAmount" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      </div>
+      <div class="field">
+        <span class="lbl" id="eCatLbl">Category</span>
+        <fieldset class="types" id="eCats" aria-labelledby="eCatLbl"></fieldset>
+      </div>
+      <div class="field">
+        <span class="lbl" id="ePaidLbl">Paid by</span>
+        <div class="theme-seg" id="ePaid" role="radiogroup" aria-labelledby="ePaidLbl"></div>
+      </div>
+      <div class="field">
+        <span class="lbl" id="eSplitLbl">Split</span>
+        <div class="split-modes" id="eSplit" role="radiogroup" aria-labelledby="eSplitLbl"></div>
+        <div class="pair custom-split" id="eCustom" hidden>
+          <div class="field"><label for="eShareA" id="eShareALbl">Share</label><input type="text" id="eShareA" inputmode="decimal" autocomplete="off"></div>
+          <div class="field"><label for="eShareB" id="eShareBLbl">Share</label><input type="text" id="eShareB" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <p class="hint split-preview" id="ePreview"></p>
+      </div>
+      <div class="pair">
+        <div class="field">
+          <label for="eDate">Date</label>
+          <input type="date" id="eDate">
+        </div>
+        <div class="field">
+          <label for="eNote">Note <span class="hint">(optional)</span></label>
+          <input type="text" id="eNote" maxlength="200" autocomplete="off">
+        </div>
+      </div>
+    </div>
+    <div class="d-foot">
+      <button type="button" class="btn btn-danger" id="eDel" hidden>Delete</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-ghost" id="eCancel">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Split: settle up -->
+<dialog id="setlDlg" aria-labelledby="setlDlgTitle">
+  <form id="setlForm" novalidate>
+    <div class="d-head"><h2 id="setlDlgTitle">Settle up</h2></div>
+    <div class="d-body">
+      <p class="err" id="setlErr" role="alert"></p>
+      <div class="field">
+        <span class="lbl" id="sWhoLbl">Who’s paying?</span>
+        <div class="theme-seg" id="sWho" role="radiogroup" aria-labelledby="sWhoLbl"></div>
+      </div>
+      <div class="pair">
+        <div class="field">
+          <label for="sAmount">Amount</label>
+          <div class="money-in"><span id="sCur">₹</span><input type="text" id="sAmount" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <label for="sDate">Date</label>
+          <input type="date" id="sDate">
+        </div>
+      </div>
+    </div>
+    <div class="d-foot">
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-ghost" id="setlCancel">Cancel</button>
+      <button type="submit" class="btn btn-primary">Record payment</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="toasts" aria-live="polite"><div class="toast" id="toast"></div></div>
 
 <script src="config.js"></script>
@@ -1067,7 +1291,8 @@ window.OurPlansUI = function (A) {
     filter: "all", view: "upcoming", canWrite: true, me: null, status: "",
     editingId: null, fromWishId: null, editingWishId: null, memId: null, memStars: 0,
     spinPool: [], spinPick: null, heroShown: false, lastDay: null, homeCC: "",
-    calMonth: null, calSel: null, profile: null
+    calMonth: null, calSel: null, profile: null,
+    reports: [], expenses: [], reportId: null, editingReportId: null, editingExpenseId: null
   };
 
   /* ---------- helpers ---------- */
@@ -1331,9 +1556,8 @@ window.OurPlansUI = function (A) {
     const key = lat.toFixed(2) + "," + lng.toFixed(2);
     const hit = fcMem[key];
     if (hit && Date.now() - hit.t < 3600000) return hit.p;
-    const f = /^en-US$/i.test(navigator.language || "") ? "&temperature_unit=fahrenheit" : "";
     const pr = fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat.toFixed(4) + "&longitude=" + lng.toFixed(4) +
-      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=16" + f)
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=16&temperature_unit=celsius")
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .catch(() => { delete fcMem[key]; return null; });
     fcMem[key] = { t: Date.now(), p: pr };
@@ -1352,7 +1576,7 @@ window.OurPlansUI = function (A) {
     if (!isFinite(hi) || !isFinite(lo)) return "";
     const w = WX[d.daily.weather_code ? d.daily.weather_code[i] : -1] || ["🌡️", ""];
     const pop = d.daily.precipitation_probability_max ? d.daily.precipitation_probability_max[i] : null;
-    let s = w[0] + " " + (w[1] ? w[1] + ", " : "") + hi + "° / " + lo + "°";
+    let s = w[0] + " " + (w[1] ? w[1] + ", " : "") + hi + "°C / " + lo + "°C";
     if (typeof pop === "number" && pop >= 20) s += ", " + pop + "% chance of rain";
     if (place.name) s += " in " + place.name;
     return s;
@@ -1365,6 +1589,230 @@ window.OurPlansUI = function (A) {
       weatherFor(p, occurrence(p).start).then((w) => { if (w && el.isConnected) el.textContent = w; }).catch(() => {});
     });
   }
+
+
+  /* ---------- celebrations: confetti and fireworks ---------- */
+  const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let fx = null;
+  function fxColors() {
+    const cs = getComputedStyle(document.documentElement);
+    const v = ["--t-movie", "--t-concert", "--t-standup", "--t-date", "--t-trip", "--t-food", "--t-special"].map((k) => cs.getPropertyValue(k).trim()).filter(Boolean);
+    return v.concat(["#FFD166", "#E5484D", "#6A47D6", "#2A2340"]);
+  }
+  function fxEnsure() {
+    if (fx) return fx;
+    const cv = document.createElement("canvas");
+    cv.className = "fx";
+    cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    fx = { cv: cv, ctx: cv.getContext("2d"), parts: [], rockets: [], pending: 0, shade: 0, shadeTarget: 0, running: false };
+    const size = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = window.innerWidth * dpr; cv.height = window.innerHeight * dpr;
+      fx.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    size();
+    window.addEventListener("resize", size);
+    return fx;
+  }
+  function confetti(x, y, count, power) {
+    if (reducedMotion()) return;
+    const f = fxEnsure(), cols = fxColors();
+    for (let i = 0; i < count; i++) {
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 0.95;
+      const v = (5 + Math.random() * 8) * (power || 1);
+      f.parts.push({ kind: "c", x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 6 + Math.random() * 6, h: 9 + Math.random() * 8,
+        r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.35, flip: Math.random() * 6.28, c: cols[i % cols.length],
+        round: Math.random() < 0.22, life: 0, max: 170 + Math.random() * 90 });
+    }
+    fxStart();
+  }
+  function fireworks(n) {
+    if (reducedMotion()) return;
+    const f = fxEnsure(), cols = fxColors();
+    f.shadeTarget = 0.42;
+    for (let i = 0; i < n; i++) {
+      f.pending++;
+      setTimeout(() => {
+        f.pending--;
+        f.rockets.push({ x: window.innerWidth * (0.15 + Math.random() * 0.7), y: window.innerHeight + 10, vy: -(10 + Math.random() * 4),
+          stop: window.innerHeight * (0.15 + Math.random() * 0.3), c: cols[Math.floor(Math.random() * cols.length)] });
+        fxStart();
+      }, i * 420);
+    }
+    fxStart();
+  }
+  function burst(x, y, c) {
+    const f = fx, n = 70;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.1, v = 1.5 + Math.random() * 4.5;
+      f.parts.push({ kind: "s", x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: Math.random() < 0.2 ? "#FFFFFF" : c, size: 1.8 + Math.random() * 1.6, life: 0, max: 55 + Math.random() * 35 });
+    }
+  }
+  function fxStart() {
+    if (!fx || fx.running) return;
+    fx.running = true;
+    requestAnimationFrame(fxFrame);
+  }
+  function fxFrame() {
+    const f = fx, ctx = f.ctx, W = window.innerWidth, H = window.innerHeight;
+    ctx.clearRect(0, 0, W, H);
+    if (!f.rockets.length && !f.pending) f.shadeTarget = 0;
+    f.shade += (f.shadeTarget - f.shade) * 0.06;
+    if (f.shade > 0.01) { ctx.fillStyle = "rgba(20,14,40," + f.shade.toFixed(3) + ")"; ctx.fillRect(0, 0, W, H); }
+    f.rockets = f.rockets.filter((r) => {
+      r.y += r.vy; r.vy += 0.14;
+      ctx.fillStyle = r.c;
+      ctx.beginPath(); ctx.arc(r.x, r.y, 2.6, 0, 6.28); ctx.fill();
+      ctx.globalAlpha = 0.35; ctx.fillRect(r.x - 1, r.y, 2, 18); ctx.globalAlpha = 1;
+      if (r.vy >= -1 || r.y <= r.stop) { burst(r.x, r.y, r.c); return false; }
+      return true;
+    });
+    f.parts = f.parts.filter((p) => {
+      p.life++;
+      if (p.kind === "c") {
+        p.vy = Math.min(p.vy + 0.2, 5.2); p.vx *= 0.985;
+        p.x += p.vx + Math.sin((p.life + p.flip * 10) / 9) * 0.7; p.y += p.vy; p.r += p.vr;
+        const sy = Math.cos(p.flip + p.life * 0.12);
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, sy); ctx.fillStyle = p.c;
+        ctx.globalAlpha = Math.min(1, (p.max - p.life) / 30);
+        if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, 6.28); ctx.fill(); } else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+        return p.life < p.max && p.y < H + 40;
+      }
+      p.vy += 0.045; p.vx *= 0.97; p.vy *= 0.97; p.x += p.vx; p.y += p.vy;
+      ctx.globalAlpha = Math.max(0, 1 - p.life / p.max); ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 6.28); ctx.fill(); ctx.globalAlpha = 1;
+      return p.life < p.max;
+    });
+    if (f.parts.length || f.rockets.length || f.pending || f.shade > 0.01) requestAnimationFrame(fxFrame);
+    else { ctx.clearRect(0, 0, W, H); f.running = false; }
+  }
+  function showCelebration(m) {
+    const el = document.createElement("div");
+    el.className = "celebrate-msg";
+    el.setAttribute("role", "status");
+    el.innerHTML = '<span class="e" aria-hidden="true">' + esc(m[0]) + '</span><span class="t">' + esc(m[1]) + '</span><span class="s">' + esc(m[2]) + "</span>";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3400);
+  }
+  let celebTimer = null;
+  function scheduleCelebrate() { clearTimeout(celebTimer); celebTimer = setTimeout(celebrateCheck, 1100); }
+  function celebrateCheck() {
+    if (!state.loaded) return;
+    const t = todayMid(), today = isoDay(t);
+    let done = {};
+    try { done = JSON.parse(localStorage.getItem("op-celebrated") || "{}") || {}; } catch (e) {}
+    if (done.day !== today || !Array.isArray(done.ids)) done = { day: today, ids: [] };
+    const msgs = [];
+    let fire = false, conf = false;
+    const s = state.settings.togetherSince;
+    if (DATE_RE.test(s || "") && !done.ids.includes("anniv")) {
+      const st = parseDate(s);
+      if (dayDiff(t, st) > 0 && t.getMonth() === st.getMonth() && t.getDate() === st.getDate()) {
+        const yrs = t.getFullYear() - st.getFullYear();
+        msgs.push(["🎆", "Happy anniversary!", yrs + (yrs === 1 ? " year" : " years") + " together today"]);
+        fire = true; done.ids.push("anniv");
+      }
+    }
+    const todays = state.plans.filter((p) => !isMasked(p) && occurrence(p).start.getTime() === t.getTime() && !done.ids.includes(p.id));
+    if (todays.length) {
+      conf = true;
+      todays.forEach((p) => done.ids.push(p.id));
+      const wrapped = todays.filter(needsScratch), open = todays.filter((p) => !needsScratch(p));
+      if (open.length) msgs.push(["🎉", "It’s today!", CATS[open[0].category].emoji + " " + open[0].title + (open.length > 1 ? " and " + (open.length - 1) + " more" : "")]);
+      if (wrapped.length) msgs.push(["🎁", "Your surprise is today!", "Scratch the ticket to reveal it"]);
+    }
+    if (!msgs.length) return;
+    try { localStorage.setItem("op-celebrated", JSON.stringify(done)); } catch (e) {}
+    if (fire) fireworks(7);
+    if (conf) setTimeout(() => confetti(window.innerWidth / 2, window.innerHeight * 0.38, 170, 1.1), fire ? 2200 : 150);
+    showCelebration(msgs[0]);
+    if (msgs[1]) setTimeout(() => showCelebration(msgs[1]), 3500);
+  }
+
+  /* ---------- scratch-off surprises ---------- */
+  const scratchPts = {};
+  function scratchedIds() { try { return JSON.parse(localStorage.getItem("op-scratched") || "[]") || []; } catch (e) { return []; } }
+  function markScratched(id) {
+    const ids = scratchedIds();
+    if (!ids.includes(id)) ids.push(id);
+    try { localStorage.setItem("op-scratched", JSON.stringify(ids.slice(-200))); } catch (e) {}
+  }
+  function needsScratch(p) {
+    return !!(p.surprise && p.createdBy && state.me && !isMine(p) && !isMasked(p) && !scratchedIds().includes(p.id));
+  }
+  function drawWrap(ctx, w, h) {
+    const cs = getComputedStyle(document.documentElement);
+    const ga = cs.getPropertyValue("--gift-a").trim() || "#F7C6DA", gb = cs.getPropertyValue("--gift-b").trim() || "#FCE0EC";
+    ctx.fillStyle = gb; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = ga;
+    for (let x = -h; x < w + h; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 16, 0); ctx.lineTo(x + 16 - h, h); ctx.lineTo(x - h, h); ctx.closePath(); ctx.fill(); }
+    const rx = Math.round(w * 0.74), ry = Math.round(h * 0.5);
+    ctx.fillStyle = "#B4235A"; ctx.fillRect(rx - 11, 0, 22, h); ctx.fillRect(0, ry - 11, w, 22);
+    ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillRect(rx - 11, 0, 4, h); ctx.fillRect(0, ry - 11, w, 4);
+    ctx.font = "44px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("🎀", rx, ry);
+    const label = "Scratch to reveal", room = rx - 11 - 28;
+    let fs = h > 220 ? 30 : 24, tw = 0;
+    do { ctx.font = "700 " + fs + 'px "Barlow Condensed", "Arial Narrow", sans-serif'; tw = ctx.measureText(label).width; fs -= 2; } while (tw + 32 > room && fs > 12);
+    const tx = (rx - 11) / 2;
+    ctx.fillStyle = "rgba(255,255,255,.88)";
+    const bx = tx - tw / 2 - 16, by = ry - 58, bw = tw + 32, bh = 44;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 22) : ctx.rect(bx, by, bw, bh); ctx.fill();
+    ctx.fillStyle = "#2A2340"; ctx.fillText(label, tx, by + bh / 2 + 1);
+    ctx.font = "34px system-ui, sans-serif"; ctx.fillText("🎁", tx, ry + 40);
+  }
+  function setupScratch(el) {
+    const id = el.dataset.scratch, cv = el.querySelector("canvas");
+    const rect = el.getBoundingClientRect(), w = rect.width, h = rect.height;
+    if (!w || !h || !cv) return;
+    const ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawWrap(ctx, w, h);
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 46;
+    const line = (a, b) => { ctx.beginPath(); ctx.moveTo(a[0] * w, a[1] * h); ctx.lineTo(b[0] * w, b[1] * h); ctx.stroke(); };
+    const strokes = scratchPts[id] || (scratchPts[id] = []);
+    strokes.forEach((s) => { for (let i = 0; i < s.length; i++) line(s[Math.max(0, i - 1)], s[i]); });
+    let drawing = false, cur = null, moves = 0, done = false;
+    const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+    function check() {
+      if (done) return;
+      const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+      let clear = 0, total = 0;
+      for (let i = 3; i < d.length; i += 4 * 29) { total++; if (d[i] < 40) clear++; }
+      if (total && clear / total > 0.5) { done = true; revealScratch(id, el); }
+    }
+    cv.addEventListener("pointerdown", (e) => {
+      drawing = true;
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      cur = [pos(e)]; strokes.push(cur); line(cur[0], cur[0]);
+    });
+    cv.addEventListener("pointermove", (e) => {
+      if (!drawing) return;
+      const p = pos(e); line(cur[cur.length - 1], p); cur.push(p);
+      if (++moves % 10 === 0) check();
+    });
+    const end = () => { if (drawing) { drawing = false; check(); } };
+    cv.addEventListener("pointerup", end);
+    cv.addEventListener("pointercancel", end);
+  }
+  function initScratches() { document.querySelectorAll(".scratch[data-scratch]").forEach(setupScratch); }
+  function revealScratch(id, el) {
+    markScratched(id);
+    const r = el.getBoundingClientRect();
+    el.classList.add("gone");
+    confetti(r.left + r.width / 2, r.top + r.height / 2, 150, 1);
+    if (reducedMotion()) toast("🎁 Surprise revealed!");
+    setTimeout(() => { delete scratchPts[id]; render(); }, 600);
+  }
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (document.querySelector(".scratch[data-scratch]")) render(); }, 250);
+  });
 
   /* ---------- names ---------- */
   const nameSpan = (uid, fallback) => '<span class="nm" data-uid="' + esc(uid) + '">' + esc(fallback || "") + "</span>";
@@ -1440,6 +1888,8 @@ window.OurPlansUI = function (A) {
     }).join("");
     document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
     E.calBtn.setAttribute("aria-pressed", String(state.view === "calendar"));
+    const cw = document.getElementById("chipsWrap");
+    if (cw) cw.hidden = state.view === "split";
     E.wishSeg.innerHTML = "Wishlist" + (state.wishes.length ? ' <span class="cnt">' + state.wishes.length + "</span>" : "");
   }
 
@@ -1481,7 +1931,9 @@ window.OurPlansUI = function (A) {
   function ticketHTML(x, hero, past) {
     const p = x.p, o = x.o;
     const masked = isMasked(p);
-    const top = (kind) => '<div class="top"><span class="kind">' + kind + "</span>" + '<span class="' + (hero ? "stamp" : "count") + '">' + esc(countdown(o)) + "</span></div>";
+    const cd = countdown(o);
+    const top = (kind) => '<div class="top"><span class="kind">' + kind + "</span>" + '<span class="' + (hero ? "stamp" : "count") + '"' +
+      (hero && cd === "Today" ? ' data-act="celebrate" title="Celebrate!"' : "") + ">" + esc(cd) + "</span></div>";
 
     if (masked) {
       let h = '<article class="ticket cat-surprise masked' + (hero ? " ticket--hero" : "") + '" data-id="' + esc(p.id) + '">' + stubHTML(o.start, hero);
@@ -1496,7 +1948,7 @@ window.OurPlansUI = function (A) {
     const c = CATS[p.category];
     const link = safeLink(p.link);
     let h = '<article class="ticket cat-' + p.category + (hero ? " ticket--hero" : "") + '" data-id="' + esc(p.id) + '">' + stubHTML(o.start, hero, p.poster);
-    h += '<div class="main">' + top(c.emoji + " " + esc(c.label));
+    h += '<div class="main"' + (needsScratch(p) ? ' aria-hidden="true"' : "") + ">" + top(c.emoji + " " + esc(c.label));
     h += "<h3>" + esc(p.title) + "</h3>";
     if (p.surprise) {
       const hiddenStill = p.date > isoDay(todayMid());
@@ -1522,12 +1974,20 @@ window.OurPlansUI = function (A) {
       const label = mine ? "Edit memory" : p.memory ? "⭐ Add your rating" : "⭐ Add a memory";
       h += '<button type="button" class="tbtn tbtn--gcal" data-act="mem">' + label + "</button>";
     }
+    const rep = reportForPlan(p.id);
+    if (rep) h += '<button type="button" class="tbtn" data-act="open-report" data-rid="' + esc(rep.id) + '">💸 ' + esc(money(reportStats(rep).total, rep.currency)) + "</button>";
+    else if (p.category === "trip" && state.canWrite) h += '<button type="button" class="tbtn" data-act="split-plan">💸 Split</button>';
     if (canEdit(p)) h += '<button type="button" class="tbtn" data-act="edit">' + ICON_EDIT + "Edit</button>";
     h += "</div>";
     h = h.replace('<div class="actions"></div>', "");
     if (past) h += memoryHTML(p);
     h += byLine(p, "Added");
-    return h + "</div></article>";
+    h += "</div>";
+    if (needsScratch(p)) {
+      h += '<div class="scratch" data-scratch="' + esc(p.id) + '"><canvas aria-hidden="true"></canvas>' +
+        '<button type="button" class="scratch-skip" data-act="reveal">Just reveal it</button></div>';
+    }
+    return h + "</article>";
   }
 
   function wishHTML(w) {
@@ -1721,6 +2181,8 @@ window.OurPlansUI = function (A) {
       renderWishlist();
     } else if (state.view === "calendar") {
       renderCalendar();
+    } else if (state.view === "split") {
+      renderSplit();
     } else {
       const isPast = state.view === "past";
       let list = isPast ? past : upcoming.filter((x) => x !== hero);
@@ -1750,6 +2212,7 @@ window.OurPlansUI = function (A) {
     E.exportBox.hidden = !(A.canDownload && A.canDownload() && items.length);
     fillNames();
     fillWeather();
+    initScratches();
   }
 
 
@@ -2254,12 +2717,527 @@ window.OurPlansUI = function (A) {
     input.addEventListener("blur", () => finish(true));
   });
 
+
+  /* ---------- Split: shared expenses ---------- */
+  const EXP_CATS = {
+    food: { label: "Food", emoji: "🍽️" }, travel: { label: "Travel", emoji: "🚕" }, stay: { label: "Stay", emoji: "🏨" },
+    tickets: { label: "Tickets", emoji: "🎟️" }, shopping: { label: "Shopping", emoji: "🛍️" }, drinks: { label: "Drinks", emoji: "🍹" },
+    other: { label: "Other", emoji: "✨" }
+  };
+  const EXP_COLORS = { food: "var(--t-food)", travel: "var(--t-trip)", stay: "var(--t-concert)", tickets: "var(--t-movie)", shopping: "var(--t-date)", drinks: "var(--t-standup)", other: "var(--t-special)" };
+  const CURRENCIES = ["₹", "$", "€", "£", "AED", "¥", "S$", "A$"];
+  const SX = {};
+  ["repDlg", "repForm", "repDlgTitle", "repErr", "rTitle", "rPlan", "rPartner", "rCurrency", "rDel", "rCancel", "rSave",
+    "expDlg", "expForm", "expDlgTitle", "expErr", "eTitle", "eAmount", "eCur", "eCats", "ePaid", "eSplit", "eCustom", "eShareA", "eShareB",
+    "eShareALbl", "eShareBLbl", "ePreview", "eDate", "eNote", "eDel", "eCancel",
+    "setlDlg", "setlForm", "setlErr", "sWho", "sAmount", "sCur", "sDate", "setlCancel", "chipsWrap"].forEach((id) => { SX[id] = $(id); });
+  [SX.repDlg, SX.expDlg, SX.setlDlg].forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) closeModal(d); }));
+
+  const toCents = (v) => { const n = parseFloat(String(v || "").replace(/[,\s₹$€£]/g, "")); return isFinite(n) ? Math.round(n * 100) : NaN; };
+  const centsStr = (c) => (c % 100 ? (c / 100).toFixed(2) : String(c / 100));
+  function money(c, cur) {
+    const v = Math.abs(c) / 100;
+    const s = v.toLocaleString(cur === "₹" ? "en-IN" : undefined, { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+    return /^[A-Z]{2,}$/.test(cur) ? cur + " " + s : cur + s;
+  }
+
+  function cleanReport(raw, id) {
+    if (!raw || typeof raw.title !== "string" || !raw.title.trim()) return null;
+    const pp = raw.people && typeof raw.people === "object" ? raw.people : {};
+    const person = (x) => ({ id: str(x && x.id), name: str(x && x.name).slice(0, 40) });
+    return {
+      id: id, title: raw.title.trim(), planId: str(raw.planId),
+      currency: CURRENCIES.includes(raw.currency) ? raw.currency : "₹",
+      people: { a: person(pp.a), b: person(pp.b) },
+      createdBy: str(raw.createdBy), createdAt: str(raw.createdAt)
+    };
+  }
+  function cleanExpense(raw, id) {
+    if (!raw || typeof raw.reportId !== "string") return null;
+    const amount = Math.round(Number(raw.amount));
+    if (!isFinite(amount) || amount <= 0) return null;
+    const paidBy = raw.paidBy === "b" ? "b" : "a";
+    const mode = ["equal", "other", "payer", "custom"].includes(raw.mode) ? raw.mode : "equal";
+    let shares = raw.shares && typeof raw.shares === "object" ? { a: Math.round(Number(raw.shares.a)) || 0, b: Math.round(Number(raw.shares.b)) || 0 } : null;
+    if (!shares || shares.a < 0 || shares.b < 0 || shares.a + shares.b !== amount) shares = computeShares(amount, paidBy, mode === "custom" ? "equal" : mode);
+    return {
+      id: id, reportId: raw.reportId, kind: raw.kind === "settle" ? "settle" : "expense",
+      title: str(raw.title).slice(0, 100), amount: amount,
+      category: EXP_CATS[raw.category] ? raw.category : "other",
+      paidBy: paidBy, mode: mode, shares: shares,
+      date: DATE_RE.test(str(raw.date)) ? raw.date : "", note: str(raw.note).slice(0, 200),
+      createdBy: str(raw.createdBy), createdAt: str(raw.createdAt)
+    };
+  }
+  function computeShares(amount, paidBy, mode, custom) {
+    const other = paidBy === "a" ? "b" : "a", s = { a: 0, b: 0 };
+    if (mode === "other") s[other] = amount;
+    else if (mode === "payer") s[paidBy] = amount;
+    else if (mode === "custom" && custom) { s.a = custom.a; s.b = custom.b; }
+    else { s[other] = Math.floor(amount / 2); s[paidBy] = amount - s[other]; }
+    return s;
+  }
+
+  // Which side of a report is "you"?
+  function meKey(r) {
+    if (!state.me) return null;
+    if (r.people.a.id === state.me) return "a";
+    if (r.people.b.id === state.me) return "b";
+    if (!r.people.b.id && r.people.a.id) return "b";
+    if (!r.people.a.id && r.people.b.id) return "a";
+    return null;
+  }
+  const otherOf = (k) => (k === "a" ? "b" : "a");
+  function who(r, k) {
+    const mk = meKey(r);
+    if (k === mk) return "You";
+    return r.people[k].name || (r.people[k].id ? "Partner" : "Partner");
+  }
+
+  function reportStats(r) {
+    const ex = state.expenses.filter((e) => e.reportId === r.id);
+    const paid = { a: 0, b: 0 }, share = { a: 0, b: 0 }, paidExp = { a: 0, b: 0 }, shareExp = { a: 0, b: 0 }, byCat = {};
+    let total = 0;
+    ex.forEach((e) => {
+      paid[e.paidBy] += e.amount; share.a += e.shares.a; share.b += e.shares.b;
+      if (e.kind === "expense") {
+        total += e.amount; paidExp[e.paidBy] += e.amount; shareExp.a += e.shares.a; shareExp.b += e.shares.b;
+        byCat[e.category] = (byCat[e.category] || 0) + e.amount;
+      }
+    });
+    return { ex: ex, total: total, net: paid.a - share.a, paidExp: paidExp, shareExp: shareExp, byCat: byCat };
+  }
+  // Positive net means b owes a.
+  function balanceText(r, net) {
+    if (net === 0) return { text: "All settled up", cls: "zero" };
+    const creditor = net > 0 ? "a" : "b", debtor = otherOf(creditor), amt = money(net, r.currency), mk = meKey(r);
+    if (mk === creditor) return { text: who(r, debtor) + " owes you " + amt, cls: "pos" };
+    if (mk === debtor) return { text: "You owe " + who(r, creditor) + " " + amt, cls: "neg" };
+    return { text: who(r, debtor) + " owes " + who(r, creditor) + " " + amt, cls: "pos" };
+  }
+
+  function detectPartner() {
+    for (const r of state.reports) for (const k of ["a", "b"]) { const p = r.people[k]; if (p.id && p.id !== state.me) return { id: p.id, name: p.name }; }
+    for (const x of state.plans.concat(state.wishes)) if (x.createdBy && x.createdBy !== state.me) return { id: x.createdBy, name: x.createdByName || "" };
+    return { id: "", name: "" };
+  }
+  function reportForPlan(planId) { return state.reports.find((r) => r.planId === planId) || null; }
+  function planLabel(p) {
+    const o = occurrence(p);
+    return (dayDiff(o.end, o.start) > 0 ? fmtDay(o.start) + " – " + fmtDay(o.end) : fmtDay(o.start)) + (o.start.getFullYear() !== new Date().getFullYear() ? " " + o.start.getFullYear() : "");
+  }
+
+  const claimed = {};
+  function claimSeat(r) {
+    const mk = meKey(r);
+    if (!mk || !state.me || !state.canWrite || r.people[mk].id || claimed[r.id]) return;
+    claimed[r.id] = true;
+    const people = { a: Object.assign({}, r.people.a), b: Object.assign({}, r.people.b) };
+    people[mk] = { id: state.me, name: people[mk].name || (A.myName ? A.myName() : "") };
+    A.saveReport(r.id, { people: people }).catch(() => {});
+  }
+
+  function renderSplit() {
+    const r = state.reportId ? state.reports.find((x) => x.id === state.reportId) : null;
+    if (state.reportId && !r) state.reportId = null;
+    if (r) return renderReport(r);
+
+    let overall = 0, partnerName = "", counted = 0;
+    state.reports.forEach((rep) => {
+      const mk = meKey(rep);
+      if (!mk) return;
+      const st = reportStats(rep);
+      overall += mk === "a" ? st.net : -st.net;
+      counted++;
+      if (!partnerName) partnerName = rep.people[otherOf(mk)].name;
+    });
+    const cur = state.reports.length ? state.reports[0].currency : "₹";
+    const sameCur = state.reports.every((x) => x.currency === cur);
+    let h = '<div class="split">';
+    if (counted && sameCur) {
+      const nm = partnerName || "Your partner";
+      const txt = overall === 0 ? "You’re all settled up" : overall > 0 ? nm + " owes you " + money(overall, cur) : "You owe " + nm + " " + money(overall, cur);
+      h += '<div class="split-hero ' + (overall > 0 ? "pos" : overall < 0 ? "neg" : "zero") + '"><p class="sh-label">Across all reports</p><p class="sh-main">' + esc(txt) + "</p></div>";
+    }
+    h += '<div class="wish-tools">' + (state.canWrite ? '<button type="button" class="btn btn-primary" data-act="report-add">' + ICON_PLUS + "New report</button>" : "") + "</div>";
+    if (!state.reports.length) {
+      h += '<p class="none">Make a report for a trip or a night out, add what each of you paid, and it keeps a running total of who owes whom.</p>';
+    } else {
+      const reps = state.reports.slice().sort((x, y) => (y.createdAt || "").localeCompare(x.createdAt || ""));
+      h += '<div class="stack">' + reps.map((rep) => {
+        const st = reportStats(rep), bal = balanceText(rep, st.net);
+        const plan = rep.planId ? state.plans.find((p) => p.id === rep.planId) : null;
+        const sub = plan && !isMasked(plan) ? planLabel(plan) : st.ex.length + (st.ex.length === 1 ? " entry" : " entries");
+        return '<button type="button" class="report-card" data-report="' + esc(rep.id) + '">' +
+          '<span class="rc-top"><span class="rc-title">' + esc(rep.title) + '</span><span class="rc-total">' + esc(money(st.total, rep.currency)) + "</span></span>" +
+          '<span class="rc-sub">' + esc(sub) + "</span>" +
+          '<span class="rc-bal ' + bal.cls + '">' + esc(bal.text) + "</span></button>";
+      }).join("") + "</div>";
+    }
+    E.list.innerHTML = h + "</div>";
+  }
+
+  function renderReport(r) {
+    claimSeat(r);
+    const st = reportStats(r), bal = balanceText(r, st.net), mk = meKey(r);
+    const plan = r.planId ? state.plans.find((p) => p.id === r.planId) : null;
+    let h = '<div class="report"><button type="button" class="linkbtn back" data-act="report-back">‹ All reports</button>';
+    h += '<div class="report-head"><h3>' + esc(r.title) + "</h3>" + (state.canWrite ? '<button type="button" class="tbtn plain" data-act="report-edit">' + ICON_EDIT + "Edit</button>" : "") + "</div>";
+    if (plan && !isMasked(plan)) h += '<p class="report-sub">' + CATS[plan.category].emoji + " " + esc(plan.title) + ", " + esc(planLabel(plan)) + "</p>";
+
+    h += '<div class="bal-card"><p class="bal-main ' + bal.cls + '">' + esc(bal.text) + "</p>";
+    const sides = mk ? [mk, otherOf(mk)] : ["a", "b"];
+    h += '<div class="bal-grid"><div><span>Total spent</span><b>' + esc(money(st.total, r.currency)) + "</b></div>" +
+      sides.map((k) => "<div><span>" + esc(who(r, k) === "You" ? "You paid" : who(r, k) + " paid") + "</span><b>" + esc(money(st.paidExp[k], r.currency)) + "</b></div>").join("") + "</div>";
+    if (st.total > 0) {
+      const cats = Object.keys(st.byCat).sort((x, y) => st.byCat[y] - st.byCat[x]);
+      h += '<div class="cat-bar" aria-hidden="true">' + cats.map((c) => '<span style="width:' + (st.byCat[c] / st.total * 100).toFixed(2) + "%;background:" + EXP_COLORS[c] + '"></span>').join("") + "</div>";
+      h += '<p class="cat-legend">' + cats.map((c) => "<span>" + EXP_CATS[c].emoji + " " + esc(EXP_CATS[c].label) + " " + esc(money(st.byCat[c], r.currency)) + "</span>").join("") + "</p>";
+    }
+    if (state.canWrite) {
+      h += '<div class="bal-actions"><button type="button" class="btn btn-primary" data-act="exp-add">' + ICON_PLUS + "Add expense</button>" +
+        (st.net !== 0 ? '<button type="button" class="btn btn-ghost" data-act="settle">Settle up</button>' : "") + "</div>";
+    }
+    h += "</div>";
+
+    if (!st.ex.length) {
+      h += '<p class="none">No expenses yet. Add the first one, like tickets or a dinner.</p>';
+    } else {
+      const list = st.ex.slice().sort((x, y) => (y.date || "").localeCompare(x.date || "") || (y.createdAt || "").localeCompare(x.createdAt || ""));
+      let day = null;
+      list.forEach((e) => {
+        if (e.date !== day) {
+          if (day !== null) h += "</div>";
+          day = e.date;
+          h += '<h4 class="exp-day">' + esc(e.date ? fmtDay(parseDate(e.date)) : "No date") + '</h4><div class="exp-list">';
+        }
+        h += expenseRow(r, e, mk);
+      });
+      h += "</div>";
+    }
+    E.list.innerHTML = h + "</div>";
+  }
+
+  function expenseRow(r, e, mk) {
+    if (e.kind === "settle") {
+      const to = otherOf(e.paidBy);
+      const t = who(r, e.paidBy) + (who(r, e.paidBy) === "You" ? " paid " : " paid ") + (who(r, to) === "You" ? "you" : who(r, to));
+      return '<button type="button" class="exp-row settle" data-exp="' + esc(e.id) + '"><span class="exp-ic">💸</span><span class="exp-main"><span class="exp-t">' + esc(t) + '</span><span class="exp-s">Payment</span></span>' +
+        '<span class="exp-side"><b>' + esc(money(e.amount, r.currency)) + "</b></span></button>";
+    }
+    let side = "", cls = "";
+    if (mk) {
+      if (e.paidBy === mk) { const lent = e.amount - e.shares[mk]; side = lent ? "<span>you lent</span><b>" + esc(money(lent, r.currency)) + "</b>" : "<span>just for you</span>"; cls = lent ? "pos" : "zero"; }
+      else { const owe = e.shares[mk]; side = owe ? "<span>you borrowed</span><b>" + esc(money(owe, r.currency)) + "</b>" : "<span>not for you</span>"; cls = owe ? "neg" : "zero"; }
+    }
+    const payer = who(r, e.paidBy);
+    return '<button type="button" class="exp-row" data-exp="' + esc(e.id) + '"><span class="exp-ic" style="background:' + EXP_COLORS[e.category] + '">' + EXP_CATS[e.category].emoji + "</span>" +
+      '<span class="exp-main"><span class="exp-t">' + esc(e.title || EXP_CATS[e.category].label) + '</span><span class="exp-s">' + esc(payer + " paid " + money(e.amount, r.currency)) + (e.note ? " · " + esc(e.note) : "") + "</span></span>" +
+      '<span class="exp-side ' + cls + '">' + side + "</span></button>";
+  }
+
+  /* report sheet */
+  SX.rCurrency.innerHTML = CURRENCIES.map((c) => '<option value="' + esc(c) + '">' + esc(c) + "</option>").join("");
+  const repDel = twoStep(SX.rDel, "Delete report", "Tap again to delete");
+  function openReport(r, plan) {
+    state.editingReportId = r ? r.id : null;
+    SX.repDlgTitle.textContent = r ? "Edit report" : "New report";
+    SX.rSave.textContent = r ? "Save" : "Create report";
+    SX.repErr.textContent = "";
+    SX.rTitle.value = r ? r.title : plan ? plan.title : "";
+    const opts = state.plans.filter((p) => !isMasked(p)).map((p) => ({ p: p, o: occurrence(p) })).sort((x, y) => y.o.start - x.o.start).slice(0, 60);
+    const sel = r ? r.planId : plan ? plan.id : "";
+    SX.rPlan.innerHTML = '<option value="">No plan</option>' + opts.map((x) => '<option value="' + esc(x.p.id) + '"' + (x.p.id === sel ? " selected" : "") + ">" +
+      esc(CATS[x.p.category].emoji + " " + x.p.title + " (" + planLabel(x.p) + ")") + "</option>").join("");
+    SX.rCurrency.value = r ? r.currency : (state.reports[0] ? state.reports[0].currency : "₹");
+    const partner = detectPartner();
+    const mk = r ? meKey(r) : null;
+    SX.rPartner.value = r ? (mk ? r.people[otherOf(mk)].name : r.people.b.name) : partner.name;
+    if (!r && partner.id && !partner.name && A.names) A.names([partner.id]).then((m) => { if (m && m[partner.id] && !SX.rPartner.value) SX.rPartner.value = m[partner.id]; }).catch(() => {});
+    SX.rDel.hidden = !r;
+    repDel.disarm();
+    openModal(SX.repDlg);
+    setTimeout(() => SX.rTitle.focus(), 30);
+  }
+  SX.repForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    SX.repErr.textContent = "";
+    const title = SX.rTitle.value.trim();
+    if (!title) { SX.repErr.textContent = "Give the report a name."; SX.rTitle.focus(); return; }
+    const partnerName = SX.rPartner.value.trim().slice(0, 40);
+    const existing = state.editingReportId ? state.reports.find((x) => x.id === state.editingReportId) : null;
+    const now = new Date().toISOString();
+    let people;
+    if (existing) {
+      people = { a: Object.assign({}, existing.people.a), b: Object.assign({}, existing.people.b) };
+      const mk = meKey(existing);
+      if (mk) people[otherOf(mk)].name = partnerName;
+    } else {
+      const partner = detectPartner();
+      people = { a: { id: state.me || "", name: A.myName ? A.myName() : "" }, b: { id: partner.id || "", name: partnerName } };
+    }
+    const data = {
+      title: title.slice(0, 80), planId: SX.rPlan.value || "", currency: CURRENCIES.includes(SX.rCurrency.value) ? SX.rCurrency.value : "₹",
+      people: people,
+      createdBy: existing ? existing.createdBy : (state.me || ""), createdAt: existing && existing.createdAt ? existing.createdAt : now
+    };
+    try {
+      const id = await A.saveReport(state.editingReportId, data);
+      closeModal(SX.repDlg);
+      if (!existing && id) { state.view = "split"; state.reportId = id; render(); }
+      toast(existing ? "Report saved" : "Report created");
+    } catch (err) { SX.repErr.textContent = errMsg(err); }
+  });
+  SX.rCancel.addEventListener("click", () => closeModal(SX.repDlg));
+  SX.repDlg.addEventListener("close", () => repDel.disarm());
+  SX.rDel.addEventListener("click", async () => {
+    if (repDel.tryArm()) return;
+    const id = state.editingReportId;
+    repDel.disarm();
+    const ids = state.expenses.filter((x) => x.reportId === id).map((x) => x.id);
+    try { await A.deleteReport(id, ids); closeModal(SX.repDlg); state.reportId = null; render(); toast("Report deleted"); }
+    catch (err) { SX.repErr.textContent = errMsg(err); }
+  });
+
+  /* expense sheet */
+  SX.eCats.innerHTML = Object.keys(EXP_CATS).map((k, i) =>
+    '<label style="--t:' + EXP_COLORS[k] + '"><input type="radio" name="ecat" value="' + k + '"' + (i === 0 ? " checked" : "") + "><span>" + EXP_CATS[k].emoji + " " + esc(EXP_CATS[k].label) + "</span></label>").join("");
+  const expDel = twoStep(SX.eDel, "Delete", "Tap again to delete");
+  const ex = { report: null, paidBy: "a", mode: "equal" };
+  function segButtons(host, items, val) {
+    host.innerHTML = items.map((it) => '<button type="button" role="radio" aria-checked="' + (it.v === val) + '" data-v="' + it.v + '">' + esc(it.label) + "</button>").join("");
+  }
+  function drawExpenseControls() {
+    const r = ex.report, mk = meKey(r) || "a";
+    const order = [mk, otherOf(mk)];
+    segButtons(SX.ePaid, order.map((k) => ({ v: k, label: who(r, k) })), ex.paidBy);
+    const payer = ex.paidBy, other = otherOf(payer);
+    const forName = (k) => (who(r, k) === "You" ? "you" : who(r, k));
+    segButtons(SX.eSplit, [
+      { v: "equal", label: "Split equally" },
+      { v: "other", label: "All for " + forName(other) },
+      { v: "payer", label: "All for " + forName(payer) },
+      { v: "custom", label: "Custom" }
+    ], ex.mode);
+    SX.eCustom.hidden = ex.mode !== "custom";
+    SX.eShareALbl.textContent = (who(r, "a") === "You" ? "Your" : who(r, "a") + "’s") + " share";
+    SX.eShareBLbl.textContent = (who(r, "b") === "You" ? "Your" : who(r, "b") + "’s") + " share";
+    updatePreview();
+  }
+  function currentShares() {
+    const amt = toCents(SX.eAmount.value);
+    if (!(amt > 0)) return null;
+    if (ex.mode === "custom") {
+      const a = toCents(SX.eShareA.value), b = toCents(SX.eShareB.value);
+      if (!(a >= 0) || !(b >= 0) || a + b !== amt) return { amt: amt, bad: true };
+      return { amt: amt, s: { a: a, b: b } };
+    }
+    return { amt: amt, s: computeShares(amt, ex.paidBy, ex.mode) };
+  }
+  function updatePreview() {
+    const r = ex.report, cs = currentShares();
+    if (!cs) { SX.ePreview.textContent = ""; return; }
+    if (cs.bad) { SX.ePreview.textContent = "The two shares need to add up to " + money(cs.amt, r.currency) + "."; return; }
+    const other = otherOf(ex.paidBy), owe = cs.s[other];
+    SX.ePreview.textContent = owe ? who(r, other) + (who(r, other) === "You" ? " owe " : " owes ") + (who(r, ex.paidBy) === "You" ? "you " : who(r, ex.paidBy) + " ") + money(owe, r.currency) + " for this."
+      : "Nobody owes anything for this one.";
+  }
+  SX.ePaid.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; ex.paidBy = b.dataset.v; drawExpenseControls(); });
+  SX.eSplit.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-v]"); if (!b) return;
+    ex.mode = b.dataset.v;
+    if (ex.mode === "custom") {
+      const amt = toCents(SX.eAmount.value);
+      if (amt > 0 && !SX.eShareA.value && !SX.eShareB.value) { const s = computeShares(amt, ex.paidBy, "equal"); SX.eShareA.value = centsStr(s.a); SX.eShareB.value = centsStr(s.b); }
+    }
+    drawExpenseControls();
+  });
+  SX.eAmount.addEventListener("input", updatePreview);
+  SX.eShareA.addEventListener("input", () => { const amt = toCents(SX.eAmount.value), a = toCents(SX.eShareA.value); if (amt > 0 && a >= 0 && a <= amt) SX.eShareB.value = centsStr(amt - a); updatePreview(); });
+  SX.eShareB.addEventListener("input", () => { const amt = toCents(SX.eAmount.value), b = toCents(SX.eShareB.value); if (amt > 0 && b >= 0 && b <= amt) SX.eShareA.value = centsStr(amt - b); updatePreview(); });
+
+  function openExpense(r, e) {
+    ex.report = r;
+    state.editingExpenseId = e ? e.id : null;
+    SX.expDlgTitle.textContent = e ? "Edit expense" : "Add expense";
+    SX.expErr.textContent = "";
+    SX.eCur.textContent = r.currency;
+    SX.eTitle.value = e ? e.title : "";
+    SX.eAmount.value = e ? centsStr(e.amount) : "";
+    const c = SX.eCats.querySelector('input[value="' + (e ? e.category : "food") + '"]');
+    if (c) c.checked = true;
+    ex.paidBy = e ? e.paidBy : (meKey(r) || "a");
+    ex.mode = e ? e.mode : "equal";
+    SX.eShareA.value = e && e.mode === "custom" ? centsStr(e.shares.a) : "";
+    SX.eShareB.value = e && e.mode === "custom" ? centsStr(e.shares.b) : "";
+    const plan = r.planId ? state.plans.find((p) => p.id === r.planId) : null;
+    let def = isoDay(todayMid());
+    if (plan) { const o = occurrence(plan); if (todayMid() < o.start || todayMid() > o.end) def = isoDay(todayMid() > o.end ? o.end : o.start); }
+    SX.eDate.value = e ? e.date : def;
+    SX.eNote.value = e ? e.note : "";
+    SX.eDel.hidden = !e;
+    expDel.disarm();
+    drawExpenseControls();
+    openModal(SX.expDlg);
+    setTimeout(() => (e ? SX.eTitle : SX.eTitle).focus(), 30);
+  }
+  SX.expForm.addEventListener("submit", async (evt) => {
+    evt.preventDefault();
+    SX.expErr.textContent = "";
+    const r = ex.report;
+    const cs = currentShares();
+    if (!cs) { SX.expErr.textContent = "Enter how much it cost."; SX.eAmount.focus(); return; }
+    if (cs.bad) { SX.expErr.textContent = "The two shares need to add up to " + money(cs.amt, r.currency) + "."; SX.eShareA.focus(); return; }
+    if (cs.amt > 1e11) { SX.expErr.textContent = "That amount looks too big."; SX.eAmount.focus(); return; }
+    const cat = SX.eCats.querySelector('input[name="ecat"]:checked');
+    const existing = state.editingExpenseId ? state.expenses.find((x) => x.id === state.editingExpenseId) : null;
+    const now = new Date().toISOString();
+    const data = {
+      reportId: r.id, kind: "expense", title: SX.eTitle.value.trim().slice(0, 100), amount: cs.amt,
+      category: cat && EXP_CATS[cat.value] ? cat.value : "other", paidBy: ex.paidBy, mode: ex.mode, shares: cs.s,
+      date: DATE_RE.test(SX.eDate.value) ? SX.eDate.value : isoDay(todayMid()), note: SX.eNote.value.trim().slice(0, 200),
+      createdBy: existing ? existing.createdBy : (state.me || ""), createdAt: existing && existing.createdAt ? existing.createdAt : now
+    };
+    try { await A.saveExpense(state.editingExpenseId, data); closeModal(SX.expDlg); toast("Expense saved"); }
+    catch (err) { SX.expErr.textContent = errMsg(err); }
+  });
+  SX.eCancel.addEventListener("click", () => closeModal(SX.expDlg));
+  SX.expDlg.addEventListener("close", () => expDel.disarm());
+  SX.eDel.addEventListener("click", async () => {
+    if (expDel.tryArm()) return;
+    const id = state.editingExpenseId;
+    expDel.disarm();
+    try { await A.deleteExpense(id); closeModal(SX.expDlg); toast("Deleted"); }
+    catch (err) { SX.expErr.textContent = errMsg(err); }
+  });
+
+  /* settle up */
+  const setl = { report: null, payer: "a" };
+  function drawSettle() {
+    const r = setl.report, to = otherOf(setl.payer);
+    const label = (k) => (who(r, k) === "You" ? "You pay " : who(r, k) + " pays ") + (who(r, otherOf(k)) === "You" ? "you" : who(r, otherOf(k)));
+    const mk = meKey(r) || "a";
+    segButtons(SX.sWho, [mk, otherOf(mk)].map((k) => ({ v: k, label: label(k) })), setl.payer);
+    void to;
+  }
+  SX.sWho.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; setl.payer = b.dataset.v; drawSettle(); });
+  function openSettle(r) {
+    const st = reportStats(r);
+    setl.report = r;
+    setl.payer = st.net > 0 ? "b" : "a";
+    SX.setlErr.textContent = "";
+    SX.sCur.textContent = r.currency;
+    SX.sAmount.value = st.net ? centsStr(Math.abs(st.net)) : "";
+    SX.sDate.value = isoDay(todayMid());
+    drawSettle();
+    openModal(SX.setlDlg);
+  }
+  SX.setlForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const r = setl.report, amt = toCents(SX.sAmount.value);
+    if (!(amt > 0)) { SX.setlErr.textContent = "Enter the amount paid."; SX.sAmount.focus(); return; }
+    const s = { a: 0, b: 0 };
+    s[otherOf(setl.payer)] = amt;
+    const data = {
+      reportId: r.id, kind: "settle", title: "Payment", amount: amt, category: "other", paidBy: setl.payer, mode: "other", shares: s,
+      date: DATE_RE.test(SX.sDate.value) ? SX.sDate.value : isoDay(todayMid()), note: "",
+      createdBy: state.me || "", createdAt: new Date().toISOString()
+    };
+    try {
+      await A.saveExpense(null, data);
+      closeModal(SX.setlDlg);
+      const after = reportStats(r).net;
+      toast(after === 0 ? "🎉 All settled up!" : "Payment recorded");
+    } catch (err) { SX.setlErr.textContent = errMsg(err); }
+  });
+  SX.setlCancel.addEventListener("click", () => closeModal(SX.setlDlg));
+
+  function handleSplitClick(e) {
+    const card = e.target.closest("[data-report]");
+    if (card) { state.reportId = card.dataset.report; render(); window.scrollTo({ top: document.querySelector(".toolbar").offsetTop - 10, behavior: reducedMotion() ? "auto" : "smooth" }); return true; }
+    const row = e.target.closest("[data-exp]");
+    if (row) {
+      const exp = state.expenses.find((x) => x.id === row.dataset.exp), r = exp && state.reports.find((x) => x.id === exp.reportId);
+      if (!exp || !r || !state.canWrite) return true;
+      if (exp.kind === "settle") { openSettleEdit(r, exp); return true; }
+      openExpense(r, exp);
+      return true;
+    }
+    const act = e.target.closest("[data-act]");
+    if (!act) return false;
+    const k = act.dataset.act;
+    const r = state.reportId ? state.reports.find((x) => x.id === state.reportId) : null;
+    if (k === "report-add") { if (state.canWrite) openReport(null, null); return true; }
+    if (k === "report-back") { state.reportId = null; render(); return true; }
+    if (k === "report-edit" && r) { openReport(r); return true; }
+    if (k === "exp-add" && r) { openExpense(r, null); return true; }
+    if (k === "settle" && r) { openSettle(r); return true; }
+    if (k === "open-report") { state.view = "split"; state.reportId = act.dataset.rid; render(); document.querySelector(".toolbar").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" }); return true; }
+    if (k === "split-plan") {
+      const art = act.closest(".ticket"), p = art && state.plans.find((x) => x.id === art.dataset.id);
+      if (p && state.canWrite) openReport(null, p);
+      return true;
+    }
+    return false;
+  }
+  // A payment entry can be removed from its own sheet.
+  function openSettleEdit(r, exp) {
+    if (!confirmDeleteSettle) return;
+    confirmDeleteSettle(r, exp);
+  }
+  let confirmDeleteSettle = null;
+  (function () {
+    const host = document.createElement("div");
+    host.className = "settle-del";
+    SX.setlForm.querySelector(".d-foot").prepend(host);
+    host.innerHTML = '<button type="button" class="btn btn-danger" hidden>Delete payment</button>';
+    const btn = host.querySelector("button");
+    const del = twoStep(btn, "Delete payment", "Tap again to delete");
+    let editing = null;
+    confirmDeleteSettle = (r, exp) => {
+      editing = exp;
+      openSettle(r);
+      setl.payer = exp.paidBy;
+      SX.sAmount.value = centsStr(exp.amount);
+      SX.sDate.value = exp.date || isoDay(todayMid());
+      drawSettle();
+      btn.hidden = false;
+      del.disarm();
+    };
+    SX.setlDlg.addEventListener("close", () => { btn.hidden = true; editing = null; del.disarm(); });
+    btn.addEventListener("click", async () => {
+      if (del.tryArm()) return;
+      const id = editing && editing.id;
+      del.disarm();
+      if (!id) return;
+      try { await A.deleteExpense(id); closeModal(SX.setlDlg); toast("Payment deleted"); }
+      catch (err) { SX.setlErr.textContent = errMsg(err); }
+    });
+    SX.setlForm.addEventListener("submit", (e) => {
+      if (!editing) return;
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      const amt = toCents(SX.sAmount.value);
+      if (!(amt > 0)) { SX.setlErr.textContent = "Enter the amount paid."; return; }
+      const s = { a: 0, b: 0 };
+      s[otherOf(setl.payer)] = amt;
+      const id = editing.id;
+      const data = Object.assign({}, editing, { paidBy: setl.payer, amount: amt, shares: s, date: DATE_RE.test(SX.sDate.value) ? SX.sDate.value : editing.date });
+      delete data.id;
+      A.saveExpense(id, data)
+        .then(() => { closeModal(SX.setlDlg); toast("Payment saved"); })
+        .catch((err) => { SX.setlErr.textContent = errMsg(err); });
+    }, true);
+  })();
+
   /* clicks */
   document.addEventListener("click", (e) => {
+    if (e.target.closest("dialog")) return;
+    if (handleSplitClick(e)) return;
     const chip = e.target.closest("[data-filter]");
     if (chip) { state.filter = chip.dataset.filter; render(); return; }
     const seg = e.target.closest("[data-view]");
-    if (seg) { state.view = seg.dataset.view; render(); return; }
+    if (seg) { if (seg.dataset.view !== "split") state.reportId = null; else if (state.view === "split") state.reportId = null; state.view = seg.dataset.view; render(); return; }
     const calBtn = e.target.closest("[data-cal]");
     if (calBtn) {
       const m = state.calMonth || new Date();
@@ -2283,6 +3261,8 @@ window.OurPlansUI = function (A) {
     if (!act) return;
     const kind = act.dataset.act;
     if (kind === "add-on-day") { if (state.canWrite) openForm(null, null, state.calSel); return; }
+    if (kind === "celebrate") { const r = act.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2, 110, 0.9); return; }
+    if (kind === "reveal") { const sc = act.closest(".scratch"); if (sc) revealScratch(sc.dataset.scratch, sc); return; }
     if (kind === "add") { if (state.canWrite) openForm(null); return; }
     if (kind === "wish-add") { if (state.canWrite) openWish(null); return; }
     if (kind === "spin") { openSpin(); return; }
@@ -2314,12 +3294,12 @@ window.OurPlansUI = function (A) {
     if (state.plans.length && A.download) A.download(slug(state.settings.title || DEFAULT_TITLE) + ".ics", icsFile(state.plans));
   });
 
-  setInterval(() => { if (state.loaded && isoDay(todayMid()) !== state.lastDay) render(); }, 60000);
+  setInterval(() => { if (state.loaded && isoDay(todayMid()) !== state.lastDay) { render(); scheduleCelebrate(); } }, 60000);
   render();
 
   /* ---------- what the data layer talks to ---------- */
   return {
-    setPlans(list) { state.plans = (list || []).map((r) => clean(r, r.id)).filter(Boolean); state.loaded = true; render(); },
+    setPlans(list) { state.plans = (list || []).map((r) => clean(r, r.id)).filter(Boolean); state.loaded = true; render(); scheduleCelebrate(); },
     setWishes(list) { state.wishes = (list || []).map((r) => cleanWish(r, r.id)).filter(Boolean); render(); },
     setSettings(s) {
       s = s || {};
@@ -2330,14 +3310,17 @@ window.OurPlansUI = function (A) {
         tmdbKey: str(s.tmdbKey)
       };
       render();
+      scheduleCelebrate();
     },
     setStatus(msg) { state.status = msg || ""; renderStatus(); },
+    setReports(list) { state.reports = (list || []).map((r) => cleanReport(r, r.id)).filter(Boolean); render(); },
+    setExpenses(list) { state.expenses = (list || []).map((r) => cleanExpense(r, r.id)).filter(Boolean); render(); },
     setProfile(pr) { state.profile = pr || null; renderProfile(); },
     openProfile: openProfile,
     setMe(id) { state.me = id || null; render(); },
     setCanWrite(b) { state.canWrite = !!b; render(); },
     setLoaded() { state.loaded = true; render(); },
-    reset() { state.loaded = false; state.plans = []; state.wishes = []; state.heroShown = false; state.status = ""; render(); },
+    reset() { state.loaded = false; state.plans = []; state.wishes = []; state.reports = []; state.expenses = []; state.reportId = null; state.heroShown = false; state.status = ""; render(); },
     render: render,
     toast: toast
   };
@@ -2378,6 +3361,8 @@ function start() {
   const plansCol = collection(db, "plans");
   const wishCol = collection(db, "wishlist");
   const settingsRef = doc(db, "settings", "main");
+  const repCol = collection(db, "reports");
+  const expCol = collection(db, "expenses");
 
   const pad = (n) => String(n).padStart(2, "0");
   const todayIso = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
@@ -2401,7 +3386,7 @@ function start() {
   window.addEventListener("online", () => { status.offline = false; pushStatus(); });
   window.addEventListener("offline", () => { status.offline = true; pushStatus(); });
 
-  const RULES_NOTE = "To use the wishlist and surprise plans, update your Firebase rules (SETUP.md, step 5).";
+  const RULES_NOTE = "To use the wishlist, surprises and Split, update your Firebase rules (SETUP.md, step 5).";
   function isRulesError(e) { return e && e.code === "permission-denied"; }
 
   /* ----- merge surprises: details come from "secrets", which the rules hide until the day ----- */
@@ -2501,6 +3486,21 @@ function start() {
       return fire(deleteDoc(doc(db, "wishlist", id)), (e) => (isRulesError(e) ? RULES_NOTE : A.errorMessage(e)));
     },
     saveSettings(patch) { return fire(setDoc(settingsRef, patch, { merge: true })); },
+    saveReport(id, data) {
+      const ref = id ? doc(db, "reports", id) : doc(repCol);
+      fire(setDoc(ref, data, { merge: true }), (e) => (isRulesError(e) ? RULES_NOTE : A.errorMessage(e)));
+      return Promise.resolve(ref.id);
+    },
+    deleteReport(id, expenseIds) {
+      const writes = (expenseIds || []).map((x) => deleteDoc(doc(db, "expenses", x)));
+      writes.push(deleteDoc(doc(db, "reports", id)));
+      return fire(Promise.all(writes));
+    },
+    saveExpense(id, data) {
+      const ref = id ? doc(db, "expenses", id) : doc(expCol);
+      return fire(setDoc(ref, data), (e) => (isRulesError(e) ? RULES_NOTE : A.errorMessage(e)));
+    },
+    deleteExpense(id) { return fire(deleteDoc(doc(db, "expenses", id))); },
     async saveName(name) {
       if (!auth.currentUser) return;
       await updateProfile(auth.currentUser, { displayName: name });
@@ -2546,6 +3546,10 @@ function start() {
     }, (err) => { if (isRulesError(err)) { status.rules = RULES_NOTE; pushStatus(); } }));
 
     unsubs.push(onSnapshot(settingsRef, (s) => { ui.setSettings(s.exists() ? s.data() : {}); }, () => {}));
+    unsubs.push(onSnapshot(repCol, (snap) => { ui.setReports(snap.docs.map((d) => Object.assign({ id: d.id }, d.data()))); },
+      (err) => { if (isRulesError(err)) { status.rules = RULES_NOTE; pushStatus(); } }));
+    unsubs.push(onSnapshot(expCol, (snap) => { ui.setExpenses(snap.docs.map((d) => Object.assign({ id: d.id }, d.data()))); },
+      (err) => { if (isRulesError(err)) { status.rules = RULES_NOTE; pushStatus(); } }));
   }
 
   /* ----- sign in ----- */
