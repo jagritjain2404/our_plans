@@ -878,6 +878,49 @@ dialog.chat-dlg[open] { display: flex; flex-direction: column; }
 
 dialog form.chat-compose { flex-direction: row; max-height: none; min-height: 0; }
 
+/* ---------- Search ---------- */
+.search { position: relative; display: flex; align-items: center; margin-top: 18px; }
+.search .s-ic { position: absolute; left: 15px; width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
+.search input {
+  width: 100%; font-size: 16px; font-weight: 500;
+  padding: 13px 46px 13px 46px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  min-height: 48px; -webkit-appearance: none; appearance: none;
+  box-shadow: 0 10px 24px -20px var(--shadow-c);
+  transition: border-color .2s, box-shadow .2s;
+}
+.search input::-webkit-search-cancel-button { display: none; }
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.search input:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent); }
+.s-clear { position: absolute; right: 7px; width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--bg); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.s-clear svg { width: 16px; height: 16px; }
+.results { margin-top: 10px; }
+.sr-count { margin: 6px 4px 0; font-size: .88rem; font-weight: 600; color: var(--muted); }
+.sr-count:empty { display: none; }
+.sr-group { margin-top: 18px; }
+.sr-group h3 { margin: 0 0 8px 4px; font-family: var(--display); font-weight: 600; font-size: 1.2rem; color: var(--muted); }
+.sr-group h3 span { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; margin-left: 4px; border-radius: 999px; font-family: var(--body); font-size: .75rem; font-weight: 700; background: var(--surface); border: 1.5px solid var(--line); color: var(--ink); vertical-align: 2px; }
+.sr-list { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--line); background: var(--surface); }
+.sr-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; text-align: left; border: none; border-top: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.sr-row:first-child { border-top: none; }
+.sr-row:hover { background: var(--bg); }
+.sr-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; border: 1.5px solid transparent; }
+.sr-ic[style*="--surface"] { border-color: var(--line); }
+.sr-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.sr-t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sr-s { font-size: .85rem; color: var(--muted); overflow-wrap: anywhere; }
+.sr-snip { display: block; margin-top: 2px; font-style: italic; }
+.sr-tag { font-style: normal; font-size: .72rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); margin-left: 4px; }
+.sr-chev { flex: none; font-size: 1.4rem; color: var(--muted); line-height: 1; }
+.results mark { background: color-mix(in srgb, #FFD166 65%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.sr-empty { text-align: center; color: var(--muted); padding: 34px 10px; }
+.sr-empty span { font-size: 2.4rem; display: block; margin-bottom: 6px; }
+.sr-empty p { margin: 0 auto; max-width: 34ch; }
+.sr-more { display: block; margin: 16px auto 0; font-weight: 600; font-size: .9rem; padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.msg.hl .bubble, .msg.hl .chat-plan { animation: msgHl 2s ease; }
+@keyframes msgHl { 0%, 100% { box-shadow: none; } 25%, 60% { box-shadow: 0 0 0 3px #FFD166; } }
+@media (prefers-reduced-motion: reduce) { .msg.hl .bubble { animation: none; outline: 3px solid #FFD166; } .search input { transition: none; } }
+
 .who-wrap { color: var(--muted); }
 </style>
 </head>
@@ -954,14 +997,23 @@ dialog form.chat-compose { flex-direction: row; max-height: none; min-height: 0;
       <button type="button" class="btn btn-ghost" id="installDismiss">Got it</button>
     </div>
   </div>
+  <div class="search" role="search" id="searchBox" hidden>
+    <svg class="s-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input type="search" id="searchInput" placeholder="Search plans, ideas, expenses, chat" aria-label="Search plans, ideas, expenses and chat" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    <button type="button" class="s-clear" id="searchClear" aria-label="Clear search" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
+    </button>
+  </div>
+  <section class="results" id="results" hidden aria-live="polite"></section>
+
   <section class="otd" id="otd" hidden></section>
 
-  <section class="next" aria-labelledby="nextH">
+  <section class="next" id="nextSec" aria-labelledby="nextH">
     <h2 id="nextH">Next up</h2>
     <div id="hero"><p class="loading">Loading your plans…</p></div>
   </section>
 
-  <section aria-label="All plans" class="all">
+  <section aria-label="All plans" class="all" id="allSec">
     <div class="toolbar">
       <div class="tabs" role="group" aria-label="Show">
         <button type="button" data-view="upcoming" aria-pressed="true">Upcoming</button>
@@ -2278,6 +2330,7 @@ window.OurPlansUI = function (A) {
       E.list.innerHTML = "";
       E.exportBox.hidden = true;
       E.otd.hidden = true;
+      if (SR.searchBox) SR.searchBox.hidden = true;
       return;
     }
 
@@ -2339,6 +2392,8 @@ window.OurPlansUI = function (A) {
     fillWeather();
     initScratches();
     updateChatBadge();
+    if (state.query) renderResults();
+    applySearchVisibility();
   }
 
 
@@ -3463,7 +3518,8 @@ window.OurPlansUI = function (A) {
       else bubble = '<div class="bubble' + (isJumbo(m.text) ? " jumbo" : "") + '">' + linkify(m.text) + "</div>";
       const rxKeys = Object.keys(m.reactions);
       const rx = rxKeys.length ? '<div class="rx-row">' + rxKeys.map((u) => '<span class="rx' + (u === state.me ? " me" : "") + '">' + m.reactions[u] + "</span>").join("") + "</div>" : "";
-      h += '<div class="msg ' + (mine ? "mine" : "theirs") + (grouped ? " grouped" : "") + '" data-mid="' + esc(m.id) + '">' +
+      const hlMsg = chat.flash && chat.flash.id === m.id && Date.now() < chat.flash.until ? " hl" : "";
+      h += '<div class="msg ' + (mine ? "mine" : "theirs") + (grouped ? " grouped" : "") + hlMsg + '" data-mid="' + esc(m.id) + '">' +
         '<div class="msg-inner">' + bubble + rx + "</div>";
       if (chat.selected === m.id && state.canWrite) {
         h += '<div class="react-bar" role="group" aria-label="React">' + REACTS.map((e) => '<button type="button" data-react="' + e + '" aria-pressed="' + (m.reactions[state.me] === e) + '">' + e + "</button>").join("") + "</div>";
@@ -3472,7 +3528,12 @@ window.OurPlansUI = function (A) {
       h += "</div>";
     });
     body.innerHTML = h;
-    if (nearBottom || chat.atBottom) { body.scrollTop = body.scrollHeight; chat.atBottom = false; }
+    if (chat.jumpTo) {
+      const target = body.querySelector('[data-mid="' + (window.CSS && CSS.escape ? CSS.escape(chat.jumpTo) : chat.jumpTo) + '"]');
+      chat.jumpTo = null;
+      chat.atBottom = false;
+      if (target) target.scrollIntoView({ block: "center" });
+    } else if (nearBottom || chat.atBottom) { body.scrollTop = body.scrollHeight; chat.atBottom = false; }
     markRead();
   }
 
@@ -3668,6 +3729,216 @@ window.OurPlansUI = function (A) {
       }
       if (k === "test") { A.sendPush(A.topicFor(state.me), "Our plans", "Notifications are working 🎉", true); toast("Test sent. Check your phone."); }
     } catch (err) { toast(errMsg(err)); }
+  });
+
+
+  /* ---------- Search ---------- */
+  const SR = {};
+  ["searchBox", "searchInput", "searchClear", "results", "nextSec", "allSec"].forEach((id) => { SR[id] = $(id); });
+  state.query = "";
+  let searchTimer = null, searchOlder = false;
+  const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  function terms(q) { return norm(q).split(/\s+/).filter(Boolean).slice(0, 6); }
+  function hl(text, ts) {
+    const s = String(text || "");
+    if (!ts.length || !s) return esc(s);
+    const re = new RegExp("(" + ts.map(reEsc).join("|") + ")", "gi");
+    return s.split(re).map((part, i) => (i % 2 ? "<mark>" + esc(part) + "</mark>" : esc(part))).join("");
+  }
+  function snippet(text, ts, len) {
+    const s = String(text || "").replace(/\s+/g, " ").trim();
+    len = len || 90;
+    if (s.length <= len) return s;
+    const n = norm(s);
+    let pos = -1;
+    ts.forEach((t) => { const p = n.indexOf(t); if (p >= 0 && (pos < 0 || p < pos)) pos = p; });
+    if (pos < 0) return s.slice(0, len) + "…";
+    const start = Math.max(0, pos - 30);
+    return (start ? "…" : "") + s.slice(start, start + len) + (start + len < s.length ? "…" : "");
+  }
+  // Every term must appear somewhere; matches in the title count more.
+  function score(ts, title, rest) {
+    const nt = norm(title), all = nt + " " + norm(rest);
+    let sc = 0;
+    for (const t of ts) {
+      if (!all.includes(t)) return 0;
+      sc += nt.includes(t) ? (nt.startsWith(t) ? 4 : 3) : 1;
+    }
+    return sc;
+  }
+
+  function runSearch(q) {
+    const ts = terms(q);
+    const out = { ts: ts, plans: [], wishes: [], reports: [], expenses: [], messages: [] };
+    if (!ts.length) return out;
+    const today = todayMid();
+    state.plans.forEach((p) => {
+      const o = occurrence(p), masked = isMasked(p);
+      const dates = [fmtDay(o.start), o.start.toLocaleDateString([], { month: "long", year: "numeric" }), o.start.toLocaleDateString([], { day: "numeric", month: "long" })].join(" ");
+      let sc;
+      if (masked) sc = score(ts, "Surprise", "gift " + dates);
+      else sc = score(ts, p.title, [p.location, p.notes, p.memory, CATS[p.category].label, CATS[p.category].plural, dates, p.startTime ? fmtTime(p.startTime) : "", p.surprise ? "surprise" : ""].join(" "));
+      if (sc) out.plans.push({ p: p, o: o, sc: sc, masked: masked, dist: Math.abs(dayDiff(o.start, today)) });
+    });
+    out.plans.sort((x, y) => y.sc - x.sc || x.dist - y.dist);
+    state.wishes.forEach((w) => {
+      const sc = score(ts, w.title, [w.location, w.note, CATS[w.category].label, CATS[w.category].plural, "wishlist idea"].join(" "));
+      if (sc) out.wishes.push({ w: w, sc: sc });
+    });
+    out.wishes.sort((x, y) => y.sc - x.sc);
+    state.reports.forEach((r) => {
+      const sc = score(ts, r.title, "split report expenses");
+      if (sc) out.reports.push({ r: r, sc: sc });
+    });
+    state.expenses.forEach((e) => {
+      const r = state.reports.find((x) => x.id === e.reportId);
+      if (!r) return;
+      const title = e.kind === "settle" ? "Payment" : (e.title || EXP_CATS[e.category].label);
+      const sc = score(ts, title, [e.note, EXP_CATS[e.category].label, r.title, money(e.amount, r.currency), centsStr(e.amount), who(r, e.paidBy), e.kind === "settle" ? "settle up paid back" : ""].join(" "));
+      if (sc) out.expenses.push({ e: e, r: r, sc: sc, title: title });
+    });
+    out.expenses.sort((x, y) => y.sc - x.sc || (y.e.date || "").localeCompare(x.e.date || ""));
+    state.messages.forEach((m) => {
+      let extra = m.byName;
+      if (m.kind === "plan") { const p = state.plans.find((x) => x.id === m.planId); if (p && !isMasked(p)) extra += " " + p.title; }
+      const sc = score(ts, m.text, extra);
+      if (sc) out.messages.push({ m: m, sc: sc });
+    });
+    out.messages.sort((x, y) => (y.m.at > x.m.at ? 1 : -1));
+    return out;
+  }
+
+  function renderResults() {
+    const q = state.query;
+    const res = runSearch(q), ts = res.ts;
+    const total = res.plans.length + res.wishes.length + res.reports.length + res.expenses.length + res.messages.length;
+    const group = (title, items) => items.length ? '<div class="sr-group"><h3>' + esc(title) + " <span>" + items.length + '</span></h3><div class="sr-list">' + items.slice(0, 25).join("") + "</div></div>" : "";
+    const row = (attr, icon, bg, t, s) => '<button type="button" class="sr-row" ' + attr + '><span class="sr-ic" style="background:' + bg + '">' + icon + "</span>" +
+      '<span class="sr-main"><span class="sr-t">' + t + '</span><span class="sr-s">' + s + '</span></span><span class="sr-chev" aria-hidden="true">›</span></button>';
+    let h = "";
+    if (!total) {
+      h = '<div class="sr-empty"><span aria-hidden="true">🔍</span><p>Nothing found for “' + esc(q) + '”. Try a different word, like a place, a month or an amount.</p></div>';
+    } else {
+      h += group("Plans", res.plans.map((x) => {
+        const p = x.p, past = x.o.end < todayMid();
+        const when = (dayDiff(x.o.end, x.o.start) > 0 ? fmtDay(x.o.start) + " – " + fmtDay(x.o.end) : fmtDay(x.o.start)) + (x.o.start.getFullYear() !== new Date().getFullYear() ? " " + x.o.start.getFullYear() : "");
+        if (x.masked) return row('data-sr-plan="' + esc(p.id) + '"', "🎁", "var(--gift-a)", "A surprise", esc(when));
+        const extra = p.location ? ", " + hl(p.location, ts) : "";
+        let sub = esc(when) + extra + (past ? ' <em class="sr-tag">past</em>' : "");
+        const deep = [p.notes, p.memory].find((v) => v && ts.some((t) => norm(v).includes(t)));
+        if (deep) sub += '<span class="sr-snip">' + hl(snippet(deep, ts), ts) + "</span>";
+        return row('data-sr-plan="' + esc(p.id) + '"', CATS[p.category].emoji, "var(--t-" + p.category + ")", hl(p.title, ts), sub);
+      }));
+      h += group("Wishlist", res.wishes.map((x) => {
+        const w = x.w, sub = [w.location, w.note].filter(Boolean).map((v) => hl(snippet(v, ts, 70), ts)).join(", ") || esc(CATS[w.category].label);
+        return row('data-sr-wish="' + esc(w.id) + '"', CATS[w.category].emoji, "var(--t-" + w.category + ")", hl(w.title, ts), sub);
+      }));
+      h += group("Split reports", res.reports.map((x) => {
+        const st = reportStats(x.r);
+        return row('data-sr-report="' + esc(x.r.id) + '"', "💸", "var(--t-trip)", hl(x.r.title, ts), esc(money(st.total, x.r.currency) + " spent, " + balanceText(x.r, st.net).text));
+      }));
+      h += group("Expenses", res.expenses.map((x) => {
+        const e = x.e, r = x.r;
+        const sub = esc(who(r, e.paidBy) + " paid " + money(e.amount, r.currency)) + ", " + hl(r.title, ts) + (e.date ? ", " + esc(fmtDay(parseDate(e.date))) : "");
+        return row('data-sr-report="' + esc(r.id) + '"', e.kind === "settle" ? "💸" : EXP_CATS[e.category].emoji, e.kind === "settle" ? "var(--surface)" : EXP_COLORS[e.category], hl(x.title, ts), sub);
+      }));
+      h += group("Chat", res.messages.map((x) => {
+        const m = x.m, mine = m.by === state.me, d = new Date(m.at);
+        const who2 = mine ? "You" : (m.byName || "Them");
+        const when = d.toLocaleDateString([], { day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        const text = m.text || (m.kind === "plan" ? "Shared a plan" : "");
+        return row('data-sr-msg="' + esc(m.id) + '"', "💬", "var(--surface)", hl(snippet(text, ts, 80), ts), esc(who2 + ", " + when));
+      }));
+    }
+    if (A.resubscribeMessages && state.messages.length >= chat.limit) {
+      h += '<button type="button" class="sr-more" data-sr-older>Also search older chat messages</button>';
+    }
+    SR.results.innerHTML = '<p class="sr-count">' + (total ? total + (total === 1 ? " result" : " results") : "") + "</p>" + h;
+  }
+
+  function applySearchVisibility() {
+    const on = !!state.query;
+    SR.results.hidden = !on;
+    SR.nextSec.hidden = on;
+    SR.allSec.hidden = on;
+    if (on) E.otd.hidden = true;
+    SR.searchClear.hidden = !SR.searchInput.value;
+    SR.searchBox.hidden = !state.loaded;
+  }
+  function setQuery(q) {
+    state.query = q.trim();
+    if (state.query) renderResults();
+    applySearchVisibility();
+  }
+  function clearSearch() {
+    SR.searchInput.value = "";
+    setQuery("");
+    render();
+  }
+  SR.searchInput.addEventListener("input", () => {
+    SR.searchClear.hidden = !SR.searchInput.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { setQuery(SR.searchInput.value); if (!state.query) render(); }, 120);
+  });
+  SR.searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { e.preventDefault(); clearSearch(); SR.searchInput.blur(); }
+    if (e.key === "Enter") { e.preventDefault(); SR.searchInput.blur(); }
+  });
+  SR.searchClear.addEventListener("click", () => { clearSearch(); SR.searchInput.focus(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.closest("input, textarea, select, [contenteditable]") || t.closest("dialog"))) return;
+    if (SR.searchBox.hidden) return;
+    e.preventDefault();
+    SR.searchInput.focus();
+  });
+
+  SR.results.addEventListener("click", (e) => {
+    if (e.target.closest("[data-sr-older]")) {
+      chat.limit += 300;
+      A.resubscribeMessages(chat.limit);
+      e.target.closest("[data-sr-older]").textContent = "Loading older messages…";
+      return;
+    }
+    const pEl = e.target.closest("[data-sr-plan]");
+    if (pEl) {
+      const p = state.plans.find((x) => x.id === pEl.dataset.srPlan);
+      if (!p) return;
+      SR.searchInput.value = ""; state.query = "";
+      state.view = occurrence(p).end < todayMid() ? "past" : "upcoming";
+      state.filter = "all";
+      state.flash = { id: p.id, until: Date.now() + 1600 };
+      render();
+      const el = document.querySelector('.ticket[data-id="' + (window.CSS && CSS.escape ? CSS.escape(p.id) : p.id) + '"]');
+      if (el) el.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "center" });
+      return;
+    }
+    const wEl = e.target.closest("[data-sr-wish]");
+    if (wEl) {
+      const w = state.wishes.find((x) => x.id === wEl.dataset.srWish);
+      SR.searchInput.value = ""; state.query = "";
+      state.view = "wishlist"; state.filter = "all";
+      render();
+      if (w && state.canWrite) openWish(w);
+      return;
+    }
+    const rEl = e.target.closest("[data-sr-report]");
+    if (rEl) {
+      SR.searchInput.value = ""; state.query = "";
+      state.view = "split"; state.reportId = rEl.dataset.srReport;
+      render();
+      const tb = document.querySelector(".toolbar");
+      if (tb) tb.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+      return;
+    }
+    const mEl = e.target.closest("[data-sr-msg]");
+    if (mEl) {
+      chat.flash = { id: mEl.dataset.srMsg, until: Date.now() + 2200 };
+      chat.jumpTo = mEl.dataset.srMsg;
+      openChat();
+    }
   });
 
   /* clicks */
