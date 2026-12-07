@@ -784,6 +784,100 @@ dialog[open] { animation: rise .25s cubic-bezier(.2, .9, .3, 1); }
 .field select:focus { outline: none; border-color: var(--focus); }
 .settle-del { margin-right: auto; }
 
+/* ---------- Chat ---------- */
+.fab-wrap { position: fixed; right: 0; bottom: 0; z-index: 30; padding: 0 18px calc(18px + env(safe-area-inset-bottom, 0px)) 0; pointer-events: none; }
+.chat-fab {
+  pointer-events: auto; position: relative;
+  width: 60px; height: 60px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: none; background: var(--accent); color: var(--on-accent); cursor: pointer;
+  box-shadow: 0 14px 30px -12px var(--shadow-c), 0 0 0 4px var(--bg);
+  transition: transform .25s cubic-bezier(.3, 1.5, .5, 1);
+}
+.chat-fab svg { width: 28px; height: 28px; }
+.chat-fab:hover { transform: scale(1.06) rotate(-6deg); }
+.fab-badge { position: absolute; top: -4px; right: -4px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center; background: #E5484D; color: #fff; font-weight: 700; font-size: .8rem; border: 3px solid var(--bg); animation: badgePop .4s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes badgePop { from { transform: scale(0); } }
+.toasts { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+.foot { padding-bottom: 70px; }
+
+dialog.chat-dlg { padding: 0; width: min(440px, calc(100vw - 24px)); height: min(720px, calc(100dvh - 40px)); max-height: none; margin: auto 24px 24px auto; overflow: hidden; }
+dialog.chat-dlg[open] { display: flex; flex-direction: column; }
+@media (max-width: 560px) {
+  dialog.chat-dlg { width: 100%; height: calc(100dvh - env(safe-area-inset-top, 0px) - 10px); margin: auto 0 0; }
+}
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px 12px; border-bottom: 1.5px solid var(--line); flex: none; }
+.avatar-sm { width: 42px; height: 42px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--av, var(--t-concert)) var(--grain); color: var(--t-ink); border: 2px solid var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.25rem; }
+.chat-id { flex: 1; min-width: 0; }
+.chat-id h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-id p { margin: 1px 0 0; font-size: .85rem; color: var(--muted); }
+.chat-id p.online { color: var(--ok); font-weight: 600; }
+.chat-head .icon-btn { width: 40px; height: 40px; }
+.chat-body { flex: 1 1 auto; overflow-y: auto; padding: 14px 14px 10px; display: flex; flex-direction: column; gap: 2px; overscroll-behavior: contain; background: var(--bg); }
+.chat-empty { margin: auto; text-align: center; color: var(--muted); max-width: 30ch; }
+.chat-empty span { font-size: 2.6rem; display: block; margin-bottom: 6px; }
+.chat-older { align-self: center; margin-bottom: 8px; font-weight: 600; font-size: .85rem; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.chat-day { display: flex; justify-content: center; margin: 12px 0 6px; }
+.chat-day span { font-size: .75rem; font-weight: 700; color: var(--muted); background: var(--surface); border: 1.5px solid var(--line); padding: 3px 10px; border-radius: 999px; }
+.msg { display: flex; flex-direction: column; max-width: 82%; margin-top: 8px; }
+.msg.grouped { margin-top: 2px; }
+.msg.mine { align-self: flex-end; align-items: flex-end; }
+.msg.theirs { align-self: flex-start; align-items: flex-start; }
+.msg-inner { display: flex; flex-direction: column; gap: 4px; align-items: inherit; position: relative; }
+.bubble { padding: 9px 13px; border-radius: 18px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.4; cursor: pointer; user-select: text; }
+.mine .bubble { background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 6px; }
+.theirs .bubble { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-bottom-left-radius: 6px; }
+.mine.grouped .bubble { border-top-right-radius: 6px; }
+.theirs.grouped .bubble { border-top-left-radius: 6px; }
+.bubble a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.bubble.jumbo { background: transparent !important; border: none !important; font-size: 2.6rem; line-height: 1.1; padding: 0 2px; }
+.msg-meta { font-size: .72rem; color: var(--muted); margin-top: 3px; padding: 0 4px; }
+.rx-row { display: flex; gap: 3px; margin-top: -10px; padding: 0 8px; z-index: 1; }
+.rx { font-size: .9rem; background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: 0 5px; line-height: 1.5; }
+.rx.me { border-color: var(--focus); }
+.react-bar { display: flex; gap: 2px; margin-top: 6px; padding: 4px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; box-shadow: 0 10px 24px -14px var(--shadow-c); animation: rise .2s ease-out; }
+.react-bar button { font-size: 1.35rem; line-height: 1; padding: 5px 6px; border: none; background: transparent; border-radius: 50%; cursor: pointer; transition: transform .15s; }
+.react-bar button:hover { transform: scale(1.25); }
+.react-bar button[aria-pressed="true"] { background: color-mix(in srgb, var(--focus) 20%, transparent); }
+.chat-plan { display: flex; align-items: center; gap: 10px; min-width: 210px; max-width: 280px; padding: 10px 12px; border-radius: 16px; border: none; background: var(--t, var(--t-other)) var(--grain); color: var(--t-ink); text-align: left; cursor: pointer; box-shadow: 0 10px 20px -14px var(--shadow-c); }
+.chat-plan.cat-surprise { background-image: var(--grain), repeating-linear-gradient(135deg, var(--gift-a) 0 12px, var(--gift-b) 12px 24px); }
+.chat-plan.gone { background: var(--surface); color: var(--muted); border: 1.5px dashed var(--line); font-style: italic; cursor: default; }
+.cp-emoji { font-size: 1.6rem; flex: none; }
+.cp-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.cp-main b { font-family: var(--display); font-size: 1.15rem; line-height: 1.15; overflow-wrap: anywhere; }
+.cp-main span { font-size: .82rem; color: var(--t-muted); }
+.cp-poster { width: 38px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; flex: none; }
+
+.plan-picker { flex: none; max-height: 40%; overflow-y: auto; padding: 10px 14px; border-top: 1.5px solid var(--line); background: var(--surface); }
+.pp-title { margin: 0 0 8px; font-weight: 600; color: var(--muted); font-size: .9rem; }
+.pp-list { display: flex; flex-direction: column; gap: 6px; }
+.pp-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; border: none; background: var(--t, var(--t-other)); color: var(--t-ink); cursor: pointer; text-align: left; }
+.pp-item.cat-surprise { background: repeating-linear-gradient(135deg, var(--gift-a) 0 12px, var(--gift-b) 12px 24px); }
+.pp-item b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-item small { color: var(--t-muted); font-weight: 600; }
+.chat-compose { flex: none; display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1.5px solid var(--line); background: var(--surface); }
+.chat-compose[hidden] { display: none !important; }
+.chat-compose .attach { width: 44px; height: 44px; flex: none; }
+.chat-compose .attach[aria-expanded="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chat-compose textarea { flex: 1; min-width: 0; resize: none; font-size: 16px; line-height: 1.4; padding: 11px 14px; border-radius: 22px; border: 1.5px solid var(--line); background: var(--bg); max-height: 132px; }
+.chat-compose textarea:focus { outline: none; border-color: var(--focus); }
+.send-btn { width: 44px; height: 44px; flex: none; border-radius: 50%; border: none; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; cursor: pointer; transition: transform .15s; }
+.send-btn:active { transform: scale(.92); }
+.send-btn svg { width: 22px; height: 22px; }
+.ticket.flash { animation: flash 1.5s ease; }
+@keyframes flash { 0%, 100% { box-shadow: 0 16px 30px -20px var(--shadow-c); } 30% { box-shadow: 0 0 0 4px var(--focus), 0 16px 30px -20px var(--shadow-c); } }
+
+.steps { margin: 6px 0 10px; padding-left: 20px; color: var(--ink); font-size: .95rem; }
+.steps li { margin: 6px 0; }
+.steps a { color: var(--ink); font-weight: 600; }
+.code-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.code-row code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88rem; padding: 9px 11px; border-radius: 10px; background: var(--surface); border: 1.5px solid var(--line); user-select: all; }
+.code-row .btn { padding: 8px 12px; font-size: .9rem; }
+.set-block .fine { font-size: .85rem; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .fab-badge, .react-bar, .ticket.flash { animation: none; } .chat-fab, .react-bar button { transition: none; } }
+
+dialog form.chat-compose { flex-direction: row; max-height: none; min-height: 0; }
+
 .who-wrap { color: var(--muted); }
 </style>
 </head>
@@ -882,7 +976,36 @@ dialog[open] { animation: rise .25s cubic-bezier(.2, .9, .3, 1); }
   </section>
 
   <footer class="foot"><p>🎟️ Admit two</p></footer>
+
+  <div class="fab-wrap">
+    <button class="chat-fab" id="chatFab" type="button" aria-label="Open chat" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.5-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="3"/></svg>
+      <span class="fab-badge" id="chatBadge" hidden></span>
+    </button>
+  </div>
 </div>
+
+<!-- Chat -->
+<dialog id="chatDlg" class="chat-dlg" aria-labelledby="chatName">
+  <div class="chat-head">
+    <span class="avatar-sm" id="chatAvatar" aria-hidden="true"></span>
+    <div class="chat-id"><h2 id="chatName">Chat</h2><p id="chatStatus"></p></div>
+    <button class="icon-btn" id="chatClose" type="button" aria-label="Close chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="chat-body" id="chatBody" role="log" aria-live="polite"></div>
+  <div class="plan-picker" id="planPicker" hidden></div>
+  <form class="chat-compose" id="chatForm" novalidate>
+    <button type="button" class="icon-btn attach" id="chatAttach" aria-label="Share a plan" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2V5h14v1a2 2 0 0 0 0 4v4a2 2 0 0 0 0 4v1H5v-1a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M9 5v14" stroke-dasharray="2 2"/></svg>
+    </button>
+    <textarea id="chatInput" rows="1" maxlength="2000" placeholder="Message" aria-label="Message"></textarea>
+    <button type="submit" class="send-btn" id="chatSend" aria-label="Send">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </button>
+  </form>
+</dialog>
 
 <!-- Add / edit a plan -->
 <dialog id="dlg" aria-labelledby="dlgTitle">
@@ -1100,6 +1223,7 @@ dialog[open] { animation: rise .25s cubic-bezier(.2, .9, .3, 1); }
       </div>
     </form>
     <p class="prof-note" id="profNote" hidden></p>
+    <div class="set-block" id="profNotify" hidden></div>
     <div class="set-block" id="profInstall" hidden></div>
   </div>
   <div class="d-foot">
@@ -1292,7 +1416,8 @@ window.OurPlansUI = function (A) {
     editingId: null, fromWishId: null, editingWishId: null, memId: null, memStars: 0,
     spinPool: [], spinPick: null, heroShown: false, lastDay: null, homeCC: "",
     calMonth: null, calSel: null, profile: null,
-    reports: [], expenses: [], reportId: null, editingReportId: null, editingExpenseId: null
+    reports: [], expenses: [], reportId: null, editingReportId: null, editingExpenseId: null,
+    messages: [], chatMeta: {}
   };
 
   /* ---------- helpers ---------- */
@@ -1846,7 +1971,6 @@ window.OurPlansUI = function (A) {
   /* ---------- rendering ---------- */
   function renderTitle() {
     const title = state.settings.title || DEFAULT_TITLE;
-    document.title = title;
     const gate = document.getElementById("gateTitle");
     if (gate) gate.textContent = title;
     if (E.titleHost.querySelector("input")) return;
@@ -1947,7 +2071,8 @@ window.OurPlansUI = function (A) {
 
     const c = CATS[p.category];
     const link = safeLink(p.link);
-    let h = '<article class="ticket cat-' + p.category + (hero ? " ticket--hero" : "") + '" data-id="' + esc(p.id) + '">' + stubHTML(o.start, hero, p.poster);
+    const flash = state.flash && state.flash.id === p.id && Date.now() < state.flash.until ? " flash" : "";
+    let h = '<article class="ticket cat-' + p.category + (hero ? " ticket--hero" : "") + flash + '" data-id="' + esc(p.id) + '">' + stubHTML(o.start, hero, p.poster);
     h += '<div class="main"' + (needsScratch(p) ? ' aria-hidden="true"' : "") + ">" + top(c.emoji + " " + esc(c.label));
     h += "<h3>" + esc(p.title) + "</h3>";
     if (p.surprise) {
@@ -2213,6 +2338,7 @@ window.OurPlansUI = function (A) {
     fillNames();
     fillWeather();
     initScratches();
+    updateChatBadge();
   }
 
 
@@ -2666,6 +2792,7 @@ window.OurPlansUI = function (A) {
   }
   function openProfile() {
     if (!state.profile) return;
+    renderNotify();
     E.profNameInput.value = state.profile.name && !state.profile.needsName ? state.profile.name : "";
     openModal(E.profDlg);
     if (state.profile.needsName) setTimeout(() => E.profNameInput.focus(), 30);
@@ -3230,6 +3357,319 @@ window.OurPlansUI = function (A) {
     }, true);
   })();
 
+
+  /* ---------- Chat ---------- */
+  const CX = {};
+  ["chatFab", "chatBadge", "chatDlg", "chatAvatar", "chatName", "chatStatus", "chatClose", "chatBody", "planPicker", "chatForm", "chatAttach", "chatInput", "chatSend", "profNotify"]
+    .forEach((id) => { CX[id] = $(id); });
+  const REACTS = ["❤️", "😂", "🔥", "👍", "😮", "😢"];
+  const chat = { open: false, limit: 80, selected: null, lastNotifyAt: 0, beat: null, openOnLoad: location.hash === "#chat", atBottom: true };
+
+  function cleanMessage(raw, id) {
+    if (!raw || typeof raw.at !== "string" || !raw.at) return null;
+    const kind = raw.kind === "plan" ? "plan" : "text";
+    const text = str(raw.text).slice(0, 2000);
+    if (kind === "text" && !text.trim()) return null;
+    const rx = {};
+    if (raw.reactions && typeof raw.reactions === "object") Object.keys(raw.reactions).forEach((k) => { const v = raw.reactions[k]; if (typeof v === "string" && REACTS.includes(v)) rx[k] = v; });
+    return { id: id, kind: kind, text: text, planId: str(raw.planId), by: str(raw.by), byName: str(raw.byName).slice(0, 40), at: raw.at, reactions: rx };
+  }
+  function chatPartner() {
+    for (let i = state.messages.length - 1; i >= 0; i--) { const m = state.messages[i]; if (m.by && m.by !== state.me) return { id: m.by, name: m.byName }; }
+    const p = detectPartner();
+    if (p.id) return p;
+    if (A.topicOwners) { const other = A.topicOwners().find((u) => u !== state.me); if (other) return { id: other, name: "" }; }
+    return { id: "", name: p.name || "" };
+  }
+  const myMeta = () => (state.me && state.chatMeta[state.me]) || {};
+  function unreadCount() {
+    const lr = myMeta().lastRead || "";
+    return state.messages.filter((m) => m.by && m.by !== state.me && m.at > lr).length;
+  }
+  function relTime(iso) {
+    const t = Date.parse(iso);
+    if (!isFinite(t)) return "";
+    const s = Math.round((Date.now() - t) / 1000);
+    if (s < 60) return "just now";
+    if (s < 3600) return Math.round(s / 60) + " min ago";
+    if (s < 86400) return Math.round(s / 3600) + (Math.round(s / 3600) === 1 ? " hour ago" : " hours ago");
+    const d = new Date(t);
+    return d.toLocaleDateString([], { day: "numeric", month: "short" });
+  }
+  function linkify(text) {
+    return esc(text).replace(/(https:\/\/[^\s<]+[^\s<.,!?;:)\]])/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  }
+  const isJumbo = (t) => { const s = t.trim(); return s.length <= 12 && /^(\p{Extended_Pictographic}|\p{Emoji_Component}|\u200d|\ufe0f|\s)+$/u.test(s) && /\p{Extended_Pictographic}/u.test(s); };
+
+  function updateChatBadge() {
+    const n = unreadCount();
+    CX.chatFab.hidden = !state.loaded || !!(A.chatEnabled && !A.chatEnabled());
+    CX.chatBadge.hidden = !n || chat.open;
+    CX.chatBadge.textContent = n > 9 ? "9+" : String(n);
+    CX.chatFab.setAttribute("aria-label", n ? "Open chat, " + n + " unread" : "Open chat");
+    const base = state.settings.title || DEFAULT_TITLE;
+    document.title = n && !chat.open ? "(" + n + ") " + base : base;
+    try { if (navigator.setAppBadge) { if (n) navigator.setAppBadge(n); else navigator.clearAppBadge(); } } catch (e) {}
+  }
+
+  function planCard(m) {
+    const p = state.plans.find((x) => x.id === m.planId);
+    if (!p) return '<div class="chat-plan gone">This plan was deleted</div>';
+    const o = occurrence(p), masked = isMasked(p);
+    const when = fmtDay(o.start) + (p.startTime && !masked ? ", " + fmtTime(p.startTime) : "");
+    const cls = masked ? "cat-surprise" : "cat-" + p.category;
+    return '<button type="button" class="chat-plan ' + cls + '" data-goto-plan="' + esc(p.id) + '">' +
+      '<span class="cp-emoji" aria-hidden="true">' + (masked ? "🎁" : CATS[p.category].emoji) + "</span>" +
+      '<span class="cp-main"><b>' + esc(masked ? "A surprise" : p.title) + "</b><span>" + esc(when) + "</span></span>" +
+      (p.poster && !masked ? '<img class="cp-poster" src="' + esc(p.poster) + '" alt="" loading="lazy">' : "") + "</button>";
+  }
+
+  function renderChat() {
+    if (!chat.open) return;
+    const partner = chatPartner();
+    const pname = partner.name || "Your partner";
+    const av = avatarFor(partner.name);
+    CX.chatAvatar.textContent = av.initial;
+    CX.chatAvatar.style.setProperty("--av", av.color);
+    CX.chatName.textContent = pname;
+    const pm = partner.id ? state.chatMeta[partner.id] || {} : {};
+    const active = pm.activeAt && Date.now() - Date.parse(pm.activeAt) < 45000;
+    CX.chatStatus.textContent = active ? "● Here now" : pm.lastRead ? "Last here " + relTime(pm.lastRead) : "";
+    CX.chatStatus.classList.toggle("online", !!active);
+
+    const body = CX.chatBody;
+    const nearBottom = body.scrollHeight - body.scrollTop - body.clientHeight < 80;
+    const msgs = state.messages;
+    let h = "";
+    if (msgs.length >= chat.limit) h += '<button type="button" class="chat-older" data-chat="older">Load earlier messages</button>';
+    if (!msgs.length) h += '<div class="chat-empty"><span aria-hidden="true">💬</span><p>Say hi to ' + esc(pname) + "! You can also share a plan with the ticket button.</p></div>";
+    let day = "", lastMine = null;
+    msgs.forEach((m) => { if (m.by === state.me) lastMine = m; });
+    const seenAt = pm.lastRead || "";
+    msgs.forEach((m, i) => {
+      const d = new Date(m.at), k = isoDay(d);
+      if (k !== day) {
+        day = k;
+        const diff = dayDiff(todayMid(), new Date(d.getFullYear(), d.getMonth(), d.getDate()));
+        h += '<div class="chat-day"><span>' + esc(diff === 0 ? "Today" : diff === 1 ? "Yesterday" : d.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" })) + "</span></div>";
+      }
+      const mine = m.by === state.me;
+      const prev = msgs[i - 1], next = msgs[i + 1];
+      const grouped = prev && prev.by === m.by && Date.parse(m.at) - Date.parse(prev.at) < 180000 && isoDay(new Date(prev.at)) === k;
+      const tail = !(next && next.by === m.by && Date.parse(next.at) - Date.parse(m.at) < 180000);
+      const time = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      let bubble;
+      if (m.kind === "plan") bubble = planCard(m) + (m.text ? '<div class="bubble">' + linkify(m.text) + "</div>" : "");
+      else bubble = '<div class="bubble' + (isJumbo(m.text) ? " jumbo" : "") + '">' + linkify(m.text) + "</div>";
+      const rxKeys = Object.keys(m.reactions);
+      const rx = rxKeys.length ? '<div class="rx-row">' + rxKeys.map((u) => '<span class="rx' + (u === state.me ? " me" : "") + '">' + m.reactions[u] + "</span>").join("") + "</div>" : "";
+      h += '<div class="msg ' + (mine ? "mine" : "theirs") + (grouped ? " grouped" : "") + '" data-mid="' + esc(m.id) + '">' +
+        '<div class="msg-inner">' + bubble + rx + "</div>";
+      if (chat.selected === m.id && state.canWrite) {
+        h += '<div class="react-bar" role="group" aria-label="React">' + REACTS.map((e) => '<button type="button" data-react="' + e + '" aria-pressed="' + (m.reactions[state.me] === e) + '">' + e + "</button>").join("") + "</div>";
+      }
+      if (tail || chat.selected === m.id) h += '<div class="msg-meta">' + esc(time) + (mine && lastMine && m.id === lastMine.id && seenAt >= m.at ? " · Seen" : "") + "</div>";
+      h += "</div>";
+    });
+    body.innerHTML = h;
+    if (nearBottom || chat.atBottom) { body.scrollTop = body.scrollHeight; chat.atBottom = false; }
+    markRead();
+  }
+
+  function markRead() {
+    if (!chat.open || document.hidden || !state.me || !A.saveChatMeta) return;
+    const theirs = state.messages.filter((m) => m.by && m.by !== state.me);
+    if (!theirs.length) return;
+    const newest = theirs[theirs.length - 1].at;
+    if ((myMeta().lastRead || "") >= newest) return;
+    state.chatMeta[state.me] = Object.assign({}, myMeta(), { lastRead: newest });
+    A.saveChatMeta({ lastRead: newest }).catch(() => {});
+    updateChatBadge();
+  }
+  function heartbeat(on) {
+    clearInterval(chat.beat);
+    if (!A.saveChatMeta || !state.me) return;
+    if (on) {
+      const beat = () => { if (!document.hidden) A.saveChatMeta({ activeAt: new Date().toISOString() }).catch(() => {}); };
+      beat();
+      chat.beat = setInterval(beat, 30000);
+    } else {
+      A.saveChatMeta({ activeAt: "" }).catch(() => {});
+    }
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!chat.open) return;
+    if (document.hidden) heartbeat(false); else { heartbeat(true); markRead(); }
+  });
+
+  function fitChatToKeyboard() {
+    const vv = window.visualViewport;
+    if (!vv || !chat.open || window.innerWidth > 560) { CX.chatDlg.style.height = ""; return; }
+    CX.chatDlg.style.height = Math.round(vv.height - 8) + "px";
+    CX.chatBody.scrollTop = CX.chatBody.scrollHeight;
+  }
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", fitChatToKeyboard);
+
+  function openChat() {
+    if (!state.loaded) return;
+    chat.open = true;
+    chat.selected = null;
+    chat.atBottom = true;
+    CX.planPicker.hidden = true;
+    CX.chatAttach.setAttribute("aria-expanded", "false");
+    CX.chatForm.hidden = !state.canWrite;
+    openModal(CX.chatDlg);
+    renderChat();
+    updateChatBadge();
+    heartbeat(true);
+    fitChatToKeyboard();
+    if (window.matchMedia("(hover: hover)").matches) setTimeout(() => CX.chatInput.focus(), 50);
+  }
+  function closeChat() { if (CX.chatDlg.open) closeModal(CX.chatDlg); }
+  CX.chatDlg.addEventListener("close", () => { chat.open = false; heartbeat(false); CX.chatDlg.style.height = ""; updateChatBadge(); });
+  CX.chatDlg.addEventListener("click", (e) => { if (e.target === CX.chatDlg) closeChat(); });
+  CX.chatFab.addEventListener("click", openChat);
+  CX.chatClose.addEventListener("click", closeChat);
+
+  function autosize() { CX.chatInput.style.height = "auto"; CX.chatInput.style.height = Math.min(CX.chatInput.scrollHeight, 132) + "px"; }
+  CX.chatInput.addEventListener("input", autosize);
+  CX.chatInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(hover: hover)").matches) { e.preventDefault(); CX.chatForm.requestSubmit ? CX.chatForm.requestSubmit() : CX.chatForm.dispatchEvent(new Event("submit", { cancelable: true })); }
+  });
+
+  function maybeNotify(kind) {
+    if (!A.notifications || !A.sendPush || !A.topicFor) return;
+    const partner = chatPartner();
+    if (!partner.id) return;
+    const topic = A.topicFor(partner.id);
+    if (!topic) return;
+    const pm = state.chatMeta[partner.id] || {};
+    if (pm.activeAt && Date.now() - Date.parse(pm.activeAt) < 45000) return;
+    if (Date.now() - chat.lastNotifyAt < 60000) return;
+    chat.lastNotifyAt = Date.now();
+    A.sendPush(topic, (A.myName ? A.myName() : "") || "Your partner", kind === "plan" ? "shared a plan with you 🎟️" : "sent you a message 💬");
+  }
+
+  async function sendMessage(data) {
+    const now = new Date().toISOString();
+    const msg = Object.assign({ by: state.me || "", byName: A.myName ? A.myName() : "", at: now, reactions: {} }, data);
+    try {
+      await A.sendMessage(msg);
+      chat.atBottom = true;
+      maybeNotify(data.kind);
+    } catch (err) { toast(errMsg(err)); throw err; }
+  }
+  CX.chatForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = CX.chatInput.value.trim();
+    if (!text || !state.canWrite) return;
+    CX.chatInput.value = ""; autosize();
+    try { await sendMessage({ kind: "text", text: text.slice(0, 2000) }); }
+    catch (err) { CX.chatInput.value = text; autosize(); }
+  });
+
+  CX.chatAttach.addEventListener("click", () => {
+    const show = CX.planPicker.hidden;
+    CX.planPicker.hidden = !show;
+    CX.chatAttach.setAttribute("aria-expanded", String(show));
+    if (!show) return;
+    const t = todayMid();
+    const items = state.plans.map((p) => ({ p: p, o: occurrence(p) })).filter((x) => x.o.end >= t).sort(byStart).slice(0, 20);
+    CX.planPicker.innerHTML = items.length
+      ? '<p class="pp-title">Share a plan</p><div class="pp-list">' + items.map((x) => {
+        const m = isMasked(x.p);
+        return '<button type="button" class="pp-item ' + (m ? "cat-surprise" : "cat-" + x.p.category) + '" data-share-plan="' + esc(x.p.id) + '"><span>' + (m ? "🎁" : CATS[x.p.category].emoji) + "</span><b>" + esc(m ? "A surprise" : x.p.title) + "</b><small>" + esc(fmtDay(x.o.start)) + "</small></button>";
+      }).join("") + "</div>"
+      : '<p class="pp-title">No upcoming plans to share yet.</p>';
+  });
+  CX.planPicker.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-share-plan]");
+    if (!b) return;
+    CX.planPicker.hidden = true;
+    CX.chatAttach.setAttribute("aria-expanded", "false");
+    const text = CX.chatInput.value.trim();
+    CX.chatInput.value = ""; autosize();
+    try { await sendMessage({ kind: "plan", planId: b.dataset.sharePlan, text: text.slice(0, 2000) }); }
+    catch (err) { CX.chatInput.value = text; }
+  });
+
+  CX.chatBody.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    const older = e.target.closest('[data-chat="older"]');
+    if (older) { chat.limit += 80; if (A.resubscribeMessages) A.resubscribeMessages(chat.limit); return; }
+    const go = e.target.closest("[data-goto-plan]");
+    if (go) {
+      const p = state.plans.find((x) => x.id === go.dataset.gotoPlan);
+      if (!p) return;
+      closeChat();
+      state.view = occurrence(p).end < todayMid() ? "past" : "upcoming";
+      state.filter = "all";
+      render();
+      state.flash = { id: p.id, until: Date.now() + 1600 };
+      render();
+      const el = document.querySelector('.ticket[data-id="' + (window.CSS && CSS.escape ? CSS.escape(p.id) : p.id) + '"]');
+      if (el) el.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "center" });
+      return;
+    }
+    const r = e.target.closest("[data-react]");
+    if (r) {
+      const m = state.messages.find((x) => x.id === r.closest("[data-mid]").dataset.mid);
+      if (!m || !A.reactMessage) return;
+      const val = m.reactions[state.me] === r.dataset.react ? "" : r.dataset.react;
+      if (val) m.reactions[state.me] = val; else delete m.reactions[state.me];
+      chat.selected = null;
+      renderChat();
+      A.reactMessage(m.id, val).catch((err) => toast(errMsg(err)));
+      return;
+    }
+    const msg = e.target.closest("[data-mid]");
+    if (msg && e.target.closest(".bubble, .rx-row")) { chat.selected = chat.selected === msg.dataset.mid ? null : msg.dataset.mid; renderChat(); }
+  });
+  CX.chatBody.addEventListener("dblclick", (e) => {
+    const msg = e.target.closest("[data-mid]");
+    if (!msg || !e.target.closest(".bubble") || !A.reactMessage || !state.canWrite) return;
+    const m = state.messages.find((x) => x.id === msg.dataset.mid);
+    if (!m) return;
+    const val = m.reactions[state.me] === "❤️" ? "" : "❤️";
+    if (val) m.reactions[state.me] = val; else delete m.reactions[state.me];
+    renderChat();
+    A.reactMessage(m.id, val).catch(() => {});
+  });
+
+  /* phone notifications (ntfy) in the profile sheet */
+  const APP_LINKS = '<a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener noreferrer">App Store</a> or <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener noreferrer">Google Play</a>';
+  function renderNotify() {
+    if (!A.notifications) { CX.profNotify.hidden = true; return; }
+    CX.profNotify.hidden = false;
+    const topic = A.topicFor ? A.topicFor(state.me) : "";
+    if (!topic) {
+      CX.profNotify.innerHTML = "<h3>🔔 Phone notifications</h3><p>Get a buzz on your phone when a new chat message arrives, using the free ntfy app. Message text never leaves your app; the alert just says who wrote.</p>" +
+        '<button type="button" class="btn btn-primary" data-notify="on">Turn on</button>';
+      return;
+    }
+    CX.profNotify.innerHTML = "<h3>🔔 Phone notifications are on</h3>" +
+      '<ol class="steps"><li>Install <b>ntfy</b> from the ' + APP_LINKS + ".</li>" +
+      "<li>In ntfy, tap <b>+</b>, paste this code as the topic, and tap <b>Subscribe</b>:" +
+      '<div class="code-row"><code id="ntfyCode">' + esc(topic) + '</code><button type="button" class="btn btn-ghost" data-notify="copy">Copy</button></div></li>' +
+      '<li>Check it works: <button type="button" class="linkbtn" data-notify="test">send a test notification</button></li></ol>' +
+      '<p class="fine">Keep the code private: anyone with it could send you notifications. <button type="button" class="linkbtn" data-notify="off">Turn off</button></p>';
+  }
+  CX.profNotify.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-notify]");
+    if (!b) return;
+    const k = b.dataset.notify;
+    try {
+      if (k === "on") { await A.enableNotify(); renderNotify(); toast("Now set up the ntfy app"); }
+      if (k === "off") { await A.disableNotify(); renderNotify(); toast("Notifications turned off"); }
+      if (k === "copy") {
+        const t = A.topicFor(state.me);
+        try { await navigator.clipboard.writeText(t); toast("Code copied"); }
+        catch (err) { const sel = window.getSelection(), rg = document.createRange(); rg.selectNodeContents($("ntfyCode")); sel.removeAllRanges(); sel.addRange(rg); toast("Select and copy the code"); }
+      }
+      if (k === "test") { A.sendPush(A.topicFor(state.me), "Our plans", "Notifications are working 🎉", true); toast("Test sent. Check your phone."); }
+    } catch (err) { toast(errMsg(err)); }
+  });
+
   /* clicks */
   document.addEventListener("click", (e) => {
     if (e.target.closest("dialog")) return;
@@ -3299,7 +3739,10 @@ window.OurPlansUI = function (A) {
 
   /* ---------- what the data layer talks to ---------- */
   return {
-    setPlans(list) { state.plans = (list || []).map((r) => clean(r, r.id)).filter(Boolean); state.loaded = true; render(); scheduleCelebrate(); },
+    setPlans(list) {
+      state.plans = (list || []).map((r) => clean(r, r.id)).filter(Boolean); state.loaded = true; render(); scheduleCelebrate();
+      if (chat.openOnLoad && (!A.chatEnabled || A.chatEnabled())) { chat.openOnLoad = false; try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} setTimeout(openChat, 300); }
+    },
     setWishes(list) { state.wishes = (list || []).map((r) => cleanWish(r, r.id)).filter(Boolean); render(); },
     setSettings(s) {
       s = s || {};
@@ -3313,6 +3756,13 @@ window.OurPlansUI = function (A) {
       scheduleCelebrate();
     },
     setStatus(msg) { state.status = msg || ""; renderStatus(); },
+    setMessages(list) {
+      state.messages = (list || []).map((r) => cleanMessage(r, r.id)).filter(Boolean).sort((x, y) => (x.at < y.at ? -1 : x.at > y.at ? 1 : 0));
+      renderChat(); updateChatBadge();
+      if (chat.openOnLoad && state.loaded) { chat.openOnLoad = false; try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} openChat(); }
+    },
+    setChatMeta(map) { state.chatMeta = map || {}; renderChat(); updateChatBadge(); },
+    refreshNotify() { if (E.profDlg.open) renderNotify(); },
     setReports(list) { state.reports = (list || []).map((r) => cleanReport(r, r.id)).filter(Boolean); render(); },
     setExpenses(list) { state.expenses = (list || []).map((r) => cleanExpense(r, r.id)).filter(Boolean); render(); },
     setProfile(pr) { state.profile = pr || null; renderProfile(); },
@@ -3320,7 +3770,7 @@ window.OurPlansUI = function (A) {
     setMe(id) { state.me = id || null; render(); },
     setCanWrite(b) { state.canWrite = !!b; render(); },
     setLoaded() { state.loaded = true; render(); },
-    reset() { state.loaded = false; state.plans = []; state.wishes = []; state.reports = []; state.expenses = []; state.reportId = null; state.heroShown = false; state.status = ""; render(); },
+    reset() { state.loaded = false; state.plans = []; state.wishes = []; state.reports = []; state.expenses = []; state.reportId = null; state.messages = []; state.chatMeta = {}; closeChat(); state.heroShown = false; state.status = ""; render(); },
     render: render,
     toast: toast
   };
@@ -3336,7 +3786,7 @@ import {
 import {
   initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager,
   collection, doc, onSnapshot, setDoc, deleteDoc, updateDoc, getDoc, query, where,
-  Timestamp, deleteField
+  Timestamp, deleteField, orderBy, limit
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 window.__plansStarted = true;
@@ -3363,6 +3813,19 @@ function start() {
   const settingsRef = doc(db, "settings", "main");
   const repCol = collection(db, "reports");
   const expCol = collection(db, "expenses");
+  const msgCol = collection(db, "messages");
+  let msgUnsub = null, msgLimit = 80, topics = {};
+  function subscribeMessages() {
+    if (msgUnsub) { try { msgUnsub(); } catch (e) {} }
+    msgUnsub = onSnapshot(query(msgCol, orderBy("at", "desc"), limit(msgLimit)), (snap) => {
+      ui.setMessages(snap.docs.map((d) => Object.assign({ id: d.id }, d.data())));
+    }, (err) => { if (isRulesError(err)) { status.rules = RULES_NOTE; pushStatus(); } });
+  }
+  const randomTopic = () => {
+    const abc = "abcdefghijkmnpqrstuvwxyz23456789", a = new Uint8Array(22);
+    crypto.getRandomValues(a);
+    return "ourplans-" + Array.from(a, (x) => abc[x % abc.length]).join("");
+  };
 
   const pad = (n) => String(n).padStart(2, "0");
   const todayIso = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
@@ -3501,6 +3964,35 @@ function start() {
       return fire(setDoc(ref, data), (e) => (isRulesError(e) ? RULES_NOTE : A.errorMessage(e)));
     },
     deleteExpense(id) { return fire(deleteDoc(doc(db, "expenses", id))); },
+    chatEnabled: () => true,
+    sendMessage(data) { return fire(setDoc(doc(msgCol), data), (e) => (isRulesError(e) ? RULES_NOTE : "Couldn’t send. Check your connection.")); },
+    reactMessage(id, val) {
+      const patch = {};
+      patch["reactions." + uid()] = val ? val : deleteField();
+      return fire(updateDoc(doc(db, "messages", id), patch));
+    },
+    saveChatMeta(patch) { if (!uid()) return Promise.resolve(); setDoc(doc(db, "chatmeta", uid()), patch, { merge: true }).catch(() => {}); return Promise.resolve(); },
+    resubscribeMessages(n) { msgLimit = n; subscribeMessages(); },
+    notifications: true,
+    topicFor: (u) => topics[u] || "",
+    topicOwners: () => Object.keys(topics),
+    async enableNotify() {
+      const t = randomTopic();
+      topics[uid()] = t;
+      await Promise.race([setDoc(doc(db, "notify", uid()), { topic: t }), new Promise((r) => setTimeout(r, 1500))]);
+      return t;
+    },
+    async disableNotify() {
+      delete topics[uid()];
+      await Promise.race([deleteDoc(doc(db, "notify", uid())), new Promise((r) => setTimeout(r, 1500))]);
+    },
+    sendPush(topic, title, body, isTest) {
+      if (!topic) return;
+      const click = location.origin + location.pathname + "#chat";
+      const url = "https://ntfy.sh/" + encodeURIComponent(topic) + "?title=" + encodeURIComponent(title) +
+        "&tags=" + encodeURIComponent(isTest ? "tada" : "speech_balloon") + "&click=" + encodeURIComponent(click);
+      fetch(url, { method: "POST", body: body }).catch(() => { if (isTest) ui.toast("Couldn’t reach ntfy. Check your connection."); });
+    },
     async saveName(name) {
       if (!auth.currentUser) return;
       await updateProfile(auth.currentUser, { displayName: name });
@@ -3546,6 +4038,18 @@ function start() {
     }, (err) => { if (isRulesError(err)) { status.rules = RULES_NOTE; pushStatus(); } }));
 
     unsubs.push(onSnapshot(settingsRef, (s) => { ui.setSettings(s.exists() ? s.data() : {}); }, () => {}));
+    subscribeMessages();
+    unsubs.push(() => { if (msgUnsub) { msgUnsub(); msgUnsub = null; } });
+    unsubs.push(onSnapshot(collection(db, "chatmeta"), (snap) => {
+      const map = {};
+      snap.docs.forEach((d) => { map[d.id] = d.data(); });
+      ui.setChatMeta(map);
+    }, () => {}));
+    unsubs.push(onSnapshot(collection(db, "notify"), (snap) => {
+      topics = {};
+      snap.docs.forEach((d) => { const t = d.data() && d.data().topic; if (typeof t === "string" && /^[\w-]{8,64}$/.test(t)) topics[d.id] = t; });
+      ui.refreshNotify();
+    }, () => {}));
     unsubs.push(onSnapshot(repCol, (snap) => { ui.setReports(snap.docs.map((d) => Object.assign({ id: d.id }, d.data()))); },
       (err) => { if (isRulesError(err)) { status.rules = RULES_NOTE; pushStatus(); } }));
     unsubs.push(onSnapshot(expCol, (snap) => { ui.setExpenses(snap.docs.map((d) => Object.assign({ id: d.id }, d.data()))); },
